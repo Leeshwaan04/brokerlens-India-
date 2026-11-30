@@ -10,7 +10,7 @@ import { track } from "@/lib/events";
 import { users } from "@/lib/schema";
 import { PlusCheckout } from "@/components/PlusCheckout";
 import { DodoCheckout, DodoReturn } from "@/components/DodoCheckout";
-import { dodoConfig } from "@/lib/dodo";
+import { dodoConfig, dodoOpenTo } from "@/lib/dodo";
 import { buttonClass, Card, CardTitle, Notice, PageHeader, Pill } from "@/components/ui";
 
 export const metadata: Metadata = { title: "BrokerLens Plus" };
@@ -24,8 +24,10 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
   const [user] = await getDb().select({ plusUntil: users.plusUntil }).from(users).where(eq(users.id, current.userId)).limit(1);
   const active = plusActive(user?.plusUntil);
   // Dodo takes priority when it is configured; otherwise Razorpay; otherwise payments are off.
-  const dodo = dodoConfig();
-  const cfg = dodo ?? razorpayConfig();
+  const dodoCfg = dodoConfig();
+  // While Dodo is limited to named users (a trial run), everyone else sees payments as not open yet.
+  const dodo = dodoCfg && dodoOpenTo(dodoCfg, current.userId) ? dodoCfg : null;
+  const cfg = dodo ?? (dodoCfg ? null : razorpayConfig());
   const { from, payment_id: returnedPayment, status: returnedStatus } = await searchParams;
   const accountId = current.account.id;
   after(() => track("plus_viewed", { active, from: from === "statement" ? "statement" : "direct" }, accountId));

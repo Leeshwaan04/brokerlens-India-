@@ -23,6 +23,7 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     mode: "test" as const,
     products: { plus_month: "pdt_month01", plus_year: "pdt_year001" },
     webhookSecret: null,
+    onlyUserIds: null,
   };
   let client: pg.Client;
   let confirmDodoPayment: typeof import("./dodo").confirmDodoPayment;

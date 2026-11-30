@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createHmac } from "node:crypto";
 
 vi.mock("./db", () => ({ getDb: () => ({}) }));
-const { dodoConfig, verifyDodoWebhook } = await import("./dodo");
+const { dodoConfig, dodoOpenTo, verifyDodoWebhook } = await import("./dodo");
 
 const base = {
   DODO_PAYMENTS_API_KEY: "dodo_test_abc123",
@@ -20,10 +20,23 @@ describe("dodoConfig", () => {
     expect(dodoConfig(base)).toMatchObject({ mode: "test", baseUrl: "https://test.dodopayments.com" });
     expect(dodoConfig({ ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz" })).toMatchObject({ mode: "live", baseUrl: "https://live.dodopayments.com" });
   });
-  it("treats a test key on the production site as payments off unless opted in", () => {
+  it("treats a test key on the production site as off unless opted in AND limited to named users", () => {
     expect(dodoConfig({ ...base, NODE_ENV: "production" })).toBeNull();
-    expect(dodoConfig({ ...base, NODE_ENV: "production", DODO_ALLOW_TEST_MODE: "true" })).not.toBeNull();
+    expect(dodoConfig({ ...base, NODE_ENV: "production", DODO_ALLOW_TEST_MODE: "true" })).toBeNull();
+    expect(dodoConfig({ ...base, NODE_ENV: "production", DODO_ALLOW_TEST_MODE: "true", DODO_ONLY_USER_IDS: " , " })).toBeNull();
+    const trial = dodoConfig({ ...base, NODE_ENV: "production", DODO_ALLOW_TEST_MODE: "true", DODO_ONLY_USER_IDS: "user_owner" });
+    expect(trial).not.toBeNull();
+    expect(dodoOpenTo(trial!, "user_owner")).toBe(true);
+    expect(dodoOpenTo(trial!, "user_someone")).toBe(false);
     expect(dodoConfig({ ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz", NODE_ENV: "production" })).not.toBeNull();
+  });
+  it("is open to everyone unless a user list is set (a live trial run can use one too)", () => {
+    const open = dodoConfig({ ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz" })!;
+    expect(open.onlyUserIds).toBeNull();
+    expect(dodoOpenTo(open, "anyone")).toBe(true);
+    const limited = dodoConfig({ ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz", DODO_ONLY_USER_IDS: "user_a,user_b" })!;
+    expect(dodoOpenTo(limited, "user_b")).toBe(true);
+    expect(dodoOpenTo(limited, "user_c")).toBe(false);
   });
 });
 

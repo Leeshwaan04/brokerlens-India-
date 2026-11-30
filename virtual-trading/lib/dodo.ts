@@ -28,6 +28,8 @@ export interface DodoConfig {
   mode: "test" | "live";
   products: Record<PlanId, string>;
   webhookSecret: string | null;
+  /** When set, only these user ids may start a checkout (a trial run before opening to everyone). */
+  onlyUserIds: string[] | null;
 }
 
 const PRODUCT_ID = /^[A-Za-z0-9_-]{4,64}$/;
@@ -39,16 +41,27 @@ export function dodoConfig(env: Env = process.env): DodoConfig | null {
   const year = env.DODO_PRODUCT_PLUS_YEAR?.trim();
   if (!apiKey || !month || !year || !PRODUCT_ID.test(month) || !PRODUCT_ID.test(year)) return null;
   const mode = apiKey.startsWith("dodo_live_") ? "live" : "test";
-  // Same rule as Razorpay: a test key on the production site would let anyone
-  // "buy" Plus with test cards, so it counts as payments off unless opted in.
-  if (mode === "test" && env.NODE_ENV === "production" && env.DODO_ALLOW_TEST_MODE !== "true") return null;
+  const only = (env.DODO_ONLY_USER_IDS ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  // A test key on the production site would let anyone "buy" Plus with test
+  // cards. So there it counts as payments off unless it is opted in AND
+  // limited to named users (the owner's own trial run).
+  if (mode === "test" && env.NODE_ENV === "production" && (env.DODO_ALLOW_TEST_MODE !== "true" || only.length === 0)) return null;
   return {
     apiKey,
     mode,
     baseUrl: mode === "live" ? "https://live.dodopayments.com" : "https://test.dodopayments.com",
     products: { plus_month: month, plus_year: year },
     webhookSecret: env.DODO_PAYMENTS_WEBHOOK_KEY?.trim() || null,
+    onlyUserIds: only.length ? only : null,
   };
+}
+
+/** Whether this user may start a Dodo checkout under the current configuration. */
+export function dodoOpenTo(cfg: DodoConfig, userId: string): boolean {
+  return !cfg.onlyUserIds || cfg.onlyUserIds.includes(userId);
 }
 
 // ---------------------------------------------------------------------------

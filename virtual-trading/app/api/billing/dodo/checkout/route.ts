@@ -3,7 +3,7 @@ import { and, count, eq, gte } from "drizzle-orm";
 import { crossSiteRejection } from "@/lib/request-guard";
 import { ensureUserRow, getCurrentAccount } from "@/lib/auth";
 import { isPlanId } from "@/lib/billing";
-import { createDodoCheckout, dodoConfig } from "@/lib/dodo";
+import { createDodoCheckout, dodoConfig, dodoOpenTo } from "@/lib/dodo";
 import { getDb } from "@/lib/db";
 import { track } from "@/lib/events";
 import { payments, users } from "@/lib/schema";
@@ -19,6 +19,7 @@ export async function POST(request: Request) {
   if (!userId) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   const cfg = dodoConfig();
   if (!cfg) return NextResponse.json({ error: "Payments are not set up yet." }, { status: 503 });
+  if (!dodoOpenTo(cfg, userId)) return NextResponse.json({ error: "Payments are not open yet." }, { status: 403 });
 
   const body = await request.json().catch(() => null);
   const plan = body?.plan;
