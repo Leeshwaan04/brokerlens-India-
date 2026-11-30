@@ -16,15 +16,14 @@
  *   page_type    data-page-type when the banner has one, else the first path segment (home for /)
  *   link_domain, link_url   where the click went (GA4's built-in outbound-link dimensions)
  *
- * First-party (IBSL banners only, data-ad="ibsl"): the same impression and click also go
- * through navigator.sendBeacon to /api/ad-event as 'imp' / 'click', carrying only banner id,
- * slot, page type, page path, referring site host and phone-or-desktop.
+ * This script sends nothing itself: GA4 is the only destination, through the page's gtag. The
+ * first-party beacon to /api/ad-event was removed on 30 Nov 2026: that endpoint is a Vercel
+ * function, production has been static on Cloudflare since mid-November, and every beacon
+ * came back 405 (a console error on each page with an IBSL banner).
  *
  * No cookie, no local storage, no IP address, no personal identifier is read or written here.
  * Banners have no close button; the Sponsored tag sits in their top-right corner.
  */
-const ENDPOINT = '/api/ad-event';
-
 // Link host -> partner id. Any other sponsored host is reported by its own host name.
 const PARTNERS = [
   [/(^|\.)indiabullssecurities\.(com|onelink\.me)$/, 'ibsl'],
@@ -82,27 +81,10 @@ function ga(name, el) {
   } catch (e) { /* tracking never breaks the page */ }
 }
 
-// First-party beacon, IBSL banners only (api/ad-event.js accepts nothing else).
-function beacon(type, el) {
-  const wrap = el.closest('[data-ad]');
-  if (!wrap) return;
-  let ref = '';
-  try { ref = document.referrer ? new URL(document.referrer).host : ''; } catch (e) { ref = ''; }
-  const payload = JSON.stringify({
-    v: 1, t: type, ad: wrap.dataset.ad, slot: wrap.dataset.slot, pt: wrap.dataset.pageType,
-    path: location.pathname.slice(0, 200), ref: ref.slice(0, 100), dev: window.innerWidth < 900 ? 'm' : 'd',
-  });
-  try {
-    if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: 'application/json' }))) return;
-  } catch (e) { /* fall through */ }
-  try { fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }); } catch (e) { /* tracking never breaks the page */ }
-}
-
 function onClick(e) {
   if (e.type === 'auxclick' && e.button !== 1) return; // middle-click opens the link too; right-click does not
   const link = e.target && e.target.closest ? e.target.closest(SPONSORED) : null;
   if (!link) return;
-  beacon('click', link);
   ga('sponsor_click', link);
 }
 // capture phase, so a handler that stops propagation further down cannot hide a click
@@ -121,7 +103,7 @@ function watch(el) {
         if (en.isIntersecting && en.intersectionRatio >= 0.5) {
           if (!timers.has(en.target)) {
             timers.set(en.target, setTimeout(() => {
-              beacon('imp', en.target); ga('sponsor_impression', en.target);
+              ga('sponsor_impression', en.target);
               io.unobserve(en.target); timers.delete(en.target);
             }, 1000));
           }

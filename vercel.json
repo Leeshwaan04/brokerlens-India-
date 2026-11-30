@@ -6795,6 +6795,2516 @@
       "permanent": true
     },
     {
+      "source": "/compare/stocks/adaniports-vs-hcltech/",
+      "destination": "/stock/adaniports/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/agl-vs-aegisvopak/",
+      "destination": "/stock/agl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/ahcl-vs-fcl/",
+      "destination": "/stock/ahcl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/allcargo-vs-redington/",
+      "destination": "/stock/allcargo/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/allcargo-vs-sonacoms/",
+      "destination": "/stock/allcargo/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/armee-vs-aye/",
+      "destination": "/stock/armee/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/awl-vs-cesc/",
+      "destination": "/stock/awl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/axisbank-vs-adaniports/",
+      "destination": "/stock/axisbank/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/bajajhfl-vs-lauruslabs/",
+      "destination": "/stock/bajajhfl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/bajajhind-vs-vmm/",
+      "destination": "/stock/bajajhind/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/bel-vs-rain/",
+      "destination": "/stock/bel/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/bel-vs-vincofe/",
+      "destination": "/stock/bel/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/belrise-vs-drreddy/",
+      "destination": "/stock/belrise/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/bharatforg-vs-balkrisind/",
+      "destination": "/stock/bharatforg/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/bhartiartl-vs-blel/",
+      "destination": "/stock/bhartiartl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/biocon-vs-sjvn/",
+      "destination": "/stock/biocon/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/canbk-vs-hikal/",
+      "destination": "/stock/canbk/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/canbk-vs-tmcv/",
+      "destination": "/stock/canbk/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/castrolind-vs-elecon/",
+      "destination": "/stock/castrolind/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/cgcl-vs-hindzinc/",
+      "destination": "/stock/cgcl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/cupid-vs-filatex/",
+      "destination": "/stock/cupid/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/cupid-vs-manappuram/",
+      "destination": "/stock/cupid/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/cupid-vs-network18/",
+      "destination": "/stock/cupid/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/cupid-vs-wipro/",
+      "destination": "/stock/cupid/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/electcast-vs-growwpower/",
+      "destination": "/stock/electcast/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/embdl-vs-smallcap/",
+      "destination": "/stock/embdl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/empower-vs-gmrp-ui/",
+      "destination": "/stock/empower/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/exideind-vs-techm/",
+      "destination": "/stock/exideind/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/federalbnk-vs-dlf/",
+      "destination": "/stock/federalbnk/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/glasswall-vs-policybzr/",
+      "destination": "/stock/glasswall/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/godrejprop-vs-sobha/",
+      "destination": "/stock/godrejprop/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/gold1-vs-sunpharma/",
+      "destination": "/stock/sunpharma/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/goldietf-vs-growwpower/",
+      "destination": "/compare/stocks/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/graphite-vs-gppl/",
+      "destination": "/stock/graphite/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/greavescot-vs-growwslvr/",
+      "destination": "/stock/greavescot/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/groww-vs-heg/",
+      "destination": "/stock/groww/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/groww-vs-pacedigitk/",
+      "destination": "/stock/groww/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/growwgold-vs-ablbl/",
+      "destination": "/stock/ablbl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/growwgold-vs-jmfinancil/",
+      "destination": "/stock/jmfinancil/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/growwpower-vs-paragmilk/",
+      "destination": "/stock/paragmilk/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/hcc-vs-mvelectro/",
+      "destination": "/stock/hcc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/hcc-vs-ntpc/",
+      "destination": "/stock/hcc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/hdfcbank-vs-rtnpower/",
+      "destination": "/stock/hdfcbank/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/hfcl-vs-shadowfax/",
+      "destination": "/stock/hfcl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/hindzinc-vs-mittal/",
+      "destination": "/stock/hindzinc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/hmaagro-vs-confipet/",
+      "destination": "/stock/hmaagro/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/hscl-vs-tbz/",
+      "destination": "/stock/hscl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/htel-vs-hexagon/",
+      "destination": "/stock/htel/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/hudco-vs-jswcement/",
+      "destination": "/stock/hudco/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/icicibank-vs-federalbnk/",
+      "destination": "/stock/icicibank/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/idea-vs-growwpower/",
+      "destination": "/stock/idea/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/ifci-vs-inoxgreen/",
+      "destination": "/stock/ifci/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/igl-vs-bslnifty/",
+      "destination": "/stock/igl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/indothai-vs-ptc/",
+      "destination": "/stock/indothai/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/infy-vs-oil/",
+      "destination": "/stock/infy/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/inoxgreen-vs-marksans/",
+      "destination": "/stock/inoxgreen/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/inoxwind-vs-belrise/",
+      "destination": "/stock/inoxwind/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/inoxwind-vs-gold1/",
+      "destination": "/stock/inoxwind/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/inoxwind-vs-til/",
+      "destination": "/stock/inoxwind/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/inoxwind-vs-vaml/",
+      "destination": "/stock/inoxwind/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/ioc-vs-bankindia/",
+      "destination": "/stock/ioc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/irb-vs-jswcement/",
+      "destination": "/stock/irb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/irb-vs-sbfc/",
+      "destination": "/stock/irb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/irb-vs-ujjivansfb/",
+      "destination": "/stock/irb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/jindworld-vs-mtartech/",
+      "destination": "/stock/jindworld/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/jppower-vs-jswinfra/",
+      "destination": "/stock/jppower/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/jsipl-vs-cgpower/",
+      "destination": "/stock/jsipl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/kissht-vs-jswcement/",
+      "destination": "/stock/kissht/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/ltf-vs-coforge/",
+      "destination": "/stock/ltf/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/manalipetc-vs-tnpetro/",
+      "destination": "/stock/manalipetc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/marsons-vs-belrise/",
+      "destination": "/stock/marsons/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/motherson-vs-bpcl/",
+      "destination": "/stock/motherson/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/motherson-vs-crompton/",
+      "destination": "/stock/motherson/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/motherson-vs-equitasbnk/",
+      "destination": "/stock/motherson/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/msumi-vs-tmcv/",
+      "destination": "/stock/msumi/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/nbcc-vs-growwgold/",
+      "destination": "/stock/nbcc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/nhpc-vs-ablbl/",
+      "destination": "/stock/nhpc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/pfc-vs-kpittech/",
+      "destination": "/stock/pfc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/pnb-vs-adanient/",
+      "destination": "/stock/pnb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/pnb-vs-adanigreen/",
+      "destination": "/stock/pnb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/pnb-vs-dhanbank/",
+      "destination": "/stock/pnb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/pnb-vs-equitasbnk/",
+      "destination": "/stock/pnb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/pnb-vs-kalyankjil/",
+      "destination": "/stock/pnb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/pwl-vs-northarc/",
+      "destination": "/stock/pwl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/rain-vs-hindalco/",
+      "destination": "/stock/rain/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/rain-vs-itchotels/",
+      "destination": "/stock/rain/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/reliance-vs-bhartiartl/",
+      "destination": "/stock/reliance/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/rpower-vs-jyotistruc/",
+      "destination": "/stock/rpower/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/rpower-vs-utkarshbnk/",
+      "destination": "/stock/rpower/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/rtnpower-vs-tatainvest/",
+      "destination": "/stock/rtnpower/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/sagility-vs-hexagon/",
+      "destination": "/stock/sagility/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/sagility-vs-leapind/",
+      "destination": "/stock/sagility/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/sagility-vs-lemontree/",
+      "destination": "/stock/sagility/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/sagility-vs-network18/",
+      "destination": "/stock/sagility/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/sbc-vs-urbanco/",
+      "destination": "/stock/sbc/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/sbicard-vs-emudhra/",
+      "destination": "/stock/sbicard/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/sbin-vs-hindzinc/",
+      "destination": "/stock/sbin/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/shareindia-vs-exideind/",
+      "destination": "/stock/shareindia/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/silver1-vs-infy/",
+      "destination": "/stock/infy/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/silveradd-vs-hindalco/",
+      "destination": "/stock/hindalco/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/silverbees-vs-kpittech/",
+      "destination": "/stock/kpittech/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/silverbees-vs-manappuram/",
+      "destination": "/stock/manappuram/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/smallcap-vs-dhanbank/",
+      "destination": "/stock/dhanbank/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/smcglobal-vs-hdfcsilver/",
+      "destination": "/stock/smcglobal/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/stallion-vs-texrail/",
+      "destination": "/stock/stallion/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/subexltd-vs-bankindia/",
+      "destination": "/stock/subexltd/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/sunpharma-vs-zyduslife/",
+      "destination": "/stock/sunpharma/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/suzlon-vs-mpimanipal/",
+      "destination": "/stock/suzlon/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/tatagold-vs-elecon/",
+      "destination": "/stock/elecon/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/tatapower-vs-sjvn/",
+      "destination": "/stock/tatapower/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/tatasteel-vs-pplpharma/",
+      "destination": "/stock/tatasteel/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/ujjivansfb-vs-karurvysya/",
+      "destination": "/stock/ujjivansfb/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/visl-vs-irb/",
+      "destination": "/stock/visl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/visl-vs-ptc/",
+      "destination": "/stock/visl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/vmm-vs-inoxgreen/",
+      "destination": "/stock/vmm/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/vogl-vs-rvnl/",
+      "destination": "/stock/vogl/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/wipro-vs-esds/",
+      "destination": "/stock/wipro/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/stocks/zeel-vs-emil/",
+      "destination": "/stock/zeel/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/axis-mutual-fund-axis-bse-sensex-index-fund-vs-groww-mutual-fund-groww-nifty-next-50-index-fund/",
+      "destination": "/fund/axis-mutual-fund-axis-bse-sensex-index-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/axis-mutual-fund-axis-overnight-fund-vs-trust-mutual-fund-trustmf-overnight-fund/",
+      "destination": "/fund/axis-mutual-fund-axis-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund-vs-bank-of-india-mutual-fund-bank-of-india-small-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund-vs-dsp-mutual-fund-dsp-small-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund-vs-edelweiss-mutual-fund-edelweiss-small-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund-vs-hdfc-mutual-fund-hdfc-small-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund-vs-quant-mutual-fund-quant-small-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund-vs-sbi-mutual-fund-sbi-small-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-large-cap-fund-vs-dsp-mutual-fund-dsp-large-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-large-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-large-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-liquid-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-liquid-fund-vs-whiteoak-capital-mutual-fund-whiteoak-capital-liquid-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-flexi-cap-fund-vs-dsp-mutual-fund-dsp-flexi-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-flexi-cap-fund-vs-quant-mutual-fund-quant-flexi-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-large-cap-fund-vs-baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-large-cap-fund-vs-icici-prudential-mutual-fund-icici-prudential-large-cap-fund-erstwhile-bluechip-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-liquid-fund-vs-edelweiss-mutual-fund-edelweiss-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-liquid-fund-vs-groww-mutual-fund-groww-liquid-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-liquid-fund-vs-groww-mutual-fund-groww-short-term-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-liquid-fund-vs-iti-mutual-fund-iti-liquid-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-liquid-fund-vs-nj-mutual-fund-nj-overnight-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-liquid-fund-vs-sbi-mutual-fund-sbi-liquid-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-small-cap-fund-vs-dsp-mutual-fund-dsp-small-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-small-cap-fund-vs-edelweiss-mutual-fund-edelweiss-small-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-small-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-small-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-small-cap-fund-vs-pgim-india-mutual-fund-pgim-india-small-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-arbitrage-fund-vs-capitalmind-mutual-fund-capitalmind-arbitrage-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-arbitrage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-flexi-cap-fund-vs-quant-mutual-fund-quant-flexi-cap-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-and-mid-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-large-mid-cap-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-and-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-and-mid-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-large-and-midcap-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-and-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-and-mid-cap-fund-vs-sundaram-mutual-fund-sundaram-large-and-midcap-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-and-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-large-cap-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-cap-fund-vs-nippon-india-mutual-fund-nippon-india-large-cap-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-overnight-fund-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/canara-robeco-mutual-fund-canara-robeco-liquid-fund-vs-ask-mutual-fund-ask-liquid-fund/",
+      "destination": "/fund/canara-robeco-mutual-fund-canara-robeco-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/canara-robeco-mutual-fund-canara-robeco-liquid-fund-vs-mirae-asset-mutual-fund-mirae-asset-ultra-short-term-fund/",
+      "destination": "/fund/canara-robeco-mutual-fund-canara-robeco-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/canara-robeco-mutual-fund-canara-robeco-liquid-fund-vs-shriram-mutual-fund-shriram-liquid-fund/",
+      "destination": "/fund/canara-robeco-mutual-fund-canara-robeco-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/canara-robeco-mutual-fund-canara-robeco-liquid-fund-vs-uti-mutual-fund-uti-bse-sensex-etf/",
+      "destination": "/fund/canara-robeco-mutual-fund-canara-robeco-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/canara-robeco-mutual-fund-canara-robeco-liquid-fund-vs-uti-mutual-fund-uti-money-market-fund/",
+      "destination": "/fund/canara-robeco-mutual-fund-canara-robeco-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/canara-robeco-mutual-fund-canara-robeco-overnight-fund-vs-nj-mutual-fund-nj-overnight-fund/",
+      "destination": "/fund/canara-robeco-mutual-fund-canara-robeco-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/canara-robeco-mutual-fund-canara-robeco-overnight-fund-vs-sbi-mutual-fund-sbi-bse-sensex-etf/",
+      "destination": "/fund/canara-robeco-mutual-fund-canara-robeco-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/capitalmind-mutual-fund-capitalmind-arbitrage-fund-vs-hdfc-mutual-fund-hdfc-arbitrage-fund/",
+      "destination": "/fund/capitalmind-mutual-fund-capitalmind-arbitrage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/capitalmind-mutual-fund-capitalmind-flexi-cap-fund-vs-old-bridge-mutual-fund-old-bridge-flexi-cap-fund/",
+      "destination": "/fund/capitalmind-mutual-fund-capitalmind-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-bse-liquid-rate-etf-vs-lic-mutual-fund-lic-mf-bse-sensex-etf/",
+      "destination": "/fund/dsp-mutual-fund-dsp-bse-liquid-rate-etf/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-large-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-large-cap-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-large-cap-fund-vs-ppfas-mutual-fund-parag-parikh-large-cap-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-nifty-1d-rate-liquid-etf-vs-nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees/",
+      "destination": "/fund/dsp-mutual-fund-dsp-nifty-1d-rate-liquid-etf/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-ultra-short-term-fund-vs-jio-blackrock-mutual-fund-jioblackrock-ultra-short-to-short-term-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2031-vs-edelweiss-mutual-fund-bharat-bond-etf-april-2033/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2031/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2031-vs-groww-mutual-fund-groww-overnight-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2031/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2031-vs-invesco-mutual-fund-invesco-india-nifty-g-sec-sep-2032-index-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2031/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2031-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2031/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-multi-cap-fund-vs-axis-mutual-fund-axis-multicap-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-multi-cap-fund-vs-hdfc-mutual-fund-hdfc-multi-cap-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-multi-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-multi-cap-fund-vs-quant-mutual-fund-quant-multi-cap-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-multi-cap-fund-vs-sundaram-mutual-fund-sundaram-multi-cap-fund-formerly-known-as-principal-multi-cap-growth-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-balanced-advantage-fund-vs-kotak-mahindra-mutual-fund-kotak-balanced-advantage-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-balanced-advantage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-balanced-advantage-fund-vs-quant-mutual-fund-quant-dynamic-asset-allocation-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-balanced-advantage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-360-one-mutual-fund-360-one-liquid-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-ask-mutual-fund-ask-liquid-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-edelweiss-mutual-fund-edelweiss-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/groww-mutual-fund-groww-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-edelweiss-mutual-fund-edelweiss-overnight-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-jio-blackrock-mutual-fund-jioblackrock-overnight-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-the-wealth-company-mutual-fund-the-wealth-company-liquid-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-short-term-fund-vs-hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-short-term-fund-vs-helios-mutual-fund-helios-overnight-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-short-term-fund-vs-invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-short-term-fund-vs-jio-blackrock-mutual-fund-jioblackrock-overnight-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-short-term-fund-vs-lic-mutual-fund-lic-mf-overnight-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-short-term-fund-vs-sbi-mutual-fund-sbi-nifty-1d-rate-liquid-etf-idcw/",
+      "destination": "/fund/groww-mutual-fund-groww-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/groww-mutual-fund-groww-short-term-fund-vs-whiteoak-capital-mutual-fund-whiteoak-capital-liquid-fund/",
+      "destination": "/fund/groww-mutual-fund-groww-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-elss-tax-saver-fund-vs-edelweiss-mutual-fund-bharat-bond-etf-april-2033/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-angel-one-mutual-fund-angel-one-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-axis-mutual-fund-axis-floating-interest-rates-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-bank-of-india-mutual-fund-bank-of-india-overnight-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-edelweiss-mutual-fund-edelweiss-overnight-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-large-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-jm-financial-mutual-fund-jm-overnight-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-lic-mutual-fund-lic-mf-flexi-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-nippon-india-mutual-fund-nippon-india-etf-nifty-infrastructure-bees/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-flexi-cap-fund-vs-quant-mutual-fund-quant-flexi-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-large-cap-fund-vs-edelweiss-mutual-fund-edelweiss-ultra-short-to-short-term-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-large-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-large-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-large-cap-fund-vs-jio-blackrock-mutual-fund-jioblackrock-short-term-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-large-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-large-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-large-cap-fund-vs-quant-mutual-fund-quant-large-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-large-cap-fund-vs-unifi-mutual-fund-unifi-liquid-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-money-market-fund-vs-ask-mutual-fund-ask-liquid-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-money-market-fund-vs-dsp-mutual-fund-dsp-ultra-short-term-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-money-market-fund-vs-franklin-templeton-mutual-fund-franklin-india-elss-tax-saver-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-money-market-fund-vs-groww-mutual-fund-groww-dynamic-term-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-money-market-fund-vs-nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-money-market-fund-vs-ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-multi-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-multi-cap-fund-vs-quant-mutual-fund-quant-multi-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hdfc-mutual-fund-hdfc-small-cap-fund-vs-nippon-india-mutual-fund-nippon-india-small-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/helios-mutual-fund-helios-overnight-fund-vs-360-one-mutual-fund-360-one-overnight-fund/",
+      "destination": "/fund/helios-mutual-fund-helios-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/helios-mutual-fund-helios-overnight-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/helios-mutual-fund-helios-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/helios-mutual-fund-helios-overnight-fund-vs-jio-blackrock-mutual-fund-jioblackrock-short-term-fund/",
+      "destination": "/fund/helios-mutual-fund-helios-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hsbc-mutual-fund-hsbc-liquid-fund-vs-angel-one-mutual-fund-angel-one-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/hsbc-mutual-fund-hsbc-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hsbc-mutual-fund-hsbc-liquid-fund-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/hsbc-mutual-fund-hsbc-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hsbc-mutual-fund-hsbc-overnight-fund-vs-franklin-templeton-mutual-fund-franklin-india-overnight-fund/",
+      "destination": "/fund/hsbc-mutual-fund-hsbc-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hsbc-mutual-fund-hsbc-overnight-fund-vs-icici-prudential-mutual-fund-icici-prudential-large-mid-cap-fund/",
+      "destination": "/fund/hsbc-mutual-fund-hsbc-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/hsbc-mutual-fund-hsbc-overnight-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/hsbc-mutual-fund-hsbc-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-icici-prudential-balanced-advantage-fund-vs-the-wealth-company-mutual-fund-the-wealth-company-balanced-advantage-fund/",
+      "destination": "/fund/icici-prudential-mutual-fund-icici-prudential-balanced-advantage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-icici-prudential-dynamic-asset-allocation-passive-fof-vs-icici-prudential-mutual-fund-icici-prudential-balanced-advantage-fund/",
+      "destination": "/fund/icici-prudential-mutual-fund-icici-prudential-dynamic-asset-allocation-passive-fof/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-icici-prudential-large-cap-fund-erstwhile-bluechip-fund-vs-kotak-mahindra-mutual-fund-kotak-large-cap-fund/",
+      "destination": "/fund/icici-prudential-mutual-fund-icici-prudential-large-cap-fund-erstwhile-bluechip-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-icici-prudential-large-cap-fund-erstwhile-bluechip-fund-vs-nippon-india-mutual-fund-nippon-india-large-cap-fund/",
+      "destination": "/fund/icici-prudential-mutual-fund-icici-prudential-large-cap-fund-erstwhile-bluechip-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-icici-prudential-large-cap-fund-erstwhile-bluechip-fund-vs-pgim-india-mutual-fund-pgim-india-large-cap-fund/",
+      "destination": "/fund/icici-prudential-mutual-fund-icici-prudential-large-cap-fund-erstwhile-bluechip-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund-vs-hdfc-mutual-fund-hdfc-value-fund/",
+      "destination": "/fund/icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-il-fs-infrastructure-debt-fund-series-2b-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-il-fs-infrastructure-fund-series-1b-vs-hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "destination": "/fund/hdfc-mutual-fund-hdfc-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/icici-prudential-mutual-fund-il-fs-infrastructure-fund-series-1b-vs-ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund-vs-edelweiss-mutual-fund-edelweiss-arbitrage-fund/",
+      "destination": "/fund/invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund-vs-edelweiss-mutual-fund-edelweiss-ultra-short-term-fund/",
+      "destination": "/fund/invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/invesco-mutual-fund-invesco-india-short-term-fund-vs-hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "destination": "/fund/invesco-mutual-fund-invesco-india-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/invesco-mutual-fund-invesco-india-short-term-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/invesco-mutual-fund-invesco-india-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/invesco-mutual-fund-invesco-india-short-term-fund-vs-invesco-mutual-fund-invesco-india-banking-and-psu-debt-fund/",
+      "destination": "/fund/invesco-mutual-fund-invesco-india-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/invesco-mutual-fund-invesco-india-short-term-fund-vs-jio-blackrock-mutual-fund-jioblackrock-money-market-fund/",
+      "destination": "/fund/invesco-mutual-fund-invesco-india-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/invesco-mutual-fund-invesco-india-short-term-fund-vs-sundaram-mutual-fund-sundaram-ultra-short-to-short-term-fund-formerly-known-as-sundaram-low-duration-fund/",
+      "destination": "/fund/invesco-mutual-fund-invesco-india-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/iti-mutual-fund-iti-liquid-fund-vs-aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-large-mid-cap-fund/",
+      "destination": "/fund/iti-mutual-fund-iti-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/iti-mutual-fund-iti-liquid-fund-vs-helios-mutual-fund-helios-overnight-fund/",
+      "destination": "/fund/iti-mutual-fund-iti-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/iti-mutual-fund-iti-liquid-fund-vs-mirae-asset-mutual-fund-mirae-asset-money-market-fund/",
+      "destination": "/fund/iti-mutual-fund-iti-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/jio-blackrock-mutual-fund-jioblackrock-liquid-fund-vs-aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-midcap-fund/",
+      "destination": "/fund/jio-blackrock-mutual-fund-jioblackrock-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/jio-blackrock-mutual-fund-jioblackrock-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-bse-liquid-rate-etf-idcw/",
+      "destination": "/fund/jio-blackrock-mutual-fund-jioblackrock-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/jio-blackrock-mutual-fund-jioblackrock-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/jio-blackrock-mutual-fund-jioblackrock-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/jio-blackrock-mutual-fund-jioblackrock-liquid-fund-vs-nippon-india-mutual-fund-nippon-india-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/jio-blackrock-mutual-fund-jioblackrock-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/jio-blackrock-mutual-fund-jioblackrock-liquid-fund-vs-sbi-mutual-fund-sbi-bse-sensex-next-50-etf/",
+      "destination": "/fund/jio-blackrock-mutual-fund-jioblackrock-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/jio-blackrock-mutual-fund-jioblackrock-liquid-fund-vs-sbi-mutual-fund-sbi-nifty-1d-rate-liquid-etf-idcw/",
+      "destination": "/fund/jio-blackrock-mutual-fund-jioblackrock-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/jio-blackrock-mutual-fund-jioblackrock-overnight-fund-vs-sbi-mutual-fund-sbi-bse-sensex-next-50-etf/",
+      "destination": "/fund/jio-blackrock-mutual-fund-jioblackrock-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-liquid-fund-vs-hdfc-mutual-fund-hdfc-large-cap-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-liquid-fund-vs-kotak-mahindra-mutual-fund-kotak-overnight-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-liquid-fund-vs-lic-mutual-fund-lic-mf-liquid-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-liquid-fund-vs-nj-mutual-fund-nj-overnight-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-liquid-fund-vs-ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-liquid-fund-vs-uti-mutual-fund-uti-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-liquid-fund-vs-uti-mutual-fund-uti-ultra-short-term-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-angel-one-mutual-fund-angel-one-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-bank-of-india-mutual-fund-bank-of-india-liquid-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-groww-mutual-fund-groww-dynamic-term-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-hdfc-mutual-fund-hdfc-value-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-icici-prudential-mutual-fund-icici-prudential-bse-liquid-rate-etf-idcw/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-kotak-mahindra-mutual-fund-kotak-nifty-1d-rate-liquid-etf/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-kotak-mahindra-mutual-fund-kotak-overnight-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-uti-mutual-fund-uti-ultra-short-to-short-term-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-money-market-fund-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-overnight-fund-vs-icici-prudential-mutual-fund-icici-prudential-bse-liquid-rate-etf-growth/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-overnight-fund-vs-icici-prudential-mutual-fund-icici-prudential-bse-liquid-rate-etf-idcw/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-overnight-fund-vs-icici-prudential-mutual-fund-icici-prudential-large-mid-cap-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-small-cap-fund-vs-sbi-mutual-fund-sbi-small-cap-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-ultra-short-to-short-term-fund-vs-axis-mutual-fund-axis-money-market-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-ultra-short-to-short-term-fund-vs-lic-mutual-fund-lic-mf-money-market-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/kotak-mahindra-mutual-fund-kotak-ultra-short-to-short-term-fund-vs-trust-mutual-fund-trustmf-short-term-fund/",
+      "destination": "/fund/kotak-mahindra-mutual-fund-kotak-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/lic-mutual-fund-lic-mf-liquid-fund-vs-hsbc-mutual-fund-hsbc-ultra-short-term-fund/",
+      "destination": "/fund/lic-mutual-fund-lic-mf-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/lic-mutual-fund-lic-mf-liquid-fund-vs-mahindra-manulife-mutual-fund-mahindra-manulife-ultra-short-term-fund/",
+      "destination": "/fund/lic-mutual-fund-lic-mf-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/lic-mutual-fund-lic-mf-liquid-fund-vs-nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees/",
+      "destination": "/fund/lic-mutual-fund-lic-mf-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/lic-mutual-fund-lic-mf-liquid-fund-vs-uti-mutual-fund-uti-ultra-short-to-short-term-fund/",
+      "destination": "/fund/lic-mutual-fund-lic-mf-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/mirae-asset-mutual-fund-mirae-asset-nifty-1d-rate-liquid-etf-growth-vs-nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees/",
+      "destination": "/fund/mirae-asset-mutual-fund-mirae-asset-nifty-1d-rate-liquid-etf-growth/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/mirae-asset-mutual-fund-mirae-asset-overnight-fund-vs-edelweiss-mutual-fund-edelweiss-ultra-short-to-short-term-fund/",
+      "destination": "/fund/mirae-asset-mutual-fund-mirae-asset-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-elss-tax-saver-fund-vs-axis-mutual-fund-axis-elss-tax-saver-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-elss-tax-saver-fund-vs-navi-mutual-fund-navi-elss-tax-saver-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-elss-tax-saver-fund-vs-ppfas-mutual-fund-parag-parikh-elss-tax-saver-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-flexi-cap-fund-vs-navi-mutual-fund-navi-flexi-cap-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-flexi-cap-fund-vs-quant-mutual-fund-quant-flexi-cap-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-large-cap-fund-vs-nippon-india-mutual-fund-nippon-india-large-cap-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund-vs-canara-robeco-mutual-fund-canara-robeco-multi-cap-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund-vs-quant-mutual-fund-quant-multi-cap-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund-vs-union-mutual-fund-union-multicap-fund/",
+      "destination": "/fund/motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/navi-mutual-fund-navi-elss-tax-saver-nifty50-index-fund-vs-ppfas-mutual-fund-parag-parikh-elss-tax-saver-fund/",
+      "destination": "/fund/navi-mutual-fund-navi-elss-tax-saver-nifty50-index-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/navi-mutual-fund-navi-elss-tax-saver-nifty50-index-fund-vs-sbi-mutual-fund-sbi-elss-tax-saver-fund/",
+      "destination": "/fund/navi-mutual-fund-navi-elss-tax-saver-nifty50-index-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees-vs-nippon-india-mutual-fund-nippon-india-etf-nifty-infrastructure-bees/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-flexi-cap-fund-vs-quant-mutual-fund-quant-flexi-cap-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-large-cap-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund-vs-invesco-mutual-fund-invesco-india-medium-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund-vs-jio-blackrock-mutual-fund-jioblackrock-money-market-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund-vs-kotak-mahindra-mutual-fund-kotak-corporate-bond-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund-vs-mahindra-manulife-mutual-fund-mahindra-manulife-ultra-short-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund-vs-nippon-india-mutual-fund-nippon-india-money-market-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund-vs-shriram-mutual-fund-shriram-liquid-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund-vs-sundaram-mutual-fund-sundaram-mid-cap-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-growth-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-large-mid-cap-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-bank-of-india-mutual-fund-bank-of-india-overnight-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-edelweiss-mutual-fund-edelweiss-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-groww-mutual-fund-groww-short-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-hdfc-mutual-fund-hdfc-nifty-1d-rate-liquid-etf/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-invesco-mutual-fund-invesco-india-money-market-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-jio-blackrock-mutual-fund-jioblackrock-ultra-short-to-short-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-mirae-asset-mutual-fund-mirae-asset-overnight-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-quantum-mutual-fund-quantum-liquid-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-shriram-mutual-fund-shriram-money-market-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-tata-mutual-fund-tata-ultra-short-to-short-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-liquid-fund-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-money-market-fund-vs-axis-mutual-fund-axis-liquid-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-money-market-fund-vs-groww-mutual-fund-groww-short-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-money-market-fund-vs-invesco-mutual-fund-invesco-india-liquid-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-money-market-fund-vs-nippon-india-mutual-fund-nippon-india-ultra-short-to-short-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-money-market-fund-vs-sbi-mutual-fund-sbi-liquid-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-money-market-fund-vs-trust-mutual-fund-trustmf-overnight-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-ultra-short-to-short-term-fund-vs-groww-mutual-fund-groww-overnight-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-ultra-short-to-short-term-fund-vs-groww-mutual-fund-groww-short-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-ultra-short-to-short-term-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-vision-large-mid-cap-fund-vs-axis-mutual-fund-axis-long-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-vision-large-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-vision-large-mid-cap-fund-vs-invesco-mutual-fund-invesco-india-nifty-g-sec-jul-2027-index-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-vision-large-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/nippon-india-mutual-fund-nippon-india-vision-large-mid-cap-fund-vs-jio-blackrock-mutual-fund-jioblackrock-short-term-fund/",
+      "destination": "/fund/nippon-india-mutual-fund-nippon-india-vision-large-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/pgim-india-mutual-fund-pgim-india-balanced-advantage-fund-vs-ppfas-mutual-fund-parag-parikh-dynamic-asset-allocation-fund/",
+      "destination": "/fund/pgim-india-mutual-fund-pgim-india-balanced-advantage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-large-cap-fund-vs-quant-mutual-fund-quant-large-cap-fund/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-angel-one-mutual-fund-angel-one-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-overnight-fund/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-dsp-mutual-fund-dsp-overnight-fund/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-hdfc-mutual-fund-hdfc-nifty-1d-rate-liquid-etf/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-bse-sensex-etf/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-mirae-asset-mutual-fund-mirae-asset-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-nippon-india-mutual-fund-nippon-india-etf-bse-sensex/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-shriram-mutual-fund-shriram-overnight-fund/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/ppfas-mutual-fund-parag-parikh-liquid-fund-vs-uti-mutual-fund-uti-bse-sensex-etf/",
+      "destination": "/fund/ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/quant-mutual-fund-quant-elss-tax-saver-fund-vs-quantum-mutual-fund-quantum-elss-tax-saver-fund/",
+      "destination": "/fund/quant-mutual-fund-quant-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/quant-mutual-fund-quant-small-cap-fund-vs-quantum-mutual-fund-quantum-small-cap-fund/",
+      "destination": "/fund/quant-mutual-fund-quant-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/quantum-mutual-fund-quantum-elss-tax-saver-fund-vs-taurus-mutual-fund-taurus-elss-tax-saver-fund/",
+      "destination": "/fund/quantum-mutual-fund-quantum-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-contra-fund-vs-bandhan-mutual-fund-bandhan-contra-fund/",
+      "destination": "/fund/sbi-mutual-fund-sbi-contra-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-multicap-fund-vs-union-mutual-fund-union-multicap-fund/",
+      "destination": "/fund/sbi-mutual-fund-sbi-multicap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-ultra-short-term-fund-vs-aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-crisil-liquid-overnight-etf/",
+      "destination": "/fund/sbi-mutual-fund-sbi-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-ultra-short-term-fund-vs-uti-mutual-fund-uti-overnight-fund/",
+      "destination": "/fund/sbi-mutual-fund-sbi-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund-vs-axis-mutual-fund-axis-long-term-fund/",
+      "destination": "/fund/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund-vs-hdfc-mutual-fund-hdfc-nifty-1d-rate-liquid-etf/",
+      "destination": "/fund/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund-vs-jio-blackrock-mutual-fund-jioblackrock-overnight-fund/",
+      "destination": "/fund/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund-vs-ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "destination": "/fund/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund-vs-whiteoak-capital-mutual-fund-whiteoak-capital-liquid-fund/",
+      "destination": "/fund/sbi-mutual-fund-sbi-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/shriram-mutual-fund-shriram-elss-tax-saver-fund-vs-sundaram-mutual-fund-sundaram-elss-tax-saver-fund/",
+      "destination": "/fund/shriram-mutual-fund-shriram-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/shriram-mutual-fund-shriram-money-market-fund-vs-icici-prudential-mutual-fund-icici-prudential-bse-liquid-rate-etf-idcw/",
+      "destination": "/fund/shriram-mutual-fund-shriram-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/shriram-mutual-fund-shriram-overnight-fund-vs-lakshya-mutual-fund-lakshya-overnight-fund/",
+      "destination": "/fund/shriram-mutual-fund-shriram-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-elss-tax-saver-fund-vs-taurus-mutual-fund-taurus-elss-tax-saver-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund-vs-axis-mutual-fund-axis-multicap-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund-vs-canara-robeco-mutual-fund-canara-robeco-multi-cap-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund-vs-edelweiss-mutual-fund-edelweiss-multi-cap-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund-vs-hdfc-mutual-fund-hdfc-multi-cap-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund-vs-iti-mutual-fund-iti-multi-cap-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund-vs-pgim-india-mutual-fund-pgim-india-multi-cap-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund-vs-quant-mutual-fund-quant-multi-cap-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-mid-cap-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/sundaram-mutual-fund-sundaram-mid-cap-fund-vs-invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund/",
+      "destination": "/fund/sundaram-mutual-fund-sundaram-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/the-wealth-company-mutual-fund-the-wealth-company-liquid-fund-vs-nippon-india-mutual-fund-nippon-india-etf-bse-sensex/",
+      "destination": "/fund/the-wealth-company-mutual-fund-the-wealth-company-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-axis-mutual-fund-axis-long-term-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-bajaj-finserv-mutual-fund-bajaj-finserv-liquid-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-bajaj-finserv-mutual-fund-bajaj-finserv-ultra-short-to-short-term-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-edelweiss-mutual-fund-edelweiss-ultra-short-to-short-term-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-hdfc-mutual-fund-hdfc-nifty-1d-rate-liquid-etf/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-jio-blackrock-mutual-fund-jioblackrock-money-market-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-nj-mutual-fund-nj-overnight-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-shriram-mutual-fund-shriram-liquid-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days-vs-taurus-mutual-fund-taurus-liquid-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-liquid-fund-vs-shriram-mutual-fund-shriram-liquid-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-liquid-fund-vs-trust-mutual-fund-trustmf-money-market-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-money-market-fund-vs-capitalmind-mutual-fund-capitalmind-liquid-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-money-market-fund-vs-jio-blackrock-mutual-fund-jioblackrock-ultra-short-to-short-term-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-money-market-fund-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-overnight-fund-vs-edelweiss-mutual-fund-edelweiss-ultra-short-to-short-term-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-overnight-fund-vs-helios-mutual-fund-helios-overnight-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-overnight-fund-vs-trust-mutual-fund-trustmf-corporate-bond-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-short-term-fund-vs-invesco-mutual-fund-invesco-india-nifty-g-sec-jul-2027-index-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/trust-mutual-fund-trustmf-short-term-fund-vs-jio-blackrock-mutual-fund-jioblackrock-short-term-fund/",
+      "destination": "/fund/trust-mutual-fund-trustmf-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/unifi-mutual-fund-unifi-liquid-fund-vs-bajaj-finserv-mutual-fund-bajaj-finserv-ultra-short-to-short-term-fund/",
+      "destination": "/fund/unifi-mutual-fund-unifi-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/unifi-mutual-fund-unifi-liquid-fund-vs-capitalmind-mutual-fund-capitalmind-liquid-fund/",
+      "destination": "/fund/unifi-mutual-fund-unifi-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/unifi-mutual-fund-unifi-liquid-fund-vs-sbi-mutual-fund-sbi-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/unifi-mutual-fund-unifi-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/union-mutual-fund-union-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-overnight-fund/",
+      "destination": "/fund/union-mutual-fund-union-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/union-mutual-fund-union-liquid-fund-vs-nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees/",
+      "destination": "/fund/union-mutual-fund-union-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-money-market-fund-vs-groww-mutual-fund-groww-overnight-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-money-market-fund-vs-iti-mutual-fund-iti-overnight-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-money-market-fund-vs-jio-blackrock-mutual-fund-jioblackrock-overnight-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-money-market-fund-vs-shriram-mutual-fund-shriram-liquid-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-ultra-short-term-fund-vs-bajaj-finserv-mutual-fund-bajaj-finserv-liquid-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-ultra-short-term-fund-vs-jio-blackrock-mutual-fund-jioblackrock-short-term-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-ultra-short-term-fund-vs-lic-mutual-fund-lic-mf-money-market-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-ultra-short-term-fund-vs-unifi-mutual-fund-unifi-liquid-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-ultra-short-to-short-term-fund-vs-ask-mutual-fund-ask-liquid-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-ultra-short-to-short-term-fund-vs-axis-mutual-fund-axis-money-market-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-ultra-short-to-short-term-fund-vs-iti-mutual-fund-iti-liquid-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/uti-mutual-fund-uti-ultra-short-to-short-term-fund-vs-union-mutual-fund-union-overnight-fund/",
+      "destination": "/fund/uti-mutual-fund-uti-ultra-short-to-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/whiteoak-capital-mutual-fund-whiteoak-capital-liquid-fund-vs-trust-mutual-fund-trustmf-liquid-fund/",
+      "destination": "/fund/whiteoak-capital-mutual-fund-whiteoak-capital-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund-vs-icici-prudential-mutual-fund-icici-prudential-bse-liquid-rate-etf-idcw/",
+      "destination": "/fund/zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund-vs-icici-prudential-mutual-fund-icici-prudential-elss-tax-saver-fund/",
+      "destination": "/fund/zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund-vs-nippon-india-mutual-fund-nippon-india-etf-bse-sensex/",
+      "destination": "/fund/zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/360-one-mutual-fund-360-one-liquid-fund-vs-kotak-mahindra-mutual-fund-kotak-nifty-1d-rate-liquid-etf/",
+      "destination": "/fund/360-one-mutual-fund-360-one-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/360-one-mutual-fund-360-one-liquid-fund-vs-trust-mutual-fund-trustmf-liquid-fund/",
+      "destination": "/fund/360-one-mutual-fund-360-one-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/abakkus-mutual-fund-abakkus-small-cap-fund-vs-lic-mutual-fund-lic-mf-small-cap-fund/",
+      "destination": "/fund/abakkus-mutual-fund-abakkus-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-large-cap-fund-vs-dsp-mutual-fund-dsp-large-cap-fund/",
+      "destination": "/fund/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-large-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-large-cap-fund/",
+      "destination": "/fund/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-nifty-next-50-etf-vs-groww-mutual-fund-groww-nifty-50-index-fund/",
+      "destination": "/fund/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-nifty-next-50-etf/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-small-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-small-cap-fund/",
+      "destination": "/fund/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-small-cap-fund-vs-sundaram-mutual-fund-sundaram-small-cap-fund/",
+      "destination": "/fund/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-value-fund-vs-hdfc-mutual-fund-hdfc-value-fund/",
+      "destination": "/fund/aditya-birla-sun-life-mutual-fund-aditya-birla-sun-life-value-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/axis-mutual-fund-axis-liquid-fund-vs-lic-mutual-fund-lic-mf-money-market-fund/",
+      "destination": "/fund/axis-mutual-fund-axis-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/axis-mutual-fund-axis-long-term-fund-vs-icici-prudential-mutual-fund-icici-prudential-bse-liquid-rate-etf-idcw/",
+      "destination": "/fund/axis-mutual-fund-axis-long-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/axis-mutual-fund-axis-long-term-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/axis-mutual-fund-axis-long-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-balanced-advantage-fund-vs-bank-of-india-mutual-fund-bank-of-india-balanced-advantage-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-balanced-advantage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-flexi-cap-fund-vs-dsp-mutual-fund-dsp-flexi-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-flexi-cap-fund-vs-iti-mutual-fund-iti-flexi-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-large-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-large-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-large-cap-fund-vs-quant-mutual-fund-quant-large-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-liquid-fund-vs-edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-liquid-fund-vs-hdfc-mutual-fund-hdfc-liquid-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-liquid-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-multi-cap-fund-vs-iti-mutual-fund-iti-multi-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-multi-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-multi-cap-fund-vs-pgim-india-mutual-fund-pgim-india-multi-cap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bajaj-finserv-mutual-fund-bajaj-finserv-multi-cap-fund-vs-union-mutual-fund-union-multicap-fund/",
+      "destination": "/fund/bajaj-finserv-mutual-fund-bajaj-finserv-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-balanced-advantage-fund-vs-bank-of-india-mutual-fund-bank-of-india-balanced-advantage-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-balanced-advantage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-balanced-advantage-fund-vs-the-wealth-company-mutual-fund-the-wealth-company-balanced-advantage-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-balanced-advantage-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-flexi-cap-fund-vs-dsp-mutual-fund-dsp-flexi-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-flexi-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-flexi-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-multi-cap-fund-vs-iti-mutual-fund-iti-multi-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-multi-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-multi-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-small-cap-fund-vs-dsp-mutual-fund-dsp-small-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-small-cap-fund-vs-edelweiss-mutual-fund-edelweiss-small-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-small-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-small-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-small-cap-fund-vs-nippon-india-mutual-fund-nippon-india-small-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-small-cap-fund-vs-quant-mutual-fund-quant-small-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bandhan-mutual-fund-bandhan-small-cap-fund-vs-sundaram-mutual-fund-sundaram-small-cap-fund/",
+      "destination": "/fund/bandhan-mutual-fund-bandhan-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-large-mid-cap-fund-vs-pgim-india-mutual-fund-pgim-india-large-and-midcap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-large-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-multi-cap-fund-vs-edelweiss-mutual-fund-edelweiss-multi-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-multi-cap-fund-vs-iti-mutual-fund-iti-multi-cap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-multi-cap-fund-vs-sbi-mutual-fund-sbi-multicap-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-multi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-overnight-fund-vs-jio-blackrock-mutual-fund-jioblackrock-liquid-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-overnight-fund-vs-sbi-mutual-fund-sbi-bse-sensex-next-50-etf/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-ultra-short-term-fund-vs-mirae-asset-mutual-fund-mirae-asset-ultra-short-term-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/bank-of-india-mutual-fund-bank-of-india-ultra-short-term-fund-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/bank-of-india-mutual-fund-bank-of-india-ultra-short-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-liquid-fund-vs-pgim-india-mutual-fund-pgim-india-money-market-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-liquid-fund-vs-sbi-mutual-fund-sbi-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-money-market-fund-vs-bank-of-india-mutual-fund-bank-of-india-overnight-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-money-market-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-small-cap-fund-vs-sbi-mutual-fund-sbi-small-cap-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-small-cap-fund-vs-sundaram-mutual-fund-sundaram-small-cap-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-value-fund-vs-bandhan-mutual-fund-bandhan-contra-fund/",
+      "destination": "/fund/baroda-bnp-paribas-mutual-fund-baroda-bnp-paribas-value-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/capitalmind-mutual-fund-capitalmind-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
+      "destination": "/fund/capitalmind-mutual-fund-capitalmind-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/capitalmind-mutual-fund-capitalmind-liquid-fund-vs-zerodha-mutual-fund-zerodha-nifty-short-duration-g-sec-index-fund/",
+      "destination": "/fund/capitalmind-mutual-fund-capitalmind-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-dynamic-term-fund-vs-trust-mutual-fund-trustmf-fixed-maturity-plan-series-ii-1196-days/",
+      "destination": "/fund/dsp-mutual-fund-dsp-dynamic-term-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-flexi-cap-fund-vs-motilal-oswal-mutual-fund-motilal-oswal-flexi-cap-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-large-mid-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-large-mid-cap-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-large-mid-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-liquid-fund-vs-jio-blackrock-mutual-fund-jioblackrock-overnight-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-liquid-fund-vs-kotak-mahindra-mutual-fund-kotak-ultra-short-to-short-term-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-liquid-fund-vs-ppfas-mutual-fund-parag-parikh-liquid-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-small-cap-fund-vs-pgim-india-mutual-fund-pgim-india-small-cap-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-small-cap-fund-vs-quant-mutual-fund-quant-small-cap-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/dsp-mutual-fund-dsp-small-cap-fund-vs-sbi-mutual-fund-sbi-small-cap-fund/",
+      "destination": "/fund/dsp-mutual-fund-dsp-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2025-vs-the-wealth-company-mutual-fund-the-wealth-company-liquid-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2030-vs-edelweiss-mutual-fund-bharat-bond-etf-april-2031/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2030/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2030-vs-groww-mutual-fund-groww-overnight-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2030/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2030-vs-hdfc-mutual-fund-hdfc-nifty-1d-rate-liquid-etf/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2030/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2030-vs-lic-mutual-fund-lic-mf-overnight-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2030/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2032-vs-edelweiss-mutual-fund-bharat-bond-etf-april-2033/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2032/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2032-vs-nippon-india-mutual-fund-nippon-india-etf-nifty-1d-rate-liquid-bees/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2032/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-bharat-bond-etf-april-2033-vs-bajaj-finserv-mutual-fund-bajaj-finserv-overnight-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-bharat-bond-etf-april-2033/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-flexi-cap-fund-vs-franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-flexi-cap-fund-vs-ppfas-mutual-fund-parag-parikh-flexi-cap-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-alphagrep-mutual-fund-alphagrep-liquid-omni-fof/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-ask-mutual-fund-ask-liquid-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-franklin-templeton-mutual-fund-franklin-india-liquid-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-hsbc-mutual-fund-hsbc-ultra-short-term-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-elss-tax-saver-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-mirae-asset-mutual-fund-mirae-asset-liquid-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-mirae-asset-mutual-fund-mirae-asset-ultra-short-term-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-navi-mutual-fund-navi-liquid-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-nippon-india-mutual-fund-nippon-india-liquid-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-quantum-mutual-fund-quantum-liquid-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-sbi-mutual-fund-sbi-nifty-1d-rate-liquid-etf-growth/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-liquid-fund-vs-shriram-mutual-fund-shriram-liquid-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-liquid-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-nifty-1d-rate-liquid-etf-growth-vs-lic-mutual-fund-lic-mf-bse-sensex-etf/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-nifty-1d-rate-liquid-etf-growth/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-overnight-fund-vs-axis-mutual-fund-axis-floating-interest-rates-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-overnight-fund-vs-jio-blackrock-mutual-fund-jioblackrock-overnight-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-overnight-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-small-cap-fund-vs-iti-mutual-fund-iti-small-cap-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/edelweiss-mutual-fund-edelweiss-small-cap-fund-vs-kotak-mahindra-mutual-fund-kotak-small-cap-fund/",
+      "destination": "/fund/edelweiss-mutual-fund-edelweiss-small-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-elss-tax-saver-fund-vs-ppfas-mutual-fund-parag-parikh-elss-tax-saver-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-elss-tax-saver-fund-vs-sundaram-mutual-fund-sundaram-elss-tax-saver-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-elss-tax-saver-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund-vs-canara-robeco-mutual-fund-canara-robeco-overnight-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund-vs-invesco-mutual-fund-invesco-india-income-plus-arbitrage-active-fund-of-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund-vs-mirae-asset-mutual-fund-mirae-asset-money-market-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund-vs-mirae-asset-mutual-fund-mirae-asset-ultra-short-term-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund-vs-old-bridge-mutual-fund-old-bridge-flexi-cap-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-flexi-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-large-cap-fund-vs-jio-blackrock-mutual-fund-jioblackrock-short-term-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-large-cap-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/mutual-funds/franklin-templeton-mutual-fund-franklin-india-large-cap-fund-vs-sbi-mutual-fund-sbi-large-cap-fund/",
+      "destination": "/fund/franklin-templeton-mutual-fund-franklin-india-large-cap-fund/",
+      "permanent": true
+    },
+    {
       "source": "/compare/angel-one-vs-zerodha/",
       "destination": "/compare/zerodha-vs-angel-one/",
       "permanent": true
@@ -6847,7 +9357,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://www.googletagmanager.com 'sha256-RwEsoK9UR+i7wQLLW8TaJDZa5KqmxAABvkRyepNHjU0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://coin-images.coingecko.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google.com; font-src 'self'; connect-src 'self' https://brokerlens-stream-649203501892.asia-south1.run.app https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.doubleclick.net https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://www.googletagmanager.com 'sha256-RwEsoK9UR+i7wQLLW8TaJDZa5KqmxAABvkRyepNHjU0=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://coin-images.coingecko.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google.com; font-src 'self'; connect-src 'self' https://brokerlens-stream-649203501892.asia-south1.run.app https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://cloudflareinsights.com; frame-src 'self' https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
         },
         {
           "key": "X-Frame-Options",

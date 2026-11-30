@@ -457,7 +457,11 @@ def test_ad_surface():
     code = re.sub(r"/\*.*?\*/", "", ts, flags=re.S)   # comments may mention what the script avoids
     result("tracking script stores nothing: no cookies, no localStorage, no sessionStorage, no IndexedDB",
            bool(ts) and not re.search(r"document\.cookie|localStorage|sessionStorage|indexedDB", code), severity="high")
-    result("tracking script sends only to the same-origin endpoint", "const ENDPOINT = '/api/ad-event'" in ts and "http://" not in code and "https://" not in code, severity="high")
+    # Since 30 Nov 2026 the script makes no request of its own: GA4 only, through the page's gtag
+    # (the /api/ad-event beacon was dead on the Cloudflare static host and answered 405).
+    result("tracking script makes no network request of its own and names no host (GA4 only, via gtag)",
+           bool(ts) and not re.search(r"sendBeacon|fetch\(|XMLHttpRequest|new Image", code)
+           and "http://" not in code and "https://" not in code, severity="high")
     result("tracking script never reads personal data (no input values, no navigator fingerprinting)",
            not re.search(r"\.value\b|userAgent|platform|plugins|canvas|getBattery|deviceMemory", code), severity="medium")
 

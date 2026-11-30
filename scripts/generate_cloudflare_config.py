@@ -35,6 +35,19 @@ def main():
     static_rules = []
     dynamic_rules = []
 
+    # The generic rule /stock/:symbol/share-price-target-:year -> /stock/:symbol/ (dynamic)
+    # already sends every retired per-year target URL to the symbol's base page, so a
+    # per-symbol list such as /stock/:symbol(autobees|...)/share-price-target-:year ->
+    # /etf/:symbol/ needs only ONE static rule per symbol, on that base page
+    # (/stock/autobees/ -> /etf/autobees/): two 308 hops instead of one. Expanding it per
+    # year cost 8 static rules per symbol (600 for 75 ETFs, 30 Nov 2026) out of Cloudflare's
+    # 2,000, which left no room to redirect retired comparison pages that still earn
+    # Search Console impressions. tests/qa_extra_indexation.py follows the hops.
+    generic_target = any(
+        r.get("source") == "/stock/:symbol/share-price-target-:year" and r.get("destination") == "/stock/:symbol/"
+        for r in v.get("redirects", []))
+    collapsed = set()
+
     for r in v.get("redirects", []):
         src = r.get("source", "")
         dst = r.get("destination", "")
@@ -54,6 +67,12 @@ def main():
                 sub_dst = dst.replace(f":{param_name}", opt)
                 sub_src = sub_src.replace("(.*)", "*")
                 sub_dst = sub_dst.replace("(.*)", ":splat")
+                if generic_target and re.fullmatch(r"/stock/[^/:*]+/share-price-target-:year/?", sub_src):
+                    line = "%s/ %s %d" % (sub_src.split("/share-price-target-")[0], sub_dst, status)
+                    if line not in collapsed:
+                        collapsed.add(line)
+                        static_rules.append(line)
+                    continue
                 if ":year" in sub_src:
                     for y in ("2026", "2027", "2028", "2030"):
                         y_src = re.sub(r":year", y, sub_src)

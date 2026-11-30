@@ -782,6 +782,49 @@ def run(check, ROOT, load):
           "(Cloudflare always follows the redirect, so this would silently take the real page down)",
           not hijacked, str(hijacked[:5]))
 
+    # Since 30 Nov 2026 the generator collapses /stock/:symbol(<etfs>)/share-price-target-:year
+    # -> /etf/:symbol/ into ONE base rule per ETF (/stock/<etf>/ -> /etf/<etf>/), relying on
+    # the generic dynamic rule for the first hop; that freed 525 of Cloudflare's 2,000 static
+    # rules for retired comparison pages. Follow the rules the way Cloudflare does (static
+    # exact match first, then dynamic rules in file order) and require every retired ETF
+    # target URL to land on its /etf/ page within two hops.
+    rmap = {l.split()[0]: l.split()[1] for l in rlines if len(l.split()) >= 2}
+    dyn_rules = []
+    for s in dynamic_sources:
+        pat = re.escape(s).replace(r"\*", "(?P<splat>.*)")
+        pat = re.sub(r":([A-Za-z_]+)", r"(?P<\1>[^/]+)", pat)
+        dyn_rules.append((re.compile(pat), rmap[s]))
+
+    def cf_resolve(path, max_hops=3):
+        hops = 0
+        while hops < max_hops:
+            if path in rmap and path not in dynamic_sources:
+                path = rmap[path]
+            else:
+                for rx, dst in dyn_rules:
+                    m = rx.fullmatch(path)
+                    if m:
+                        for k, val in m.groupdict().items():
+                            dst = dst.replace(":" + k, val)
+                        path = dst
+                        break
+                else:
+                    break
+            hops += 1
+        return path, hops
+
+    etf_rules = [r for r in (vj.get("redirects") or [])
+                 if r.get("destination") == "/etf/:symbol/" and "share-price-target-:year" in r.get("source", "")]
+    etf_syms = sorted({sym for r in etf_rules for sym in re.search(r":symbol\(([^)]+)\)", r["source"]).group(1).split("|")})
+    etf_bad = []
+    for sym in etf_syms:
+        for url in ("/stock/%s/share-price-target-2030" % sym, "/stock/%s/share-price-target-2027/" % sym):
+            final, hops = cf_resolve(url)
+            if final != "/etf/%s/" % sym or hops > 2:
+                etf_bad.append("%s -> %s (%d hops)" % (url, final, hops))
+    check("indexation: every retired /stock/<etf>/share-price-target-YYYY URL still lands on its /etf/ page within two hops",
+          etf_syms and not etf_bad, "%d ETFs; failing: %s" % (len(etf_syms), etf_bad[:3]))
+
     # ---- orphaned comparison-page demand is redirected, not 404 -------------------
     demand = load("reports/gsc/page_demand.json") or {}
     cmp_demand = [p for p in (demand.get("paths") or [])

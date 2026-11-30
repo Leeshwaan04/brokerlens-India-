@@ -2523,8 +2523,10 @@ def test_instrument_pages():
     trk_code = re.sub(r"/\*.*?\*/", "", trk, flags=re.S)
     check("banners cannot be hidden and the tracker stores nothing, so every banner shows on every page load",
           "wrap.hidden" not in trk and "data-ad-close" not in trk and not re.search(r"localStorage|sessionStorage|document\.cookie|indexedDB", trk_code))
-    check("tracking records imp (50% visible for 1 s, once) and click with sendBeacon; no personal data",
-          all(s in trk for s in ("'imp'", "'click'", "sendBeacon", "intersectionRatio >= 0.5", "}, 1000)")) and "'close'" not in trk and "userAgent" not in trk_code)
+    check("tracking sends sponsor_impression (50% visible for 1 s, once) and sponsor_click to GA4 only; no own network calls, no personal data",
+          all(s in trk for s in ("'sponsor_impression'", "'sponsor_click'", "intersectionRatio >= 0.5", "}, 1000)"))
+          and not re.search(r"sendBeacon|fetch\(|XMLHttpRequest|'ad_impression'|'ad_click'", trk_code)
+          and "'close'" not in trk and "userAgent" not in trk_code)
     check("search.js loads ad-track.js (present on every page with a header)", "ad-track.js" in open(os.path.join(site, "assets", "js", "search.js"), encoding="utf-8").read())
     # ad-track.js counts clicks on rel="sponsored" links only. On 30 Nov 2026, 458 partner sign-up
     # links (broker branch, fund comparison and older news pages) shipped as rel="noopener nofollow":
