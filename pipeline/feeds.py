@@ -73,6 +73,20 @@ FEED_ORDER = [f[0] for f in FEED_DEFS]
 FEED_META = {f[0]: {"label": f[1], "kind": f[2], "exchange": f[3], "currency": f[4]} for f in FEED_DEFS}
 
 
+def unique_symbols(quotes):
+    """First quote per symbol. NSE's live lists can carry the same stock twice in one fetch
+    (ITCHOTELS appeared twice on 30 Nov 2026), which showed a duplicate in the ticker and
+    failed qa_e2e's "NSE has no duplicate symbols" check on every build that day."""
+    seen, out = set(), []
+    for q in quotes:
+        sym = q.get("symbol")
+        if sym in seen:
+            continue
+        seen.add(sym)
+        out.append(q)
+    return out
+
+
 def empty_feeds():
     return {
         fid: {"id": fid, "label": m["label"], "kind": m["kind"], "exchange": m["exchange"],
@@ -109,12 +123,12 @@ def build(ingest):
     for fid, meta in FEED_META.items():
         feeds[fid]["status"] = status.get(meta["exchange"])
 
-    feeds["NSE"]["instruments"] = nse_live.get("quotes") or []
+    feeds["NSE"]["instruments"] = unique_symbols(nse_live.get("quotes") or [])
     feeds["NSE"]["as_of"] = nse_live.get("timestamp")
     feeds["NSE"]["note"] = nse_live.get("note")
 
     bse_live = bse_d.get("live") or {}
-    feeds["BSE"]["instruments"] = bse_live.get("quotes") or []
+    feeds["BSE"]["instruments"] = unique_symbols(bse_live.get("quotes") or [])
     feeds["BSE"]["note"] = bse_live.get("note")
 
     mcx_live = mcx_d.get("quotes") or {}

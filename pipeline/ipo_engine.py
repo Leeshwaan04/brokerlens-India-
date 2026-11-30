@@ -511,9 +511,6 @@ def render_full_ipo_page(r, equity_history, head_template, foot_template,
             f'<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;flex-wrap:wrap;gap:10px">'
             f'<span class="xs muted">Need a Demat account to apply?</span>'
             f'<a href="https://zerodha.com/open-account?c=ZE5729" target="_blank" rel="noopener sponsored" class="xs" style="color:var(--accent);text-decoration:none;font-weight:600">Zerodha &rarr;</a>'
-            f'<a href="https://dhan.co/?ref=BROKERLENS" target="_blank" rel="noopener sponsored" class="xs" style="color:var(--accent);text-decoration:none;font-weight:600">Dhan &rarr;</a>'
-            f'<a href="https://www.angelone.in/open-demat-account?referral=BROKERLENS" target="_blank" rel="noopener sponsored" class="xs" style="color:var(--accent);text-decoration:none;font-weight:600">Angel One &rarr;</a>'
-            f'<a href="https://upstox.com/open-account/?f=BROKERLENS" target="_blank" rel="noopener sponsored" class="xs" style="color:var(--accent);text-decoration:none;font-weight:600">Upstox &rarr;</a>'
             f'</div></div>'
         )
     elif status == "Forthcoming" and not non_equity:
@@ -528,9 +525,6 @@ def render_full_ipo_page(r, equity_history, head_template, foot_template,
             f'</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">'
             f'<a href="https://zerodha.com/open-account?c=ZE5729" target="_blank" rel="noopener sponsored" class="btn btn-primary small">Apply via Zerodha &rarr;</a>'
-            f'<a href="https://dhan.co/?ref=BROKERLENS" target="_blank" rel="noopener sponsored" class="btn btn-outline small">Apply via Dhan &rarr;</a>'
-            f'<a href="https://www.angelone.in/open-demat-account?referral=BROKERLENS" target="_blank" rel="noopener sponsored" class="btn btn-outline small">Apply via Angel One &rarr;</a>'
-            f'<a href="https://upstox.com/open-account/?f=BROKERLENS" target="_blank" rel="noopener sponsored" class="btn btn-outline small">Apply via Upstox &rarr;</a>'
             f'</div></div>'
         )
 

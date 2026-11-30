@@ -71,9 +71,6 @@ def _load_affiliate_partners():
     return {
         "zerodha": "https://zerodha.com/open-account?c=ZE5729",
         "5paisa": "https://www.5paisa.com/demat-account?ReferralCode=53293333&ReturnUrl=invest-open-account",
-        "dhan": "https://dhan.co/?ref=BROKERLENS",
-        "angel-one": "https://www.angelone.in/open-demat-account?referral=BROKERLENS",
-        "upstox": "https://upstox.com/open-account/?f=BROKERLENS",
     }
 
 
@@ -974,6 +971,10 @@ def build_ticker():
     ingest = read_json(os.path.join(INGEST_PATH), {}) or {}
     built = feeds.build(ingest)
     _carry_forward_stale_feeds(built)
+    # Again after the carry-forward: an instrument list copied from the live ticker can hold a
+    # duplicate that this run's own fetch would have dropped (ITCHOTELS twice, 30 Nov 2026).
+    for f in built.values():
+        f["instruments"] = feeds.unique_symbols(f.get("instruments") or [])
 
     payload = {
         "generated_at": now_iso(),

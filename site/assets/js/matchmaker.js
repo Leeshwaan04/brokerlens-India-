@@ -4,13 +4,19 @@
  */
 import { esc, safeUrl } from './store.js?v=b59cf0df04';
 
+// Genuine referral partners only. Every other broker links to its own site, not marked sponsored
+// (Dhan, Angel One and Upstox carried made-up "BROKERLENS" codes until 30 Nov 2026).
 export const PARTNER_LINKS = {
   zerodha: "https://zerodha.com/open-account?c=ZE5729",
-  dhan: "https://dhan.co/?ref=BROKERLENS",
-  "angel-one": "https://www.angelone.in/open-demat-account?referral=BROKERLENS",
-  upstox: "https://upstox.com/open-account/?f=BROKERLENS",
   "5paisa": "https://www.5paisa.com/demat-account?ReferralCode=53293333&ReturnUrl=invest-open-account",
 };
+const BROKER_SITES = {
+  dhan: "https://dhan.co",
+  "angel-one": "https://www.angelone.in",
+  upstox: "https://upstox.com",
+};
+const SPONSORED_URLS = new Set(Object.values(PARTNER_LINKS));
+const relFor = (url) => (SPONSORED_URLS.has(url) ? "noopener sponsored" : "noopener nofollow");
 
 const QUESTIONS = [
   {
@@ -151,7 +157,7 @@ export function computeMatch(answers) {
           "Zero Demat AMC forever, zero account opening fee, and Rs 0 equity delivery.",
           "Fastest growing modern tech broker (+45.9% YoY active client growth)."
         ],
-        cta_url: PARTNER_LINKS.dhan,
+        cta_url: BROKER_SITES.dhan,
         cta_text: "Open Free Demat on Dhan &rarr;",
         is_partner: true,
         reg: "INZ000006031 - Moneylicious Securities"
@@ -181,7 +187,7 @@ export function computeMatch(answers) {
           "Comprehensive algorithmic library with Python, NodeJS, and Excel SDKs.",
           "Zero Demat AMC for the 1st year and flat Rs 20 per executed order."
         ],
-        cta_url: PARTNER_LINKS["angel-one"],
+        cta_url: BROKER_SITES["angel-one"],
         cta_text: "Open Angel One SmartAPI Demat &rarr;",
         is_partner: true,
         reg: "INZ000161534 - Angel One Ltd"
@@ -192,7 +198,7 @@ export function computeMatch(answers) {
         score: 95,
         tagline: "Free Developer APIs with webhook triggers from TradingView.",
         why_brief: "Execute automated orders directly from TradingView chart alert webhooks.",
-        cta_url: PARTNER_LINKS.dhan,
+        cta_url: BROKER_SITES.dhan,
         cta_text: "Open on Dhan &rarr;"
       }
     };
@@ -211,7 +217,7 @@ export function computeMatch(answers) {
           "Combines physical branch support with discount broker rates (flat Rs 20).",
           "Full-stack advisory research with dedicated relationship manager options."
         ],
-        cta_url: PARTNER_LINKS["angel-one"],
+        cta_url: BROKER_SITES["angel-one"],
         cta_text: "Open Angel One Account &rarr;",
         is_partner: true,
         reg: "INZ000161534 - Angel One Ltd"
@@ -252,7 +258,7 @@ export function computeMatch(answers) {
         score: 93,
         tagline: "Instant Aadhaar OTP KYC with Free Demat for 1st year.",
         why_brief: "Instant Demat account creation so you are ready before upcoming IPO cutoff times.",
-        cta_url: PARTNER_LINKS["angel-one"],
+        cta_url: BROKER_SITES["angel-one"],
         cta_text: "Open on Angel One &rarr;"
       }
     };
@@ -282,7 +288,7 @@ export function computeMatch(answers) {
       score: 95,
       tagline: "Zero delivery brokerage + Rs 0 Demat AMC forever.",
       why_brief: "No annual Demat maintenance fees ever, lightning-fast mobile app, and free TradingView.",
-      cta_url: PARTNER_LINKS.dhan,
+      cta_url: BROKER_SITES.dhan,
       cta_text: "Open on Dhan &rarr;"
     }
   };
@@ -392,7 +398,7 @@ export function renderMatchmaker(container, options = {}) {
             <div class="row-between" style="align-items:center;flex-wrap:wrap;gap:14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
               <div class="xs faint">${esc(w.reg)}</div>
               <div class="row" style="gap:10px">
-                <a class="btn btn-primary" href="${safeUrl(w.cta_url)}" target="_blank" rel="noopener sponsored">${w.cta_text}</a>
+                <a class="btn btn-primary" href="${safeUrl(w.cta_url)}" target="_blank" rel="${relFor(w.cta_url)}">${w.cta_text}</a>
                 <a class="btn btn-outline" href="/broker/${esc(w.id)}/">View Profile</a>
               </div>
             </div>
@@ -406,7 +412,7 @@ export function renderMatchmaker(container, options = {}) {
                 <div class="xs muted" style="margin-top:2px">${esc(r.why_brief)}</div>
               </div>
               <div class="row" style="gap:8px">
-                <a class="btn btn-sm btn-primary" href="${safeUrl(r.cta_url)}" target="_blank" rel="noopener sponsored">${r.cta_text}</a>
+                <a class="btn btn-sm btn-primary" href="${safeUrl(r.cta_url)}" target="_blank" rel="${relFor(r.cta_url)}">${r.cta_text}</a>
                 <a class="btn btn-sm" href="/compare/${esc(w.id)}-vs-${esc(r.id)}/">Compare Both &rarr;</a>
               </div>
             </div>

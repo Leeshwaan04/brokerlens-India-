@@ -132,8 +132,8 @@ BROKER_RATES = {
         "demat_amc": 240,
         "account_open": 0,
         "tagline": "Rs 20 flat trading, free account opening",
-        "cta_url": "https://www.angelone.in/open-demat-account?referral=BROKERLENS",
-        "partner_badge": "BrokerLens Partner"
+        "cta_url": "https://www.angelone.in",
+        "partner_badge": None
     },
     "dhan": {
         "brand": "Dhan",
@@ -145,8 +145,8 @@ BROKER_RATES = {
         "demat_amc": 0,
         "account_open": 0,
         "tagline": "Free delivery, Rs 20 intraday, zero AMC",
-        "cta_url": "https://dhan.co/?ref=BROKERLENS",
-        "partner_badge": "BrokerLens Partner"
+        "cta_url": "https://dhan.co",
+        "partner_badge": None
     },
     "upstox": {
         "brand": "Upstox",
@@ -158,8 +158,8 @@ BROKER_RATES = {
         "demat_amc": 0,
         "account_open": 0,
         "tagline": "Flat Rs 20 equity trading, modern charting",
-        "cta_url": "https://upstox.com/open-account/?f=BROKERLENS",
-        "partner_badge": "BrokerLens Partner"
+        "cta_url": "https://upstox.com",
+        "partner_badge": None
     },
     "5paisa": {
         "brand": "5paisa",
@@ -882,7 +882,7 @@ def render_trade_cost_page(broker_id: str, stock_sym: str, stock_name: str, isin
     <p class="muted" style="margin:0">NSE: <strong>{stock_sym}</strong> &middot; Last Close: <strong>&#8377;{price:,.2f}</strong> &middot; Sector: {sector or 'Diversified'}</p>
   </div>
   <div class="row-wrap" style="gap:10px">
-    <a class="btn btn-primary" href="{b['cta_url']}" target="_blank" rel="noopener sponsored">Open {brand} Account &rarr;</a>
+    <a class="btn btn-primary" href="{b['cta_url']}" target="_blank" rel="noopener nofollow">Open {brand} Account &rarr;</a>
     <a class="btn" href="/stock/{stock_slug}/">View Stock Facts</a>
   </div>
 </div>
@@ -1002,7 +1002,7 @@ def render_trade_cost_page(broker_id: str, stock_sym: str, stock_name: str, isin
       <h3 style="margin:0 0 6px 0">Ready to trade {stock_name}?</h3>
       <p class="xs muted" style="margin:0">Open an account with {brand} in 5 minutes with paperless e-KYC.</p>
     </div>
-    <a class="btn btn-primary" href="{b['cta_url']}" target="_blank" rel="noopener sponsored">Start Account Opening &rarr;</a>
+    <a class="btn btn-primary" href="{b['cta_url']}" target="_blank" rel="noopener nofollow">Start Account Opening &rarr;</a>
   </div>
 </div>
 
@@ -1011,7 +1011,7 @@ def render_trade_cost_page(broker_id: str, stock_sym: str, stock_name: str, isin
     <div class="xs muted">Trade {stock_sym} on {brand}</div>
     <div style="font-weight:700">&#8377;{delivery_tiers[3]['total_charges']:.2f} <span class="xs muted">/ 100 shares</span></div>
   </div>
-  <a class="btn btn-primary btn-sm" href="{b['cta_url']}" target="_blank" rel="noopener sponsored">Open Account &rarr;</a>
+  <a class="btn btn-primary btn-sm" href="{b['cta_url']}" target="_blank" rel="noopener nofollow">Open Account &rarr;</a>
 </div>
 
 <h2 style="margin-top:36px;font-size:17px">Frequently Asked Questions</h2>
@@ -1321,7 +1321,7 @@ def render_broker_trade_index(broker_id, broker_info, stocks, site_url="https://
     <h1 style="margin:0 0 6px 0;font-size:26px">{brand} Stock Trading Cost Directory</h1>
     <p class="muted" style="margin:0;max-width:70ch">Select any stock below to view exact rupee-by-rupee statutory brokerage, STT, GST, and breakeven calculations on {brand}.</p>
   </div>
-  <a href="{broker_info['cta_url']}" target="_blank" rel="noopener sponsored" class="btn btn-primary">Open {brand} Account &rarr;</a>
+  <a href="{broker_info['cta_url']}" target="_blank" rel="noopener nofollow" class="btn btn-primary">Open {brand} Account &rarr;</a>
 </div>
 {_charges_link_block(broker_id)}
 

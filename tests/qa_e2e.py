@@ -2294,9 +2294,10 @@ def test_instrument_pages():
     # Angel One logo: wordmark must follow the SITE theme, not the OS setting
     ne = open(os.path.join(ROOT, "pipeline", "news_engine.py"), encoding="utf-8").read()
     css_all = open(os.path.join(site, "assets", "css", "app.css"), encoding="utf-8").read()
-    check("Angel One logo is inlined so its wordmark follows the site theme (not an <img> with an OS-only media query)",
-          'class="ao-logo"' in ne and "partners/angelone.svg" not in ne
-          and ".ao-logo .ao-text { fill: var(--text); }" in css_all)
+    # The Angel One partner card (whose inline logo this used to check) was removed on 30 Nov 2026:
+    # Angel One is not a partner, and its card used a made-up referral link.
+    check("news articles show no Angel One partner card, and never an <img> logo with an OS-only media query",
+          "aff-card-angelone" not in ne and "partners/angelone.svg" not in ne)
     ao_svg = open(os.path.join(site, "assets", "img", "partners", "angelone.svg"), encoding="utf-8").read()
     check("standalone angelone.svg no longer hides its wordmark via prefers-color-scheme", "prefers-color-scheme" not in ao_svg)
 
@@ -2553,6 +2554,20 @@ def test_instrument_pages():
             rel = re.search(r'\srel="([^"]*)"', tag)
             if not rel or "sponsored" not in rel.group(1).split():
                 partner_bad.append("%s %s" % (os.path.relpath(pth, site).split(os.sep)[0], href.group(1)[:40]))
+    # Dhan, Angel One and Upstox are not partners. An autopilot commit (22 Oct 2026) gave them
+    # made-up "BROKERLENS" referral codes, shown as sponsored buttons, an Angel One partner card on
+    # news articles and "Active Direct Partner" records with invented commission terms on /cms/.
+    # Removed on 30 Nov 2026; this keeps every built page and script free of them.
+    fake_partner = []
+    for dp, _dn, fns in os.walk(site):
+        for fn in fns:
+            if fn.endswith((".html", ".js")):
+                pth = os.path.join(dp, fn)
+                txt = open(pth, encoding="utf-8", errors="ignore").read()
+                if "BROKERLENS" in txt.replace('"BROKERLENS" codes', "") or "aff-card-angelone" in txt:
+                    fake_partner.append(os.path.relpath(pth, site))
+    check("no page offers a made-up referral code (BROKERLENS) or shows a non-partner as a sponsored partner",
+          not fake_partner, str(fake_partner[:4]))
     check("every partner sign-up link carries rel=sponsored, so GA4 counts its clicks (all page families)",
           partner_seen > 0 and not partner_bad, "checked %d; missing: %s" % (partner_seen, sorted(set(partner_bad))[:4]))
     check("api/ad-event.js unit tests pass (origin, whitelist, size, rate limit, no caller logging)",

@@ -163,8 +163,8 @@ BROKERS = {
             "Enter your virtual payment address (UPI ID).",
             "Accept terms and click 'Apply'. Authorize the mandate request in your UPI banking app."
         ],
-        "cta_url": "https://www.angelone.in/open-demat-account?referral=BROKERLENS",
-        "partner_badge": "BrokerLens Partner"
+        "cta_url": "https://www.angelone.in",
+        "partner_badge": None
     },
     "upstox": {
         "brand": "Upstox",
@@ -178,8 +178,8 @@ BROKERS = {
             "Enter your UPI handle and confirm the order details.",
             "Check your UPI app for the mandate notification and approve payment before cutoff time."
         ],
-        "cta_url": "https://upstox.com/open-account/?f=BROKERLENS",
-        "partner_badge": "BrokerLens Partner"
+        "cta_url": "https://upstox.com",
+        "partner_badge": None
     },
     "dhan": {
         "brand": "Dhan",
@@ -193,8 +193,8 @@ BROKERS = {
             "Enter your UPI ID and submit your bid.",
             "Approve the auto-debit block in your UPI application."
         ],
-        "cta_url": "https://dhan.co/?ref=BROKERLENS",
-        "partner_badge": "BrokerLens Partner"
+        "cta_url": "https://dhan.co",
+        "partner_badge": None
     },
     "5paisa": {
         "brand": "5paisa",
@@ -476,7 +476,7 @@ def render_how_to_apply_master(site_url="https://www.brokerlens.in"):
           <h3 style="margin:0 0 6px 0;font-size:17px">{_esc(b['brand'])}</h3>
           <p class="xs muted" style="margin:0 0 10px 0">Platform: <strong>{_esc(b['platform'])}</strong> ({_esc(b['app_path'])})</p>
           <p class="small" style="margin:0 0 12px 0;line-height:1.5">{_esc(step_a)} {_esc(step_b)}</p>
-          <a href="{b['cta_url']}" target="_blank" rel="noopener sponsored" class="btn btn-outline small">Open {b['brand']} Account &rarr;</a>
+          <a href="{b['cta_url']}" target="_blank" rel="noopener nofollow" class="btn btn-outline small">Open {b['brand']} Account &rarr;</a>
           {_sponsored_html("8px 0 0 0")}
         </div>
         """)
@@ -746,7 +746,7 @@ def render_ipo_broker_apply_page(ipo_record, broker_id, broker_info, site_url="h
       <h3 style="margin:0 0 6px 0;font-size:18px">{_esc(cta_title)}</h3>
       <p class="xs muted" style="margin:0">{_esc(cta_text)}</p>
     </div>
-    <a href="{broker_info['cta_url']}" target="_blank" rel="noopener sponsored" class="btn btn-primary">Open {b_brand} Account &rarr;</a>
+    <a href="{broker_info['cta_url']}" target="_blank" rel="noopener nofollow" class="btn btn-primary">Open {b_brand} Account &rarr;</a>
   </div>
   {_sponsored_html("10px 0 0 0")}
 </div>

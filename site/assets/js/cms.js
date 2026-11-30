@@ -235,33 +235,6 @@ async function renderDashboard(container) {
       status: 'Active Direct Partner'
     },
     {
-      name: 'Dhan',
-      id: 'dhan',
-      code: 'BROKERLENS',
-      linkUrl: 'https://invite.dhan.co/?join=BROKERLENS',
-      schedule: '20% recurring lifetime brokerage revenue share on active derivative turnover.',
-      category: 'Discount Broker',
-      status: 'Active High Growth Partner'
-    },
-    {
-      name: 'Angel One',
-      id: 'angel-one',
-      code: 'BROKERLENS',
-      linkUrl: 'https://angel-one.onelink.me/Wjgr/brokerlens',
-      schedule: 'Rs 350 flat CPA per active Demat activated within 30 days of registration.',
-      category: 'Hybrid Broker',
-      status: 'Active Direct Partner'
-    },
-    {
-      name: 'Upstox',
-      id: 'upstox',
-      code: 'BROKERLENS',
-      linkUrl: 'https://upstox.com/open-account/?f=BROKERLENS',
-      schedule: 'Rs 350 flat CPA on verified and approved KYC Demat accounts.',
-      category: 'Discount Broker',
-      status: 'Active Direct Partner'
-    },
-    {
       name: '5paisa',
       id: '5paisa',
       code: '53293333',

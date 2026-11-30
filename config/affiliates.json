@@ -1,11 +1,7 @@
 {
-  "_comment": "Broker affiliate and referral partner links. Configurable per environment.",
+  "_comment": "Broker affiliate and referral partner links: genuine partner accounts only. Dhan, Angel One and Upstox were removed on 30 Nov 2026: their 'BROKERLENS' codes were not real partner codes.",
   "partners": {
     "zerodha": "https://zerodha.com/open-account?c=ZE5729",
-    "5paisa": "https://www.5paisa.com/demat-account?ReferralCode=53293333&ReturnUrl=invest-open-account",
-    "dhan": "https://dhan.co/?ref=BROKERLENS",
-    "angel-one": "https://www.angelone.in/open-demat-account?referral=BROKERLENS",
-    "upstox": "https://upstox.com/open-account/?f=BROKERLENS"
+    "5paisa": "https://www.5paisa.com/demat-account?ReferralCode=53293333&ReturnUrl=invest-open-account"
   }
 }
-
