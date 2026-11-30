@@ -18,6 +18,7 @@ const isPublicRoute = createRouteMatcher([
   "/go/(.*)",
   "/api/webhooks/clerk",
   "/api/webhooks/razorpay",
+  "/api/webhooks/dodo",
   "/api/cron/(.*)",
   "/api/health",
 ]);

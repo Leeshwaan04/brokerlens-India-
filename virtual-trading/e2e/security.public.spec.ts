@@ -86,7 +86,7 @@ test("malformed, oversized and typed-wrong bodies are refused without a server e
     ["2 MB body", JSON.stringify({ symbol: "A".repeat(2_000_000), side: "BUY", qty: 1 })],
   ];
   for (const [name, body] of cases) {
-    for (const path of ["/api/orders", "/api/billing/order", "/api/billing/verify"]) {
+    for (const path of ["/api/orders", "/api/billing/order", "/api/billing/verify", "/api/billing/dodo/checkout", "/api/billing/dodo/confirm"]) {
       const res = await request.post(path, { headers: json, data: body });
       expect(res.status(), `${name} ${path} -> ${res.status()}`).toBeLessThan(500);
       expectNoLeak(await res.text(), `${name} ${path}`);
@@ -106,6 +106,8 @@ test("webhooks and the cron route reject forged callers", async ({ request }) =>
   const forged = [
     ["/api/webhooks/razorpay", { "x-razorpay-signature": "0".repeat(64) }],
     ["/api/webhooks/razorpay", {}],
+    ["/api/webhooks/dodo", { "webhook-id": "msg_1", "webhook-timestamp": String(Math.floor(Date.now() / 1000)), "webhook-signature": "v1,AAAA" }],
+    ["/api/webhooks/dodo", {}],
     ["/api/webhooks/clerk", { "svix-id": "msg_1", "svix-timestamp": String(Math.floor(Date.now() / 1000)), "svix-signature": "v1,AAAA" }],
     ["/api/webhooks/clerk", {}],
   ] as const;

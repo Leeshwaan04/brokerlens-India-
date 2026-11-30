@@ -9,20 +9,24 @@ import { getDb } from "@/lib/db";
 import { track } from "@/lib/events";
 import { users } from "@/lib/schema";
 import { PlusCheckout } from "@/components/PlusCheckout";
+import { DodoCheckout, DodoReturn } from "@/components/DodoCheckout";
+import { dodoConfig } from "@/lib/dodo";
 import { buttonClass, Card, CardTitle, Notice, PageHeader, Pill } from "@/components/ui";
 
 export const metadata: Metadata = { title: "BrokerLens Plus" };
 
 const rupees = (paise: number) => `₹${(paise / 100).toLocaleString("en-IN")}`;
 
-export default async function PlusPage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
+export default async function PlusPage({ searchParams }: { searchParams: Promise<{ from?: string; payment_id?: string; status?: string }> }) {
   const current = await getCurrentAccount();
   if (!current) redirect("/sign-in");
   if (!current.account) redirect("/onboarding/broker");
   const [user] = await getDb().select({ plusUntil: users.plusUntil }).from(users).where(eq(users.id, current.userId)).limit(1);
   const active = plusActive(user?.plusUntil);
-  const cfg = razorpayConfig();
-  const { from } = await searchParams;
+  // Dodo takes priority when it is configured; otherwise Razorpay; otherwise payments are off.
+  const dodo = dodoConfig();
+  const cfg = dodo ?? razorpayConfig();
+  const { from, payment_id: returnedPayment, status: returnedStatus } = await searchParams;
   const accountId = current.account.id;
   after(() => track("plus_viewed", { active, from: from === "statement" ? "statement" : "direct" }, accountId));
 
@@ -33,6 +37,12 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
         subtitle="The practice market stays free for everyone. Plus adds tools for people who practise seriously."
         action={active ? <Pill tone="up">Plus active</Pill> : undefined}
       />
+
+      {dodo && returnedPayment && /^[A-Za-z0-9_-]{6,64}$/.test(returnedPayment) && (
+        <div className="mb-6">
+          <DodoReturn paymentId={returnedPayment} status={typeof returnedStatus === "string" ? returnedStatus : ""} />
+        </div>
+      )}
 
       {from === "statement" && !active && (
         <div className="mb-6">
@@ -68,8 +78,8 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
             </li>
           </ul>
           <p className="mt-4 text-xs text-faint">
-            A one-time payment for a fixed period, with no automatic renewal. Payments are processed by Razorpay; your card,
-            UPI or bank details go to Razorpay and never reach BrokerLens. Plus is for practice and learning, not investment
+            A one-time payment for a fixed period, with no automatic renewal. Payments are processed by {dodo ? "Dodo Payments" : "Razorpay"}; your card,
+            UPI or bank details go to them and never reach BrokerLens. Plus is for practice and learning, not investment
             advice.
           </p>
         </Card>
@@ -85,7 +95,9 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
                   {id === "plus_year" ? `About ${rupees(Math.round(p.amountPaise / 12 / 100) * 100)} a month` : "For 30 days"}
                 </p>
                 <div className="mt-4">
-                  {cfg ? (
+                  {dodo ? (
+                    <DodoCheckout plan={id} label={p.label} testMode={dodo.mode === "test"} />
+                  ) : cfg ? (
                     <PlusCheckout plan={id} label={p.label} testMode={cfg.mode === "test"} />
                   ) : (
                     <p className="text-sm text-muted">Payments are not available yet.</p>

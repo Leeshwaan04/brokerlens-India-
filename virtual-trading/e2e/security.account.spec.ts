@@ -134,6 +134,20 @@ test("billing routes refuse bad plans and unsigned confirmations", async ({ requ
     data: { razorpay_order_id: "order_FAKE", razorpay_payment_id: "pay_FAKE", razorpay_signature: "0".repeat(64) },
   });
   expect([400, 404, 422, 503]).toContain(forged.status());
+  // Dodo: bad plans, bad ids and a forged webhook never grant anything (here Dodo is not configured, so 503 is correct).
+  for (const plan of ["", "free", "__proto__", 1, null]) {
+    const res = await request.post("/api/billing/dodo/checkout", { headers: json, data: { plan } });
+    expect([400, 422, 429, 503], `dodo plan ${JSON.stringify(plan)} -> ${res.status()}`).toContain(res.status());
+  }
+  for (const id of ["", "x", "pay_" + "A".repeat(80), "a b", "../etc"]) {
+    const res = await request.post("/api/billing/dodo/confirm", { headers: json, data: { payment_id: id } });
+    expect([400, 422, 503], `dodo payment ${JSON.stringify(id)} -> ${res.status()}`).toContain(res.status());
+  }
+  const hook = await request.post("/api/webhooks/dodo", {
+    headers: { "webhook-id": "msg_fake", "webhook-timestamp": String(Math.floor(Date.now() / 1000)), "webhook-signature": "v1,AAAA", "content-type": "application/json" },
+    data: { type: "payment.succeeded", data: { payment_id: "pay_FAKE01" } },
+  });
+  expect([400, 503], `forged dodo webhook -> ${hook.status()}`).toContain(hook.status());
   const [u] = await sql<{ plus_until: string | null }>(`select plus_until from users where id = $1`, [E2E_USER]);
   expect(u.plus_until, "Plus was granted by a forged confirmation").toBeNull();
 });

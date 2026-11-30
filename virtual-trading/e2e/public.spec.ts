@@ -77,6 +77,8 @@ test("private APIs refuse signed-out callers", async ({ request }) => {
   expect((await request.post("/api/orders", { ...json, data: { symbol: "RELIANCE", side: "BUY", qty: 1 } })).status()).toBe(401);
   expect((await request.post("/api/billing/order", { ...json, data: { plan: "plus_month" } })).status()).toBe(401);
   expect((await request.post("/api/billing/verify", { ...json, data: {} })).status()).toBe(401);
+  expect((await request.post("/api/billing/dodo/checkout", { ...json, data: { plan: "plus_month" } })).status()).toBe(401);
+  expect((await request.post("/api/billing/dodo/confirm", { ...json, data: { payment_id: "pay_FAKE01" } })).status()).toBe(401);
   expect((await request.get("/api/reports/statement", { maxRedirects: 0 })).status()).toBe(401);
   expect((await request.get("/admin")).status()).toBe(404);
 });

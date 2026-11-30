@@ -180,7 +180,7 @@ export async function confirmPlusPayment(
 }
 
 /** Marks the order paid and extends the user's Plus, exactly once per order. */
-async function grantPlus(orderId: string, paymentId: string): Promise<ConfirmResult> {
+export async function grantPlus(orderId: string, paymentId: string): Promise<ConfirmResult> {
   return getDb().transaction(async (tx) => {
     const [paid] = await tx
       .update(payments)
