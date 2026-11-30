@@ -1,0 +1,157 @@
+{
+  "date": "2026-11-30",
+  "manual_data_gaps": [
+    {
+      "dataset": "charges",
+      "status": "sample/placeholder",
+      "note": "SAMPLE pricing for a handful of demo brokers. Others stay null by design."
+    }
+  ],
+  "coverage": [],
+  "gsc_opportunities": {
+    "ready": true,
+    "days_tracked": 72,
+    "candidates": [
+      {
+        "query": "pashupati cotspin share price target 2030",
+        "page": "https://www.brokerlens.in/stock/pashupati/",
+        "position": 5.1,
+        "impressions": 778,
+        "clicks": 16
+      },
+      {
+        "query": "irb infra share price target 2030",
+        "page": "https://www.brokerlens.in/stock/irb/share-price-target-2030/",
+        "position": 9.3,
+        "impressions": 547,
+        "clicks": 2
+      },
+      {
+        "query": "pc jeweller share price target 2027",
+        "page": "https://www.brokerlens.in/stock/pcjeweller/share-price-target-2027/",
+        "position": 6.6,
+        "impressions": 418,
+        "clicks": 9
+      },
+      {
+        "query": "sarveshwar foods share price target 2030",
+        "page": "https://www.brokerlens.in/stock/sarveshwar/share-price-target-2030/",
+        "position": 8,
+        "impressions": 253,
+        "clicks": 1
+      },
+      {
+        "query": "gujarat natural resources share price target 2030",
+        "page": "https://www.brokerlens.in/stock/gnrl/share-price-target-2040/",
+        "position": 4.1,
+        "impressions": 229,
+        "clicks": 5
+      },
+      {
+        "query": "itc hotels share price target 2030",
+        "page": "https://www.brokerlens.in/stock/itchotels/share-price-target-2030/",
+        "position": 7.3,
+        "impressions": 216,
+        "clicks": 1
+      },
+      {
+        "query": "morepen lab share price target 2030",
+        "page": "https://www.brokerlens.in/stock/morepenlab/share-price-target-2030/",
+        "position": 7.8,
+        "impressions": 203,
+        "clicks": 2
+      },
+      {
+        "query": "nse share price target 2040",
+        "page": "https://www.brokerlens.in/stock/pktea/share-price-target-2040/",
+        "position": 8.4,
+        "impressions": 194,
+        "clicks": 2
+      },
+      {
+        "query": "canara bank share price target 2026",
+        "page": "https://www.brokerlens.in/stock/canbk/share-price-target-2026/",
+        "position": 7.7,
+        "impressions": 158,
+        "clicks": 1
+      },
+      {
+        "query": "sterlite technologies share price target 2027",
+        "page": "https://www.brokerlens.in/stock/stltech/share-price-target-2027/",
+        "position": 4.4,
+        "impressions": 155,
+        "clicks": 4
+      },
+      {
+        "query": "j&k bank share price target 2030",
+        "page": "https://www.brokerlens.in/stock/j-kbank/share-price-target-2050/",
+        "position": 8.7,
+        "impressions": 136,
+        "clicks": 1
+      },
+      {
+        "query": "muthoot finance share price target 2030",
+        "page": "https://www.brokerlens.in/stock/muthootfin/share-price-target-2030/",
+        "position": 8.6,
+        "impressions": 124,
+        "clicks": 1
+      },
+      {
+        "query": "fcs software solutions share price target 2030",
+        "page": "https://www.brokerlens.in/stock/fcssoft/share-price-target-2030/",
+        "position": 5.3,
+        "impressions": 122,
+        "clicks": 1
+      },
+      {
+        "query": "kpi green energy share price target 2030",
+        "page": "https://www.brokerlens.in/stock/kpigreen/share-price-target-2030/",
+        "position": 5.6,
+        "impressions": 116,
+        "clicks": 1
+      },
+      {
+        "query": "apar industries share price target 2030",
+        "page": "https://www.brokerlens.in/stock/aparinds/share-price-target-2030/",
+        "position": 7.0,
+        "impressions": 114,
+        "clicks": 1
+      },
+      {
+        "query": "vodafone idea share price target 2040",
+        "page": "https://www.brokerlens.in/stock/idea/share-price-target-2040/",
+        "position": 5.8,
+        "impressions": 109,
+        "clicks": 1
+      },
+      {
+        "query": "jagran prakashan share price target 2030",
+        "page": "https://www.brokerlens.in/stock/jagran/share-price-target-2030/",
+        "position": 4.7,
+        "impressions": 95,
+        "clicks": 1
+      },
+      {
+        "query": "tbz share price target 2030",
+        "page": "https://www.brokerlens.in/stock/tbz/share-price-target-2030/",
+        "position": 5.7,
+        "impressions": 88,
+        "clicks": 1
+      },
+      {
+        "query": "apollo micro systems share price target 2026",
+        "page": "https://www.brokerlens.in/stock/apollo/share-price-target-2026/",
+        "position": 9.4,
+        "impressions": 82,
+        "clicks": 1
+      },
+      {
+        "query": "welspun corp share price target 2030",
+        "page": "https://www.brokerlens.in/stock/welcorp/share-price-target-2030/",
+        "position": 7.6,
+        "impressions": 75,
+        "clicks": 1
+      }
+    ]
+  }
+}
