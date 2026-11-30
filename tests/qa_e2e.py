@@ -2564,9 +2564,10 @@ def test_instrument_pages():
             if fn.endswith((".html", ".js")):
                 pth = os.path.join(dp, fn)
                 txt = open(pth, encoding="utf-8", errors="ignore").read()
-                if "BROKERLENS" in txt.replace('"BROKERLENS" codes', "") or "aff-card-angelone" in txt:
+                # ZMPGZY: a Zerodha code that is not the owner's (ZE5729 is), used by the news cards until 30 Nov 2026
+                if "BROKERLENS" in txt.replace('"BROKERLENS" codes', "") or "aff-card-angelone" in txt or "ZMPGZY" in txt:
                     fake_partner.append(os.path.relpath(pth, site))
-    check("no page offers a made-up referral code (BROKERLENS) or shows a non-partner as a sponsored partner",
+    check("no page offers a made-up or someone else's referral code (BROKERLENS, ZMPGZY) or shows a non-partner as a sponsored partner",
           not fake_partner, str(fake_partner[:4]))
     check("every partner sign-up link carries rel=sponsored, so GA4 counts its clicks (all page families)",
           partner_seen > 0 and not partner_bad, "checked %d; missing: %s" % (partner_seen, sorted(set(partner_bad))[:4]))
