@@ -2526,6 +2526,33 @@ def test_instrument_pages():
     check("tracking records imp (50% visible for 1 s, once) and click with sendBeacon; no personal data",
           all(s in trk for s in ("'imp'", "'click'", "sendBeacon", "intersectionRatio >= 0.5", "}, 1000)")) and "'close'" not in trk and "userAgent" not in trk_code)
     check("search.js loads ad-track.js (present on every page with a header)", "ad-track.js" in open(os.path.join(site, "assets", "js", "search.js"), encoding="utf-8").read())
+    # ad-track.js counts clicks on rel="sponsored" links only. On 30 Nov 2026, 458 partner sign-up
+    # links (broker branch, fund comparison and older news pages) shipped as rel="noopener nofollow":
+    # GA4 saw none of their clicks, and the news partner cards showed up as partner "unknown".
+    # publish._tag_partner_links_sponsored() now tags every one; this samples each page family.
+    partner_re = re.compile(r"https?://(?:[a-z0-9-]+\.)*(?:indiabullssecurities\.onelink\.me|zerodha\.com/open-account"
+                            r"|5paisa\.com/[^\"]*referral|jiraaf\.com/[^\"]*(?:usoc|ref)=|binance\.com/[^\"]*ref="
+                            r"|delta\.exchange/\?code=|angel-one\.onelink\.me|angelone\.in/[^\"]*referral"
+                            r"|upstox\.com/[^\"]*f=|dhan\.co/[^\"]*(?:ref|join)=)", re.I)
+    sample = [os.path.join(site, "index.html")]
+    for fam in ("news", "broker", "compare", "stock", "fund", "etf", "ipo", "calculators", "branches", "crypto"):
+        fam_dir = os.path.join(site, fam)
+        if os.path.isdir(fam_dir):
+            sample += [os.path.join(fam_dir, d, "index.html") for d in sorted(os.listdir(fam_dir))[:80]]
+    partner_seen, partner_bad = 0, []
+    for pth in sample:
+        if not os.path.exists(pth):
+            continue
+        for tag in re.findall(r"<a\s[^>]*>", open(pth, encoding="utf-8").read()):
+            href = re.search(r'\shref="([^"]+)"', tag)
+            if not href or not partner_re.match(href.group(1)):
+                continue
+            partner_seen += 1
+            rel = re.search(r'\srel="([^"]*)"', tag)
+            if not rel or "sponsored" not in rel.group(1).split():
+                partner_bad.append("%s %s" % (os.path.relpath(pth, site).split(os.sep)[0], href.group(1)[:40]))
+    check("every partner sign-up link carries rel=sponsored, so GA4 counts its clicks (all page families)",
+          partner_seen > 0 and not partner_bad, "checked %d; missing: %s" % (partner_seen, sorted(set(partner_bad))[:4]))
     check("api/ad-event.js unit tests pass (origin, whitelist, size, rate limit, no caller logging)",
           os.system("node %s > /dev/null 2>&1" % os.path.join(ROOT, "tests", "ad_event_test.js")) == 0)
 

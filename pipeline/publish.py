@@ -708,6 +708,7 @@ def build():
     _restamp_js_imports()
     _restamp_index_html_assets()
     _upgrade_stale_headers()
+    _tag_partner_links_sponsored()
     # Last, after every page and sitemap exists: the sitemap is the only set of
     # pages Google may index (see indexation.enforce_index_allowlist).
     from . import indexation
@@ -750,6 +751,51 @@ def _upgrade_stale_headers():
             stragglers += 1
     log("header: %d committed pages re-rendered, %d still on an old header" % (changed, stragglers),
         "warn" if stragglers else "ok")
+
+
+# Partner sign-up (referral) URLs. Every <a> pointing at one must carry rel="sponsored": Google
+# requires it on paid links, and site/assets/js/ad-track.js counts sponsor_click on rel="sponsored"
+# links only. On 30 Nov 2026, 458 such links on broker branch, fund comparison and older news pages
+# shipped as rel="noopener nofollow", so not one click on them reached GA4.
+_PARTNER_LINK_RE = re.compile(
+    r"https?://(?:[a-z0-9-]+\.)*(?:indiabullssecurities\.onelink\.me|zerodha\.com/open-account"
+    r"|5paisa\.com/[^\"]*referral|jiraaf\.com/[^\"]*(?:usoc|ref)=|binance\.com/[^\"]*ref="
+    r"|delta\.exchange/\?code=|angel-one\.onelink\.me|angelone\.in/[^\"]*referral"
+    r"|upstox\.com/[^\"]*f=|dhan\.co/[^\"]*(?:ref|join)=)", re.I)
+
+
+def _tag_partner_link(m):
+    tag = m.group(0)
+    href = re.search(r'\shref="([^"]+)"', tag)
+    if not href or not _PARTNER_LINK_RE.match(href.group(1)):
+        return tag
+    rel = re.search(r'\srel="([^"]*)"', tag)
+    if rel is None:
+        return tag[:-1] + ' rel="sponsored noopener">'
+    tokens = rel.group(1).split()
+    if "sponsored" in tokens:
+        return tag
+    return tag[:rel.start()] + ' rel="%s"' % " ".join(["sponsored"] + tokens) + tag[rel.end():]
+
+
+def _tag_partner_links_sponsored():
+    """Last pass over every built page, generated or committed (older news articles are never
+    regenerated), so no engine or stale page can ship an untagged partner link."""
+    changed = 0
+    for dp, _dn, fns in os.walk(os.path.join(ROOT, "site")):
+        for fn in fns:
+            if not fn.endswith(".html"):
+                continue
+            path = os.path.join(dp, fn)
+            try:
+                html = open(path, encoding="utf-8").read()
+            except OSError:
+                continue
+            out = re.sub(r"<a\s[^>]*>", _tag_partner_link, html)
+            if out != html:
+                _write_text(path, out)
+                changed += 1
+    log("partner links: rel=sponsored added on %d pages" % changed, "ok")
 
 
 def _restamp_index_html_assets():

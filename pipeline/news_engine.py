@@ -1821,7 +1821,7 @@ def write_news_suite(ingest_data, site_url="https://www.brokerlens.in"):
               </div>
             </div>
             <div>
-              <a class="btn-aff-zerodha" href="https://zerodha.com/open-account?c=ZMPGZY" target="_blank" rel="noopener nofollow">
+              <a class="btn-aff-zerodha" href="https://zerodha.com/open-account?c=ZMPGZY" target="_blank" rel="sponsored nofollow noopener">
                 <span>Open Zerodha Account</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
@@ -1867,7 +1867,7 @@ def write_news_suite(ingest_data, site_url="https://www.brokerlens.in"):
               </div>
             </div>
             <div>
-              <a class="btn-aff-angelone" href="https://angel-one.onelink.me/Wjgr/1b827725" target="_blank" rel="noopener nofollow">
+              <a class="btn-aff-angelone" href="https://angel-one.onelink.me/Wjgr/1b827725" target="_blank" rel="sponsored nofollow noopener">
                 <span>Open Angel One Account</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>

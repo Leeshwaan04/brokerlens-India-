@@ -31,7 +31,7 @@ const PARTNERS = [
   [/(^|\.)zerodha\.com$/, 'zerodha'],
   [/(^|\.)5paisa\.com$/, '5paisa'],
   [/(^|\.)jiraaf\.com$/, 'jiraaf'],
-  [/(^|\.)angelone\.in$/, 'angelone'],
+  [/(^|\.)(angelone\.in|angel-one\.onelink\.me)$/, 'angelone'],
   [/(^|\.)upstox\.com$/, 'upstox'],
   [/(^|\.)dhan\.co$/, 'dhan'],
   [/(^|\.)binance\.com$/, 'binance'],
@@ -59,7 +59,9 @@ function pageType(el) {
 // GA4 parameters for a banner (impression) or a sponsored link (click).
 function describe(el) {
   const wrap = el.closest(BANNERS);
-  const link = el.matches(SPONSORED) ? el : (wrap && wrap.querySelector(SPONSORED));
+  // a banner whose CTA lacks rel="sponsored" still gets its partner from its first outbound link
+  // (impressions only: clicks are counted on rel="sponsored" links alone)
+  const link = el.matches(SPONSORED) ? el : (wrap && (wrap.querySelector(SPONSORED) || wrap.querySelector('a[href^="http"]')));
   const host = link ? hostOf(link) : '';
   let slot = 'inline';
   if (wrap) slot = wrap.dataset.slot || (wrap.classList.contains('aff-article-card') ? 'article_card' : 'card');

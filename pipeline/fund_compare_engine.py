@@ -403,7 +403,7 @@ def _render_fund_comparison_page(f1, f2, cat_key, cat_meta, site_url, same_categ
       Both {n1} and {n2} offer Direct and Regular plans. Choosing Regular plans deducts up to 1.0% each year from your NAV to pay broker distributor commissions. Over a 15-year SIP of Rs 5,000/month, choosing Direct Plan generates an extra <strong>Rs {diff_reg:,.0f}</strong> directly in your pocket.
     </p>
     <div class="row-wrap" style="gap:10px;">
-      <a class="btn primary" href="https://zerodha.com/open-account?c=ZE5729" target="_blank" rel="noopener nofollow">Invest Direct via Zerodha Coin</a>
+      <a class="btn primary" href="https://zerodha.com/open-account?c=ZE5729" target="_blank" rel="sponsored nofollow noopener">Invest Direct via Zerodha Coin</a>
       <a class="btn secondary" href="/calculators/sip/">Calculate Custom SIP &rarr;</a>
     </div>
   </section>
