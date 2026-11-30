@@ -78,6 +78,22 @@ function nearestFactor(openRatio: number, closeRatio: number): number | null {
 }
 
 /**
+ * The split or bonus factor implied by one session against the previous close
+ * (5 for a 1:5 split, 2 for a 1:1 bonus), or null for an ordinary day. This is
+ * the one rule both the charts and the paper app's holdings use.
+ */
+export function detectShareAction(prevClose: number, open: number, close: number): number | null {
+  if (!(prevClose > 0) || !(open > 0) || !(close > 0)) return null;
+  const closeRatio = prevClose / close;
+  return closeRatio >= MIN_DROP_RATIO ? nearestFactor(prevClose / open, closeRatio) : null;
+}
+
+/** A one-day fall of about 17% or more: worth reporting when it is not a recognised share action. */
+export function isLargeFall(prevClose: number, close: number): boolean {
+  return prevClose > 0 && close > 0 && prevClose / close >= REPORT_DROP_RATIO;
+}
+
+/**
  * @param bars ascending by date
  * @param sessions every trading date known to the history (ascending); used to confirm adjacency
  */
@@ -100,7 +116,7 @@ export function adjustForShareActions(bars: RawBar[], sessions: readonly string[
     // stock can sit out several days, for example in trade-for-trade series, before its split). A
     // mid-sized fall across a gap is not reported at all: it may just be several days of movement.
     const adjacent = prevSession.get(cur.date) === prev.date;
-    const factor = closeRatio >= MIN_DROP_RATIO ? nearestFactor(prev.close / cur.open, closeRatio) : null;
+    const factor = detectShareAction(prev.close, cur.open, cur.close);
     if (!factor && !adjacent) {
       skippedGaps.push(cur.date);
       continue;

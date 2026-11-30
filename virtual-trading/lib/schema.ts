@@ -80,9 +80,8 @@ export const dailyPrices = pgTable(
     close: numeric("close").notNull(),
     volume: numeric("volume"),
     // NSE's previous close as printed in that day's bhavcopy (PrvsClsgPric).
-    // NSE adjusts it for splits and bonuses on the ex-date, so comparing it
-    // with the close actually stored for the previous session reveals the
-    // ratio (see lib/corporate-actions.ts).
+    // Kept for reference only: it is NOT adjusted on a split or bonus ex-date
+    // (checked 27 Nov 2026), so lib/corporate-actions.ts works from prices.
     prevClose: numeric("prev_close"),
   },
   (t) => [uniqueIndex("daily_prices_symbol_date_idx").on(t.symbol, t.tradeDate)],

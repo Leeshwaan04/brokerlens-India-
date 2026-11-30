@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adjustForShareActions, type RawBar } from "./adjust";
+import { adjustForShareActions, detectShareAction, isLargeFall, type RawBar } from "./adjust";
 
 const bar = (date: string, open: number, close: number, volume = 1000): RawBar => ({
   date, open, high: Math.max(open, close) * 1.01, low: Math.min(open, close) * 0.99, close, volume,
@@ -90,5 +90,27 @@ describe("adjustForShareActions", () => {
   it("handles empty and single-bar input", () => {
     expect(adjustForShareActions([], sessions).bars).toEqual([]);
     expect(adjustForShareActions([bar("2024-01-01", 10, 10)], sessions).bars).toHaveLength(1);
+  });
+});
+
+describe("detectShareAction (shared by charts and holdings)", () => {
+  it("recognises real ex-dates from NSE prices", () => {
+    expect(detectShareAction(2655.7, 1337, 1334.35)).toBe(2); // Reliance 1:1 bonus, 28 Oct 2024
+    expect(detectShareAction(959.4, 98.1, 100.35)).toBe(10); // Tata Steel 1:10 split, 28 Jul 2022
+    expect(detectShareAction(9331, 938, 938)).toBe(10); // Bajaj Finance split and bonus, 16 Jun 2025
+  });
+  it("ignores ordinary days and rises", () => {
+    expect(detectShareAction(1367, 1370, 1361)).toBeNull();
+    expect(detectShareAction(100, 130, 140)).toBeNull();
+  });
+  it("does not apply a mid-sized fall (a 1:2 bonus and a crash look the same), but flags it", () => {
+    expect(detectShareAction(150, 101, 100)).toBeNull();
+    expect(isLargeFall(150, 100)).toBe(true);
+    expect(isLargeFall(100, 95)).toBe(false);
+  });
+  it("refuses bad or missing prices", () => {
+    expect(detectShareAction(0, 50, 50)).toBeNull();
+    expect(detectShareAction(100, Number.NaN, 50)).toBeNull();
+    expect(detectShareAction(100, 50, -1)).toBeNull();
   });
 });

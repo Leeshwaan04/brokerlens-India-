@@ -1,12 +1,21 @@
-// Splits, bonuses and consolidations, detected from NSE's own bhavcopy.
+// Splits, bonuses and consolidations in the paper app's holdings.
 //
-// On an ex-date NSE prints the previous close (PrvsClsgPric) already
-// adjusted for the action: after a 1:5 split, a ₹1,000 close is printed as
-// ₹200. Comparing that with the close actually stored for the immediately
-// previous session therefore gives the share-count factor exactly. On every
-// other day the two are equal (a normal price move changes today's close,
-// not yesterday's), so nothing fires. Without this, a split would show as an
-// 80% loss and a bonus as a 50% loss.
+// NSE's bhavcopy does NOT print an adjusted previous close on an ex-date
+// (checked 27 Nov 2026 on Reliance, Wipro, Bajaj Finance and Tata Steel), so an
+// action is recognised from the prices themselves, with the same rule the
+// charts use (lib/history/adjust.ts, detectShareAction): a fall of 44% or more
+// from the stock's last close whose OPEN snaps to a clean factor (2, 2.5, 3,
+// 4, 5 ... 50). Holdings are then multiplied by the factor with the same total
+// cost, so a split shows as no loss instead of an 80% one.
+//
+// The sync runs this day by day only up to the practice market's date, so a
+// holding changes when the practice market reaches the ex-date, never on the
+// real date 30 days earlier.
+//
+// Deliberately not applied, only reported to the owner (price_sync_runs,
+// status unrecognised_adjustment): a smaller bonus (1:2 looks like a 33% fall)
+// and any large fall that is not a clean factor. Those cannot be told apart
+// from a real crash by price alone, and a wrong adjustment changes holdings.
 //
 // Dividends are deliberately not credited: real brokers pay them to the
 // investor's bank account, not into the trading balance, and their holdings
@@ -14,6 +23,7 @@
 
 import { and, desc, eq, gte, lt } from "drizzle-orm";
 import { getDb } from "./db";
+import { detectShareAction, isLargeFall } from "./history/adjust";
 import { corporateActionEvents, dailyPrices, holdings, orders } from "./schema";
 
 export interface ShareAdjustment {
@@ -21,38 +31,8 @@ export interface ShareAdjustment {
   ratio: string; // "new:old", e.g. "5:1"
 }
 
-// Above rounding noise on the printed price, below any real share action.
-const MIN_CHANGE = 0.02;
-// How close the observed ratio must be to a simple new:old ratio.
-const RATIO_TOLERANCE = 0.01;
-const MAX_DENOMINATOR = 10;
-// A real split, bonus or consolidation moves the share count by at least a fifth (a 1:5 bonus is
-// 6:5). Smaller printed differences (7:6, 10:9, 11:10) are what an unseen weekend special session
-// (Budget Saturday, Muhurat) or any ordinary price gap produces, and they would match a "ratio" by
-// chance. They are reported as unrecognised, never applied: a wrong adjustment silently changes
-// holdings, a missed one is flagged to the owner. A genuine 1:10 bonus is the cost of that rule.
-const MIN_FACTOR = 1.18;
-
-/**
- * The share-count factor implied by NSE's printed previous close, or null
- * when there is none, or when the adjustment is not a recognisable share
- * ratio (a rights issue or an extraordinary dividend, which are logged by
- * the caller rather than guessed at).
- */
-export function detectShareAdjustment(storedPrevClose: number, nsePrevClose: number | null): ShareAdjustment | null {
-  if (!nsePrevClose || nsePrevClose <= 0 || storedPrevClose <= 0) return null;
-  const raw = storedPrevClose / nsePrevClose;
-  if (Math.abs(raw - 1) < MIN_CHANGE) return null;
-  for (let old = 1; old <= MAX_DENOMINATOR; old++) {
-    const neu = Math.round(raw * old);
-    if (neu < 1 || neu === old) continue;
-    const factor = neu / old;
-    if (Math.abs(factor - raw) / raw > RATIO_TOLERANCE) continue;
-    if (factor < MIN_FACTOR && factor > 1 / MIN_FACTOR) return null;
-    return { factor, ratio: `${neu}:${old}` };
-  }
-  return null;
-}
+// How far back to look for a stock's last close (a stock can sit out a few sessions).
+const LOOKBACK_DAYS = 21;
 
 /** New quantity and per-share cost after an adjustment, keeping total cost basis unchanged. */
 export function adjustHolding(qty: number, avgCost: number, factor: number): { qty: number; avgCost: number } {
@@ -72,8 +52,9 @@ export interface AppliedAction {
 export interface UnrecognisedAdjustment {
   symbol: string;
   exDate: string;
-  storedPrevClose: number;
-  nsePrevClose: number;
+  /** The stock's last close before the day, and the day's close: a large fall that was not applied. */
+  prevClose: number;
+  close: number;
 }
 
 /**
@@ -90,32 +71,32 @@ export async function applyCorporateActionsFor(
   const applied: AppliedAction[] = [];
   const unrecognised: UnrecognisedAdjustment[] = [];
 
-  const [prevSession] = await db
-    .selectDistinct({ tradeDate: dailyPrices.tradeDate })
-    .from(dailyPrices)
-    .where(lt(dailyPrices.tradeDate, day))
-    .orderBy(desc(dailyPrices.tradeDate))
-    .limit(1);
-  if (!prevSession) return { applied, unrecognised };
-
+  const from = new Date(Date.parse(`${day}T00:00:00Z`) - LOOKBACK_DAYS * 86_400_000).toISOString().slice(0, 10);
   const [today, previous] = await Promise.all([
-    db.select({ symbol: dailyPrices.symbol, prevClose: dailyPrices.prevClose }).from(dailyPrices).where(eq(dailyPrices.tradeDate, day)),
-    db.select({ symbol: dailyPrices.symbol, close: dailyPrices.close }).from(dailyPrices).where(eq(dailyPrices.tradeDate, prevSession.tradeDate)),
+    db
+      .select({ symbol: dailyPrices.symbol, open: dailyPrices.open, close: dailyPrices.close })
+      .from(dailyPrices)
+      .where(eq(dailyPrices.tradeDate, day)),
+    // Each stock's own last close before the day.
+    db
+      .selectDistinctOn([dailyPrices.symbol], { symbol: dailyPrices.symbol, close: dailyPrices.close })
+      .from(dailyPrices)
+      .where(and(lt(dailyPrices.tradeDate, day), gte(dailyPrices.tradeDate, from)))
+      .orderBy(dailyPrices.symbol, desc(dailyPrices.tradeDate)),
   ]);
-  // Only the immediately previous session we hold: with a gap in the data, a
-  // genuine price move could otherwise look like a ratio.
   const prevClose = new Map(previous.map((r) => [r.symbol, Number(r.close)]));
 
   for (const row of today) {
-    const stored = prevClose.get(row.symbol);
-    if (stored === undefined || row.prevClose === null) continue;
-    const nse = Number(row.prevClose);
-    const adj = detectShareAdjustment(stored, nse);
-    if (!adj) {
-      if (Math.abs(stored / nse - 1) >= MIN_CHANGE) unrecognised.push({ symbol: row.symbol, exDate: day, storedPrevClose: stored, nsePrevClose: nse });
+    const prev = prevClose.get(row.symbol);
+    const close = Number(row.close);
+    const open = row.open === null ? NaN : Number(row.open);
+    if (prev === undefined) continue;
+    const factor = detectShareAction(prev, open, close);
+    if (!factor) {
+      if (isLargeFall(prev, close)) unrecognised.push({ symbol: row.symbol, exDate: day, prevClose: prev, close });
       continue;
     }
-    const result = await applyShareAdjustment(row.symbol, day, adj);
+    const result = await applyShareAdjustment(row.symbol, day, { factor, ratio: `${factor}:1` });
     if (result) applied.push(result);
   }
   return { applied, unrecognised };

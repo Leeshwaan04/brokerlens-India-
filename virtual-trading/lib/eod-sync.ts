@@ -402,7 +402,7 @@ export async function runEodSync(
       error: unrecognised
         .map(
           (u) =>
-            `${u.symbol} ${u.exDate}: stored ${u.storedPrevClose} vs NSE ${u.nsePrevClose}`,
+            `${u.symbol} ${u.exDate}: fell from ${u.prevClose} to ${u.close}, not a recognised split or bonus (left unadjusted)`,
         )
         .join("; "),
     });
