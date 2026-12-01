@@ -139,3 +139,16 @@ Owner decisions received: Phases 0 and 1 approved; intraday to be covered in the
 | Found, not yet fixed | The live app's own split detection for holdings is inert (same wrong assumption); see memory note and the next decision below |
 
 **Next decisions:** (1) port price-based split detection to holdings, which must respect the 30-day practice lag; (2) longer history for the main site's Nifty 500 pages without adding files; (3) Phase 2 (full indicator library, compare, multi-chart).
+
+## 10. Plus and Phase 2, first increment (1 Dec 2026)
+
+Owner approved the free-versus-Plus split on 1 Dec 2026: everything that exists stays free (the practice market, rankings ordered by cost only, every chart on brokerlens.in, and today's chart with its 7 types and free indicators). Plus is Rs 99 for 30 days or Rs 799 a year, prepaid, no auto-renewal, paper app only, and every new account gets 7 days of Plus free. Never for sale: buy or sell signals, tips or recommended stocks (research-analyst territory), or better broker rankings.
+
+| Item | State |
+|---|---|
+| Holdings split handling (decision 1 above) | **Done 30 Nov** (d493a13e) |
+| Plus indicators: MACD, Stochastic, ADX and DMI, ATR, Supertrend, Ichimoku, OBV, MFI, rolling VWAP from daily prices, classic pivots, Fibonacci retracement | **Done**, each with its own settings; oscillators get their own pane. Tested on hand-worked examples, and against a separately written Python version on 100 stocks (117,900 values, no differences) |
+| Where the code lives | `charting/src/indicators/advanced.ts` (maths), `charting/src/plus.ts` (drawing, settings, panel), built to `plus.js`, which only the paper app loads. brokerlens.in's `engine.js` carries none of it (9.4 KB gzip) |
+| Gating | The paper app passes Plus status; free users see the list locked with a link to /plus. It is a display gate: the history data is the same for everyone |
+| 7-day trial | Set as plus_until at sign-up (no schema change); "trial" means active with no paid payment |
+| Not yet | Ichimoku cloud fill (lines only for now); saved layouts across devices; compare and multi-chart; drawing tools; end-of-day alerts; backtester |

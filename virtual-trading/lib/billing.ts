@@ -50,6 +50,39 @@ export function plusActive(plusUntil: Date | null | undefined, now: Date = new D
   return !!plusUntil && plusUntil.getTime() > now.getTime();
 }
 
+/**
+ * Every new account gets Plus free for this many days from sign-up. Nothing
+ * is charged when it ends and nothing renews: it is the same plus_until a
+ * paid pass sets, so a pass bought during the trial adds its days after it.
+ */
+export const TRIAL_DAYS = 7;
+
+export function trialPlusUntil(now: Date = new Date()): Date {
+  return new Date(now.getTime() + TRIAL_DAYS * 86_400_000);
+}
+
+export interface PlusStatus {
+  active: boolean;
+  until: Date | null;
+  /** Active only because of the sign-up trial: no pass has ever been paid for. */
+  trial: boolean;
+}
+
+export async function getPlusStatus(userId: string): Promise<PlusStatus> {
+  const db = getDb();
+  const [[u], [paid]] = await Promise.all([
+    db.select({ plusUntil: users.plusUntil }).from(users).where(eq(users.id, userId)).limit(1),
+    db
+      .select({ id: payments.id })
+      .from(payments)
+      .where(and(eq(payments.userId, userId), eq(payments.status, "paid")))
+      .limit(1),
+  ]);
+  const until = u?.plusUntil ?? null;
+  const active = plusActive(until);
+  return { active, until, trial: active && !paid };
+}
+
 // ---------------------------------------------------------------------------
 // Signatures
 

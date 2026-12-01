@@ -5,6 +5,7 @@ import { users, virtualAccounts } from "./schema";
 import { after } from "next/server";
 import { devAuthUserId, getSessionUserId } from "./session";
 import { touchLastActive } from "./events";
+import { trialPlusUntil } from "./billing";
 
 export interface CurrentAccount {
   userId: string;
@@ -49,5 +50,6 @@ export async function ensureUserRow(userId: string): Promise<void> {
     email = u?.primaryEmailAddress?.emailAddress ?? u?.emailAddresses?.[0]?.emailAddress ?? "";
     displayName = [u?.firstName, u?.lastName].filter(Boolean).join(" ") || null;
   }
-  await db.insert(users).values({ id: userId, email, displayName }).onConflictDoNothing({ target: users.id });
+  // A new account starts with the free Plus trial; an existing row (from the Clerk webhook) is left as it is.
+  await db.insert(users).values({ id: userId, email, displayName, plusUntil: trialPlusUntil() }).onConflictDoNothing({ target: users.id });
 }

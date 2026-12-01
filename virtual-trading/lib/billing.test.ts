@@ -53,3 +53,15 @@ describe("config and plans", () => {
     expect(plusActive(null, now)).toBe(false);
   });
 });
+
+describe("sign-up trial", () => {
+  it("runs exactly seven days from sign-up", async () => {
+    const { trialPlusUntil, TRIAL_DAYS, plusActive } = await import("./billing");
+    const now = new Date("2026-12-01T10:00:00Z");
+    expect(TRIAL_DAYS).toBe(7);
+    expect(trialPlusUntil(now).toISOString()).toBe("2026-12-08T10:00:00.000Z");
+    expect(plusActive(trialPlusUntil(now), new Date("2026-12-08T09:59:59Z"))).toBe(true);
+    expect(plusActive(trialPlusUntil(now), new Date("2026-12-08T10:00:00Z"))).toBe(false);
+  });
+});
+

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { and, asc, desc, eq, inArray, lte } from "drizzle-orm";
 import { getCurrentAccount } from "@/lib/auth";
 import { getAccountSummary } from "@/lib/account-summary";
+import { getPlusStatus } from "@/lib/billing";
 import { getDb } from "@/lib/db";
 import { dailyPrices, marketHolidays, stockUniverse, watchlistItems } from "@/lib/schema";
 import { closesWithChange } from "@/lib/prices";
@@ -53,7 +54,7 @@ export default async function TradePage({
   const symbol = rawSymbol?.trim().toUpperCase().slice(0, 20);
   const db = getDb();
 
-  const [stockRows, popularRows, holidayRows, rankable, watchRows] = await Promise.all([
+  const [stockRows, popularRows, holidayRows, rankable, watchRows, plus] = await Promise.all([
     symbol ? db.select().from(stockUniverse).where(eq(stockUniverse.symbol, symbol)).limit(1) : Promise.resolve([]),
     db
       .select({ symbol: stockUniverse.symbol, name: stockUniverse.name })
@@ -67,6 +68,7 @@ export default async function TradePage({
       .innerJoin(stockUniverse, eq(watchlistItems.symbol, stockUniverse.symbol))
       .where(eq(watchlistItems.accountId, current.account.id))
       .orderBy(asc(watchlistItems.addedAt)),
+    getPlusStatus(current.userId),
   ]);
   const stock = stockRows[0];
   const popular = POPULAR.map((s) => popularRows.find((r) => r.symbol === s)).filter((r) => r !== undefined);
@@ -264,7 +266,7 @@ export default async function TradePage({
 
               {history.length > 1 && (
                 <div className="mt-4 border-t border-line pt-4">
-                  <ChartStudio symbol={stock.symbol} fallback={<PriceChart points={history} symbol={stock.symbol} />} />
+                  <ChartStudio symbol={stock.symbol} plusActive={plus.active} fallback={<PriceChart points={history} symbol={stock.symbol} />} />
                 </div>
               )}
 

@@ -9,6 +9,8 @@ import { heikinAshi } from "./core/transforms";
 import { IST_OFFSET_SEC, istDate } from "./core/time";
 import { Bar, isIntraday, TIMEFRAME_LABEL, Timeframe } from "./core/types";
 import { bollinger, ema, rsi, sma, swingZones } from "./indicators";
+import type { PlusController, PlusModule } from "./plus";
+import { alpha, el, fmtNum, fmtVol } from "./ui/dom";
 import { injectStyles } from "./ui/styles";
 
 // Lightweight Charts ships no types we depend on; its surface is used through `any`.
@@ -37,6 +39,11 @@ export interface StudioOptions {
   lib?: Lwc;
   /** Prefix for saved settings (localStorage). */
   storagePrefix?: string;
+  /**
+   * The Plus indicators. Absent: not offered at all (brokerlens.in). Present
+   * but not active: listed, locked, with a link to upgradeUrl.
+   */
+  plus?: { active: boolean; upgradeUrl: string; module: PlusModule };
 }
 
 export interface StudioHandle {
@@ -87,6 +94,8 @@ interface Prefs {
   magnet: boolean;
   indicators: Record<IndicatorId, boolean>;
   timeframe: Timeframe;
+  /** Plus indicator settings: parsed by the Plus module when it is loaded, otherwise kept as saved. */
+  plus: unknown;
 }
 
 const PREFS_VERSION = "v2";
@@ -123,6 +132,7 @@ function loadPrefs(prefix: string): Prefs {
       sma: Boolean(ind.sma), ema20: Boolean(ind.ema20), ema: Boolean(ind.ema), bb: Boolean(ind.bb), rsi: Boolean(ind.rsi),
       zones: Boolean(ind.zones), vol: typeof ind.vol === "boolean" ? ind.vol : true,
     },
+    plus: saved.plus,
   };
 }
 
@@ -153,25 +163,9 @@ function themeColors() {
     resistance: "#dc2626", support: "#059669", target: "#f59e0b",
   };
 }
-const alpha = (hex: string, a: number) => {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!m) return hex;
-  const n = parseInt(m[1], 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-};
-const fmtNum = (n: number | null | undefined) => (n == null ? "-" : Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-const fmtVol = (n: number | null | undefined) => {
-  if (n == null) return "-";
-  if (n >= 1e7) return `${(n / 1e7).toFixed(2)} Cr`;
-  if (n >= 1e5) return `${(n / 1e5).toFixed(2)} L`;
-  if (n >= 1e3) return `${(n / 1e3).toFixed(1)} K`;
-  return String(Math.round(n));
-};
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
-  return e;
+
+const NO_PLUS: PlusController = {
+  render() {}, drawLevels() {}, clearLevels() {}, paneCount: () => 0, rightPad: () => 0, hud: () => [], enabledCount: () => 0,
 };
 
 /** Lightweight Charts time for a bar: a business-day string for daily and up, a (shifted) timestamp for intraday. */
@@ -218,7 +212,7 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
   const savePrefsNow = () =>
     writeJson(`${prefix}_prefs_${PREFS_VERSION}`, {
       chartType: prefs.chartType, logScale: prefs.logScale, magnet: prefs.magnet, indicators: prefs.indicators,
-      timeframe: isIntraday(tf) ? "D" : tf,
+      timeframe: isIntraday(tf) ? "D" : tf, plus: prefs.plus,
     });
 
   // ---- chart
@@ -227,7 +221,7 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
   const chart: Lwc = LWC.createChart(canvasWrap, {
     width: host.clientWidth || undefined,
     height: opts.height ?? 360,
-    layout: { background: { type: "solid", color: "transparent" }, textColor: colors.text },
+    layout: { background: { type: "solid", color: "transparent" }, textColor: colors.text, panes: { separatorColor: colors.border, separatorHoverColor: alpha(colors.accent, 0.3) } },
     grid: { vertLines: { visible: false }, horzLines: { color: colors.border } },
     rightPriceScale: { borderColor: colors.border, mode: prefs.logScale ? LWC.PriceScaleMode.Logarithmic : LWC.PriceScaleMode.Normal },
     timeScale: { borderColor: colors.border, timeVisible: false },
@@ -255,6 +249,43 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
   const bbUpper = overlay(colors.bb, "BB 20,2", true);
   const bbLower = overlay(colors.bb, "", true);
   const rsiSeries: Lwc = chart.addSeries(LWC.LineSeries, { color: colors.rsi, lineWidth: 1.5, priceScaleId: "rsi_scale", priceLineVisible: false, title: "RSI 14" });
+
+  // ---- Plus indicators: a separate file (plus.js) the host loads and passes in; brokerlens.in does not
+  const plusMod = opts.plus?.module ?? null;
+  const plusPrefs = plusMod ? plusMod.parsePlusPrefs(prefs.plus) : null;
+  if (plusPrefs) prefs.plus = plusPrefs;
+  const plusCtl: PlusController = plusMod && plusPrefs ? plusMod.createPlusController(
+    {
+      chart, LWC,
+      bars: () => bars,
+      daily: () => daily,
+      tf: () => tf,
+      time: (i) => lwcTime(bars[i], isIntraday(tf)),
+      priceSeries: () => mainSeries[prefs.chartType],
+      visibleFrom: () => rangeStartIndex(rangeId),
+      colors: () => colors,
+    },
+    plusPrefs,
+    () => Boolean(opts.plus?.active),
+  ) : NO_PLUS;
+  // Each indicator pane adds this much height, so the price pane keeps its size.
+  const PANE_PX = 110;
+  const applyHeight = () => {
+    const expanded = host.classList.contains("blc-expanded");
+    const base = expanded ? Math.max(380, window.innerHeight - 230) : opts.height ?? 360;
+    const n = plusCtl.paneCount();
+    const total = expanded ? base : base + n * PANE_PX;
+    chart.applyOptions({ height: total });
+    try {
+      const ps = chart.panes();
+      if (ps.length > 1) {
+        ps[0].setStretchFactor(Math.max(1.5, (total - n * PANE_PX) / PANE_PX));
+        for (let k = 1; k < ps.length; k++) ps[k].setStretchFactor(1);
+      }
+    } catch {
+      /* no panes API */
+    }
+  };
 
   // ---- data -> series
   const points = (values: (number | null)[]) => {
@@ -303,6 +334,7 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
       if (z.support !== null) zonesLines.push(owner.createPriceLine({ price: z.support, color: colors.support, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "Support" }));
     }
     if (target) targetLine = owner.createPriceLine({ price: target, color: colors.target, lineWidth: 2, lineStyle: 1, axisLabelVisible: true, title: "My target" });
+    plusCtl.drawLevels();
   };
 
   const syncMargins = () => {
@@ -344,6 +376,8 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
     rsiValues = rsi(closes(), 14);
     rsiSeries.setData(points(rsiValues));
     applyVisibility();
+    plusCtl.render();
+    applyHeight();
     drawLines();
   };
 
@@ -361,11 +395,12 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
     const from = rangeStartIndex(id);
     try {
       if (from <= 0) chart.timeScale().fitContent();
-      else chart.timeScale().setVisibleLogicalRange({ from: from - 0.5, to: bars.length - 1 + 2 });
+      else chart.timeScale().setVisibleLogicalRange({ from: from - 0.5, to: bars.length - 1 + 2 + plusCtl.rightPad() });
     } catch {
       chart.timeScale().fitContent();
     }
     baselineSeries.applyOptions({ baseValue: { type: "price", price: bars[Math.min(from, bars.length - 1)].c } });
+    plusCtl.drawLevels(); // Fibonacci follows the range on screen
     refreshSummary();
   };
 
@@ -415,6 +450,7 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
     ];
     const r = rsiValues[i];
     if (prefs.indicators.rsi && r != null) items.push(["RSI(14):", r.toFixed(2), r >= 70 ? colors.down : r <= 30 ? colors.up : undefined]);
+    items.push(...plusCtl.hud(i));
     hud.replaceChildren(
       ...items.map(([label, val, col]) => {
         const span = el("span", undefined, `${label} `);
@@ -487,6 +523,7 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
     setAllData();
     rebuildRanges();
     refreshIndicatorChips();
+    plusPanel?.refresh();
     setRange(rangeId);
     updateHud(null);
     tfGroup.querySelectorAll(".blc-chip").forEach((c) => c.setAttribute("aria-pressed", String(c.textContent === TIMEFRAME_LABEL[tf])));
@@ -539,6 +576,28 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
   });
   refreshIndicatorChips();
 
+  let plusPad = plusCtl.rightPad();
+  const plusPanel = opts.plus && plusMod && plusPrefs
+    ? plusMod.buildPlusPanel({
+        prefs: plusPrefs,
+        active: opts.plus.active,
+        upgradeUrl: opts.plus.upgradeUrl,
+        bars: () => bars,
+        onChange: () => {
+          plusCtl.render();
+          applyHeight();
+          // Ichimoku draws ahead of the last bar: make room for it when it is turned on or off.
+          if (plusCtl.rightPad() !== plusPad) {
+            plusPad = plusCtl.rightPad();
+            setRange(rangeId);
+          }
+          updateHud(null);
+          savePrefsNow();
+        },
+      })
+    : null;
+  if (plusPanel) indicatorGroup.append(plusPanel.chip);
+
   const tools = chipGroup("Chart tools");
   const targetWrap = el("div", "blc-target");
   const targetInput = el("input", "blc-input");
@@ -575,7 +634,8 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
     host.classList.toggle("blc-expanded", on);
     expandBtn.setAttribute("aria-pressed", String(on));
     expandBtn.textContent = on ? "Close" : "Expand";
-    chart.applyOptions({ height: on ? Math.max(380, window.innerHeight - 230) : opts.height ?? 360, width: canvasWrap.clientWidth || host.clientWidth });
+    applyHeight();
+    chart.applyOptions({ width: canvasWrap.clientWidth || host.clientWidth });
     setTimeout(() => chart.timeScale().fitContent(), 40);
   }, "Larger view");
   const pngBtn = chip("Save PNG", false, () => {
@@ -593,6 +653,7 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
   row1.append(tfGroup, rangeGroup, typeGroup);
   row2.append(indicatorGroup, tools);
   toolbar.append(row1, row2);
+  if (plusPanel) toolbar.append(plusPanel.panel);
 
   const footNote = el("p", "blc-foot", adapter.notice ?? "");
   footNote.hidden = !adapter.notice;
@@ -611,7 +672,7 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
 
   const retheme = () => {
     colors = themeColors();
-    chart.applyOptions({ layout: { textColor: colors.text }, grid: { horzLines: { color: colors.border } }, rightPriceScale: { borderColor: colors.border }, timeScale: { borderColor: colors.border } });
+    chart.applyOptions({ layout: { textColor: colors.text, panes: { separatorColor: colors.border } }, grid: { horzLines: { color: colors.border } }, rightPriceScale: { borderColor: colors.border }, timeScale: { borderColor: colors.border } });
     candleSeries.applyOptions({ upColor: colors.up, downColor: colors.down, wickUpColor: colors.up, wickDownColor: colors.down });
     barSeries.applyOptions({ upColor: colors.up, downColor: colors.down });
     lineSeries.applyOptions({ color: colors.accent });

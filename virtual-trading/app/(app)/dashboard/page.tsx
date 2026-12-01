@@ -4,12 +4,13 @@ import { redirect } from "next/navigation";
 import { getCurrentAccount } from "@/lib/auth";
 import { getAccountSummary } from "@/lib/account-summary";
 import { getRankableBrokers } from "@/lib/brokers";
+import { getPlusStatus } from "@/lib/billing";
 import { latestTradeDates } from "@/lib/prices";
 import { inr, shortDate, signedInr, signedPct, pnlTone } from "@/lib/format";
 import { PendingOrders } from "@/components/PendingOrders";
 import { ReadinessCard } from "@/components/ReadinessCard";
 import { CostInsightCard } from "@/components/CostInsightCard";
-import { buttonClass, Card, CardTitle, cx, PageHeader, Stat } from "@/components/ui";
+import { buttonClass, Card, CardTitle, cx, Notice, PageHeader, Stat } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -18,10 +19,11 @@ export default async function DashboardPage() {
   if (!current) redirect("/sign-in");
   if (!current.account) redirect("/onboarding/broker");
 
-  const [summary, rankable, dates] = await Promise.all([
+  const [summary, rankable, dates, plus] = await Promise.all([
     getAccountSummary(current.account),
     getRankableBrokers(),
     latestTradeDates(1),
+    getPlusStatus(current.userId),
   ]);
   if (!summary) redirect("/onboarding/broker");
   const s = summary;
@@ -50,6 +52,19 @@ export default async function DashboardPage() {
             Choose a stock
           </Link>
         </Card>
+      )}
+
+      {plus.trial && plus.until && (
+        <div className="mb-6">
+          <Notice tone="info">
+            Your free Plus trial runs until{" "}
+            {plus.until.toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}: open any stock on
+            the Trade page and choose More indicators on its chart. Nothing is charged when the trial ends.{" "}
+            <Link href="/plus" className="font-medium text-accent-ink underline-offset-2 hover:underline">
+              What Plus includes
+            </Link>
+          </Notice>
+        </div>
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">

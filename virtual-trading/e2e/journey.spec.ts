@@ -54,6 +54,11 @@ test("a new user is sent to onboarding and starts with ₹10 lakh", async () => 
   await expect(page.getByRole("heading", { name: "TCS", exact: true })).toBeVisible();
   await page.goto("/dashboard");
   await expect(page.getByText("₹10,00,000.00").first()).toBeVisible();
+  // Every new account starts with a free 7-day Plus trial, and the dashboard says so.
+  const [trial] = await sql<{ days: string }>(`select extract(epoch from plus_until - now()) / 86400 days from users where id = $1`, [E2E_USER]);
+  expect(Number(trial.days)).toBeGreaterThan(6.9);
+  expect(Number(trial.days)).toBeLessThanOrEqual(7);
+  await expect(page.getByText(/Your free Plus trial runs until/)).toBeVisible();
   const [ev] = await sql<{ n: string }>(
     `select count(*) n from events where name = 'onboarding_completed' and account_id = $1`,
     [await accountId()],
@@ -109,6 +114,58 @@ test("the chart studio: types, indicators and timeframes work, and nothing after
   await expect(studio.locator(".blc-canvas canvas").first()).toBeVisible({ timeout: 15_000 });
   await expect(group("Indicators").getByRole("button", { name: "Bollinger" })).toHaveAttribute("aria-pressed", "true");
   await expect(group("Chart type").getByRole("button", { name: "Baseline" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the Plus indicators work during the trial and lock when it ends", async () => {
+  await page.goto("/trade?symbol=RELIANCE");
+  const studio = page.locator('[data-testid="chart-studio"]');
+  const canvas = studio.locator(".blc-canvas");
+  await expect(canvas.locator("canvas").first()).toBeVisible({ timeout: 15_000 });
+  const baseHeight = (await canvas.boundingBox())!.height;
+
+  const more = studio.getByRole("button", { name: /More indicators/ });
+  await more.click();
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  const panel = studio.getByRole("region", { name: "More indicators" });
+  await expect(panel.getByText(/come with BrokerLens Plus/)).toHaveCount(0);
+
+  // An oscillator gets its own pane below the price, so the chart grows instead of squeezing the price.
+  await panel.getByRole("checkbox", { name: "MACD" }).check();
+  await expect.poll(async () => (await canvas.boundingBox())!.height).toBeGreaterThan(baseHeight + 80);
+  await expect(more).toContainText("More indicators (1)");
+
+  // Settings are checked as they are typed: a contradiction is explained, not applied.
+  const fast = panel.getByRole("spinbutton", { name: "Fast" });
+  await fast.fill("30");
+  await fast.press("Enter");
+  await expect(panel.getByText("Fast must be shorter than slow.")).toBeVisible();
+  await fast.fill("8");
+  await fast.press("Enter");
+  await expect(panel.getByText("Fast must be shorter than slow.")).toHaveCount(0);
+
+  // Overlays and levels draw without errors (page errors fail the whole file).
+  for (const name of ["Supertrend", "Ichimoku cloud", "Pivot points", "Fibonacci retracement", "Stochastic", "ADX and DMI"]) {
+    await panel.getByRole("checkbox", { name }).check();
+  }
+  await expect(more).toContainText("More indicators (7)");
+
+  // The choices and settings are kept on this device.
+  await page.reload();
+  await expect(canvas.locator("canvas").first()).toBeVisible({ timeout: 15_000 });
+  await studio.getByRole("button", { name: /More indicators/ }).click();
+  await expect(panel.getByRole("checkbox", { name: "MACD" })).toBeChecked();
+  await expect(panel.getByRole("spinbutton", { name: "Fast" })).toHaveValue("8");
+
+  // When the trial ends, the list stays visible but locked, with a way to Plus; the free chart is unchanged.
+  await sql(`update users set plus_until = now() - interval '1 minute' where id = $1`, [E2E_USER]);
+  await page.reload();
+  await expect(canvas.locator("canvas").first()).toBeVisible({ timeout: 15_000 });
+  await studio.getByRole("button", { name: /More indicators/ }).click();
+  await expect(panel.getByText(/come with BrokerLens Plus/)).toBeVisible();
+  await expect(panel.getByRole("link", { name: "See what Plus includes" })).toHaveAttribute("href", "/plus?from=chart");
+  await expect(panel.getByRole("checkbox", { name: "MACD" })).toBeDisabled();
+  await expect.poll(async () => (await canvas.boundingBox())!.height).toBeLessThan(baseHeight + 20);
+  await expect(studio.getByRole("group", { name: "Indicators" }).getByRole("button", { name: "Bollinger" })).toBeEnabled();
 });
 
 test("the history API needs a session and refuses bad symbols", async ({ request }) => {

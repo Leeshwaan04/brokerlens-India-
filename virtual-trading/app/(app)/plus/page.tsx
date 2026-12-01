@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
-import { eq } from "drizzle-orm";
 import { getCurrentAccount } from "@/lib/auth";
-import { PLANS, plusActive, razorpayConfig, type PlanId } from "@/lib/billing";
-import { getDb } from "@/lib/db";
+import { getPlusStatus, PLANS, razorpayConfig, TRIAL_DAYS, type PlanId } from "@/lib/billing";
 import { track } from "@/lib/events";
-import { users } from "@/lib/schema";
 import { PlusCheckout } from "@/components/PlusCheckout";
 import { DodoCheckout, DodoReturn } from "@/components/DodoCheckout";
 import { dodoConfig, dodoOpenTo } from "@/lib/dodo";
@@ -21,8 +18,9 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
   const current = await getCurrentAccount();
   if (!current) redirect("/sign-in");
   if (!current.account) redirect("/onboarding/broker");
-  const [user] = await getDb().select({ plusUntil: users.plusUntil }).from(users).where(eq(users.id, current.userId)).limit(1);
-  const active = plusActive(user?.plusUntil);
+  const status = await getPlusStatus(current.userId);
+  const { active, trial } = status;
+  const until = status.until?.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
   // Dodo takes priority when it is configured; otherwise Razorpay; otherwise payments are off.
   const dodoCfg = dodoConfig();
   // While Dodo is limited to named users (a trial run), everyone else sees payments as not open yet.
@@ -30,14 +28,15 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
   const cfg = dodo ?? (dodoCfg ? null : razorpayConfig());
   const { from, payment_id: returnedPayment, status: returnedStatus } = await searchParams;
   const accountId = current.account.id;
-  after(() => track("plus_viewed", { active, from: from === "statement" ? "statement" : "direct" }, accountId));
+  const source = from === "statement" || from === "chart" ? from : "direct";
+  after(() => track("plus_viewed", { active, trial, from: source }, accountId));
 
   return (
     <>
       <PageHeader
         title="BrokerLens Plus"
         subtitle="The practice market stays free for everyone. Plus adds tools for people who practise seriously."
-        action={active ? <Pill tone="up">Plus active</Pill> : undefined}
+        action={active ? <Pill tone="up">{trial ? "Plus trial" : "Plus active"}</Pill> : undefined}
       />
 
       {dodo && returnedPayment && /^[A-Za-z0-9_-]{6,64}$/.test(returnedPayment) && (
@@ -52,12 +51,28 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
         </div>
       )}
 
-      {active && user?.plusUntil && (
+      {from === "chart" && !active && (
+        <div className="mb-6">
+          <Notice tone="info">The extra chart indicators are part of Plus. The chart itself, and its other indicators, stay free.</Notice>
+        </div>
+      )}
+
+      {active && trial && until && (
         <div className="mb-6">
           <Notice tone="up">
-            Plus is active until{" "}
-            {user.plusUntil.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}. Buying
-            again adds time from that date.{" "}
+            Your free {TRIAL_DAYS}-day Plus trial runs until {until}. Nothing is charged when it ends, and Plus never renews by
+            itself. A pass bought now starts after the trial.{" "}
+            <Link href="/trade" className="font-medium text-accent-ink underline-offset-2 hover:underline">
+              Try the extra indicators on any stock
+            </Link>
+          </Notice>
+        </div>
+      )}
+
+      {active && !trial && until && (
+        <div className="mb-6">
+          <Notice tone="up">
+            Plus is active until {until}. Buying again adds time from that date.{" "}
             <a href="/api/reports/statement" className="font-medium text-accent-ink underline-offset-2 hover:underline">
               Download your statement
             </a>
@@ -69,6 +84,11 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
         <Card>
           <CardTitle>What Plus includes</CardTitle>
           <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted">
+            <li>
+              <span className="text-ink">More chart indicators, with your own settings.</span> MACD, Stochastic, ADX and DMI, ATR,
+              Supertrend, Ichimoku cloud, on-balance volume, money flow index, a rolling VWAP worked out from daily prices, pivot
+              points and Fibonacci retracement, on the chart of every stock you can practise with.
+            </li>
             <li>
               <span className="text-ink">Your full practice statement.</span> Every order with its fill, each charge and tax
               (brokerage, STT, exchange and SEBI fees, stamp duty, GST, DP), and the cash it moved or its intraday P&amp;L, as a

@@ -66,3 +66,59 @@ test("a daily-only source never offers intraday", async ({ page }) => {
   });
   expect(chips).toEqual(["1D", "1W", "1M"]);
 });
+
+test("every Plus indicator draws at once on daily, weekly and monthly bars; without plus.js there is no list", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto("about:blank");
+  await page.setContent(`<!doctype html><body style="width:1000px"><div id="free"></div><div id="host"></div></body>`);
+  await page.addScriptTag({ path: path.join(pub, "lightweight-charts.js") });
+  await page.addScriptTag({ path: path.join(pub, "engine.js") });
+  await page.addScriptTag({ path: path.join(pub, "plus.js") });
+
+  const ids = await page.evaluate(async () => {
+    const C = (window as unknown as { BrokerLensCharting: any }).BrokerLensCharting;
+    const P = (window as unknown as { BrokerLensChartingPlus: any }).BrokerLensChartingPlus;
+    // About two and a half years of weekdays: a deterministic wave with volume.
+    const bars: any[] = [];
+    let day = Date.UTC(2024, 0, 1);
+    let p = 500;
+    while (bars.length < 600) {
+      const wd = new Date(day).getUTCDay();
+      if (wd !== 0 && wd !== 6) {
+        const o = p;
+        p = Math.max(50, p * (1 + Math.sin(bars.length / 9) * 0.012 + Math.cos(bars.length / 31) * 0.006));
+        bars.push({ t: day / 1000 - 19800, o, h: Math.max(o, p) * 1.01, l: Math.min(o, p) * 0.99, c: p, v: 100000 + (bars.length % 17) * 5000 });
+      }
+      day += 86400000;
+    }
+    const adapter = (symbol: string) => ({ symbol, loadDaily: async () => bars });
+    // The main site's way: no plus option at all.
+    await C.mountStudio(document.getElementById("free")!, { adapter: adapter("FREE"), storagePrefix: "t_free" });
+    await C.mountStudio(document.getElementById("host")!, { adapter: adapter("SYNTH"), storagePrefix: "t_plus", plus: { active: true, upgradeUrl: "/plus", module: P } });
+    return P.PLUS_DEFS.map((d: any) => d.id);
+  });
+  expect(ids).toHaveLength(11);
+
+  await expect(page.locator("#free").getByRole("button", { name: /More indicators/ })).toHaveCount(0);
+  const host = page.locator("#host");
+  // Turned on through the panel (this test page has no storage to preload settings into).
+  await host.getByRole("button", { name: /More indicators/ }).click();
+  for (const box of await host.getByRole("checkbox").all()) await box.check();
+  await expect(host.getByRole("button", { name: /More indicators \(11\)/ })).toBeVisible();
+  await host.getByRole("button", { name: /More indicators/ }).click();
+  // Six oscillators, six panes of 110px under a 360px price pane.
+  const h = (await host.locator(".blc-canvas").boundingBox())!.height;
+  expect(h).toBeGreaterThan(360 + 6 * 100);
+  for (const tf of ["1W", "1M", "1D"]) {
+    await host.getByRole("group", { name: "Timeframe" }).getByRole("button", { name: tf, exact: true }).click();
+    await expect(host.getByRole("group", { name: "Timeframe" }).getByRole("button", { name: tf, exact: true })).toHaveAttribute("aria-pressed", "true");
+  }
+  // Monthly bars are too few for some indicators: those say what they need instead of drawing nothing silently.
+  await host.getByRole("group", { name: "Timeframe" }).getByRole("button", { name: "1M", exact: true }).click();
+  await host.getByRole("button", { name: /More indicators/ }).click();
+  await expect(host.getByText(/Needs \d+ bars; this timeframe has \d+\./).first()).toBeVisible();
+  await host.getByRole("group", { name: "Time range" }).getByRole("button", { name: "All" }).click();
+  expect(errors).toEqual([]);
+});

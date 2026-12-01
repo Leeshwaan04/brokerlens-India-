@@ -3,6 +3,7 @@ import { verifyWebhook } from "@clerk/nextjs/webhooks";
 import { getDb } from "@/lib/db";
 import { users } from "@/lib/schema";
 import { deleteUserData } from "@/lib/account-admin";
+import { trialPlusUntil } from "@/lib/billing";
 
 export async function POST(request: NextRequest) {
   let event;
@@ -24,7 +25,7 @@ export async function POST(request: NextRequest) {
     const db = getDb();
     await db
       .insert(users)
-      .values({ id, email: primaryEmail, displayName })
+      .values({ id, email: primaryEmail, displayName, plusUntil: trialPlusUntil() })
       .onConflictDoNothing({ target: users.id });
   }
 

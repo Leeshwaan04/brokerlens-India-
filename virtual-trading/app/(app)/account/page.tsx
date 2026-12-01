@@ -6,7 +6,7 @@ import { getCurrentAccount } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { brokerCatalog, users } from "@/lib/schema";
 import { inr } from "@/lib/format";
-import { plusActive } from "@/lib/billing";
+import { getPlusStatus } from "@/lib/billing";
 import { deleteAccountAction, resetPortfolioAction } from "../actions";
 import { ConfirmForm } from "@/components/ConfirmForm";
 import { Card, CardTitle, PageHeader } from "@/components/ui";
@@ -18,9 +18,10 @@ export default async function AccountPage() {
   if (!current) redirect("/sign-in");
   if (!current.account) redirect("/onboarding/broker");
   const db = getDb();
-  const [[user], [broker]] = await Promise.all([
+  const [[user], [broker], plus] = await Promise.all([
     db.select().from(users).where(eq(users.id, current.userId)).limit(1),
     db.select({ brand: brokerCatalog.brand }).from(brokerCatalog).where(eq(brokerCatalog.id, current.account.brokerId)).limit(1),
+    getPlusStatus(current.userId),
   ]);
   const started = current.account.createdAt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
@@ -35,11 +36,11 @@ export default async function AccountPage() {
             <dd className="text-ink">{user?.email || "Not on file"}</dd>
             <dt className="text-muted">Plus</dt>
             <dd className="text-ink">
-              {plusActive(user?.plusUntil) && user?.plusUntil
-                ? `Active until ${user.plusUntil.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })}`
+              {plus.active && plus.until
+                ? `${plus.trial ? "Free trial until" : "Active until"} ${plus.until.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })}`
                 : "Not active"}{" "}
               <Link href="/plus" className="text-accent-ink hover:underline">
-                {plusActive(user?.plusUntil) ? "Details" : "See Plus"}
+                {plus.active ? "Details" : "See Plus"}
               </Link>
             </dd>
             <dt className="text-muted">Practice broker</dt>

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 interface Studio {
   mountStudio(
     host: HTMLElement,
-    opts: { adapter: unknown; height?: number; storagePrefix?: string },
+    opts: { adapter: unknown; height?: number; storagePrefix?: string; plus?: { active: boolean; upgradeUrl: string; module: unknown } },
   ): Promise<{ destroy(): void }>;
   columnsAdapter(symbol: string, url: string): unknown;
 }
@@ -35,7 +35,11 @@ function loadScript(src: string): Promise<void> {
 // interactive, so the worker bundle is unaffected. While it loads, or if it
 // cannot (blocked script, old browser, no history), the server-rendered
 // fallback chart stays on screen.
-export function ChartStudio({ symbol, fallback }: { symbol: string; fallback: ReactNode }) {
+//
+// The Plus indicators are a second file (plus.js). Everyone gets the list;
+// it is unlocked when plusActive is true. If plus.js fails to load, the chart
+// still draws, without the list.
+export function ChartStudio({ symbol, fallback, plusActive }: { symbol: string; fallback: ReactNode; plusActive: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -50,10 +54,13 @@ export function ChartStudio({ symbol, fallback }: { symbol: string; fallback: Re
       try {
         await loadScript("/charting/lightweight-charts.js");
         await loadScript("/charting/engine.js");
-        const lib = (window as unknown as { BrokerLensCharting?: Studio }).BrokerLensCharting;
+        await loadScript("/charting/plus.js").catch(() => undefined);
+        const w = window as unknown as { BrokerLensCharting?: Studio; BrokerLensChartingPlus?: unknown };
+        const lib = w.BrokerLensCharting;
         if (!lib || cancelled) return;
         const adapter = lib.columnsAdapter(symbol, `/api/history/${encodeURIComponent(symbol)}`);
-        const h = await lib.mountStudio(el, { adapter, height: 360, storagePrefix: "vt_chart" });
+        const plus = w.BrokerLensChartingPlus ? { active: plusActive, upgradeUrl: "/plus?from=chart", module: w.BrokerLensChartingPlus } : undefined;
+        const h = await lib.mountStudio(el, { adapter, height: 360, storagePrefix: "vt_chart", plus });
         if (cancelled) {
           h.destroy();
           return;
@@ -71,7 +78,7 @@ export function ChartStudio({ symbol, fallback }: { symbol: string; fallback: Re
       cancelled = true;
       handle?.destroy();
     };
-  }, [symbol]);
+  }, [symbol, plusActive]);
 
   return (
     <>
