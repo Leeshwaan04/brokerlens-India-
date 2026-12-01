@@ -42,8 +42,8 @@
     "dp_charge": 23.6,
     "demat_amc": 240,
     "account_open": 0,
-    "cta_url": "https://www.angelone.in/open-demat-account?referral=BROKERLENS",
-    "partner_badge": "BrokerLens Partner",
+    "cta_url": "https://www.angelone.in",
+    "partner_badge": null,
     "cap_verified_asof": null,
     "fee_schedule_complete": true
   },
@@ -58,8 +58,8 @@
     "dp_charge": 14.75,
     "demat_amc": 0,
     "account_open": 0,
-    "cta_url": "https://dhan.co/?ref=BROKERLENS",
-    "partner_badge": "BrokerLens Partner",
+    "cta_url": "https://dhan.co",
+    "partner_badge": null,
     "cap_verified_asof": null,
     "fee_schedule_complete": true
   },
@@ -74,8 +74,8 @@
     "dp_charge": 21.83,
     "demat_amc": 0,
     "account_open": 0,
-    "cta_url": "https://upstox.com/open-account/?f=BROKERLENS",
-    "partner_badge": "BrokerLens Partner",
+    "cta_url": "https://upstox.com",
+    "partner_badge": null,
     "cap_verified_asof": null,
     "fee_schedule_complete": true
   },
