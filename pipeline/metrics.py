@@ -195,6 +195,47 @@ def complaint_metrics(monthly, active_clients):
     }
 
 
+def leg_cost(plan, turnover, trades):
+    """Cost of one leg under the Indian convention.
+
+    Brokers price as "Rs20 or 0.03%, WHICHEVER IS LOWER". This function
+    previously took the higher of the two, which overstated Zerodha's
+    intraday cost by ~6.7x and, worse, made a flat-Rs20 broker and a
+    0.03%-capped-at-Rs20 broker score identically when they differ several
+    fold in reality. `pricing` may override the default per plan for the
+    rare "whichever is higher" or "flat plus percentage" structures.
+    """
+    if plan is None:
+        return None
+    flat = plan.get("flat_per_order")
+    pct = plan.get("pct_of_turnover")
+    cap = plan.get("cap_per_order")
+    mode = plan.get("pricing", "lower")     # lower | higher | sum
+    if flat is None and pct is None:
+        # A plan expressing only a cap is still priceable: the cap is the
+        # per-order charge. Returning None here published "no data" for a
+        # broker that does in fact disclose a price.
+        if cap is None:
+            return None
+        return round(cap * trades, 2)
+
+    pct_cost = turnover / max(trades, 1) * pct / 100 if pct is not None else None
+    if flat is None:
+        per_order = pct_cost
+    elif pct_cost is None:
+        per_order = float(flat)
+    elif mode == "higher":
+        per_order = max(pct_cost, flat)
+    elif mode == "sum":
+        per_order = pct_cost + flat
+    else:                                   # the market default
+        per_order = min(pct_cost, flat)
+
+    if cap is not None:
+        per_order = min(per_order, cap)
+    return round(per_order * trades, 2)
+
+
 def cost_of_basket(charges):
     """Rupee cost of COST_BASKET/month under a broker's published charges.
 
@@ -208,49 +249,9 @@ def cost_of_basket(charges):
     b = COST_BASKET
     out = {}
 
-    def leg(plan, turnover, trades):
-        """Cost of one leg under the Indian convention.
-
-        Brokers price as "Rs20 or 0.03%, WHICHEVER IS LOWER". This function
-        previously took the higher of the two, which overstated Zerodha's
-        intraday cost by ~6.7x and, worse, made a flat-Rs20 broker and a
-        0.03%-capped-at-Rs20 broker score identically when they differ several
-        fold in reality. `pricing` may override the default per plan for the
-        rare "whichever is higher" or "flat plus percentage" structures.
-        """
-        if plan is None:
-            return None
-        flat = plan.get("flat_per_order")
-        pct = plan.get("pct_of_turnover")
-        cap = plan.get("cap_per_order")
-        mode = plan.get("pricing", "lower")     # lower | higher | sum
-        if flat is None and pct is None:
-            # A plan expressing only a cap is still priceable: the cap is the
-            # per-order charge. Returning None here published "no data" for a
-            # broker that does in fact disclose a price.
-            if cap is None:
-                return None
-            return round(cap * trades, 2)
-
-        pct_cost = turnover / max(trades, 1) * pct / 100 if pct is not None else None
-        if flat is None:
-            per_order = pct_cost
-        elif pct_cost is None:
-            per_order = float(flat)
-        elif mode == "higher":
-            per_order = max(pct_cost, flat)
-        elif mode == "sum":
-            per_order = pct_cost + flat
-        else:                                   # the market default
-            per_order = min(pct_cost, flat)
-
-        if cap is not None:
-            per_order = min(per_order, cap)
-        return round(per_order * trades, 2)
-
-    out["delivery"] = leg(charges.get("delivery"), b["delivery_buy_value"], b["delivery_trades"])
-    out["intraday"] = leg(charges.get("intraday"), b["intraday_turnover"], b["intraday_trades"])
-    out["fno"] = leg(charges.get("fno"), b["fno_premium_turnover"], b["fno_trades"])
+    out["delivery"] = leg_cost(charges.get("delivery"), b["delivery_buy_value"], b["delivery_trades"])
+    out["intraday"] = leg_cost(charges.get("intraday"), b["intraday_turnover"], b["intraday_trades"])
+    out["fno"] = leg_cost(charges.get("fno"), b["fno_premium_turnover"], b["fno_trades"])
     amc = charges.get("demat_amc_annual")
     out["amc_monthly"] = round(amc / 12, 2) if amc is not None else None
 
@@ -259,8 +260,27 @@ def cost_of_basket(charges):
     out["complete"] = all(
         out[k] is not None for k in ("delivery", "intraday", "fno", "amc_monthly")
     )
+    # Which legs the total leaves out. A partial total used to be published as
+    # "Rs 55" with nothing saying F&O was missing, which made every broker
+    # without disclosed F&O pricing look cheaper than it is.
+    out["missing"] = [k for k in ("delivery", "intraday", "fno", "amc_monthly") if out[k] is None]
     out["basket"] = b
     return out
+
+
+COST_LEG_LABELS = {"delivery": "delivery", "intraday": "intraday", "fno": "F&O", "amc_monthly": "demat AMC"}
+
+
+def cost_missing_label(cost):
+    """'F&O' / 'F&O and demat AMC' for the legs a partial basket total leaves
+    out, or '' when the total is complete. Shared by every page that prints a
+    monthly total so none of them can show a partial figure unqualified."""
+    if not cost or cost.get("complete"):
+        return ""
+    legs = [COST_LEG_LABELS[k] for k in (cost.get("missing") or []) if k in COST_LEG_LABELS]
+    if not legs:
+        return ""
+    return legs[0] if len(legs) == 1 else ", ".join(legs[:-1]) + " and " + legs[-1]
 
 
 # The full weight schedule. Coverage is measured against this, so a broker with

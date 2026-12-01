@@ -220,6 +220,50 @@ def test_regression_guards():
     check("a cap-only plan is priceable",
           metrics.cost_of_basket({"fno": {"cap_per_order": 20}})["fno"] == 200)
 
+    # The rate card writes a flat-only plan as pct 0.0. Copied verbatim it read
+    # as "Rs 20 or 0%, whichever is lower" and 5paisa's Rs 280 basket was
+    # published as Rs 0 a month.
+    from pipeline import publish as _pub
+    flat_only = {"delivery": _pub._rate_card_plan(20.0, 0.0), "intraday": _pub._rate_card_plan(20.0, 0.0),
+                 "demat_amc_annual": 0}
+    fo = metrics.cost_of_basket(flat_only)
+    check("a flat-only rate card is priced at its flat fee, not Rs 0",
+          fo["delivery"] == 80.0 and fo["intraday"] == 200.0, "delivery=%s intraday=%s" % (fo["delivery"], fo["intraday"]))
+    check("a zero/zero rate card is free", metrics.cost_of_basket(
+        {"delivery": _pub._rate_card_plan(0.0, 0.0)})["delivery"] == 0.0)
+    check("a lower-of rate card keeps both legs",
+          _pub._rate_card_plan(20.0, 0.0003) == {"flat_per_order": 20.0, "pct_of_turnover": 0.03})
+
+    # A partial total (no F&O price) was published as "Rs 55" with nothing
+    # saying F&O was left out, so the broker looked cheaper than it is.
+    check("a partial basket names the legs it leaves out",
+          metrics.cost_missing_label(fo) == "F&O" and fo["missing"] == ["fno"], str(fo.get("missing")))
+    check("a complete basket names nothing", metrics.cost_missing_label(c) == "")
+
+    # /calculator took the HIGHER of "Rs 20 or 0.03%" (every broker page takes
+    # the lower), counted a leg with no verified price as Rs 0 and ranked the
+    # result cheapest-first.
+    rows = _pub._calc_rows([
+        {"id": "full", "profile": {"brand": "Full"}, "charges": z},
+        {"id": "part", "profile": {"brand": "Part"}, "charges": {
+            "delivery": {"flat_per_order": 0}, "intraday": {"flat_per_order": 1}, "demat_amc_annual": 0}},
+    ], _pub._CALC_DEFAULT_BASKET)
+    by = {r["id"]: r for r in rows}
+    check("calculator prices 'Rs 20 or 0.03%' at the lower figure",
+          round(by["full"]["total"], 2) == 255.0, str(by["full"]["total"]))
+    check("calculator flags a leg with no verified price instead of counting Rs 0",
+          by["part"]["missing"] == "F&O" and by["full"]["missing"] == "")
+    check("calculator lists a fully priced broker above a partial one, however cheap",
+          [r["id"] for r in rows] == ["full", "part"], str([r["id"] for r in rows]))
+    _pages_src = open(os.path.join(ROOT, "site", "assets", "js", "pages.js"), encoding="utf-8").read()
+    check("pages.js calculator no longer takes the higher of flat vs percentage",
+          "Math.max(per, plan.flat_per_order)" not in _pages_src)
+    # The broker-page slider "estimator" charged every broker a hard-coded Rs 20
+    # intraday fee plus Zerodha's Rs 15.34 DP charge, and showed Rs 477 even
+    # where no pricing was verified.
+    check("broker-page estimator invents no rate and no default total",
+          "15.34" not in _pages_src and "&#8377;477" not in _pages_src and "const intraRate = 20" not in _pages_src)
+
     # A broker with no data scored 100/100 and topped the reliability board.
     r = metrics.reliability_score({"id": "x", "profile": {}}, [])
     check("no data yields no reliability score", r["score"] is None, str(r["score"]))
@@ -378,6 +422,39 @@ def test_published():
             break
     else:
         check("profile files exist for indexed brokers", True)
+
+    # Every published monthly total that leaves a leg out must say so, on the
+    # broker page (tile, summary and FAQ) and in the directory index.
+    import html as _htmlmod
+    bad_index, bad_page, partial, zero_flat = [], [], 0, []
+    for b in brokers:
+        if b.get("cost") is None:
+            continue
+        p = os.path.join(ROOT, "site", "data", "brokers", "%s.json" % b["id"])
+        full_b = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        cost = full_b.get("cost") or {}
+        missing = metrics.cost_missing_label(cost)
+        for seg in ("delivery", "intraday"):
+            plan = (full_b.get("charges") or {}).get(seg) or {}
+            if (plan.get("flat_per_order") or 0) > 0 and plan.get("pct_of_turnover") == 0:
+                zero_flat.append("%s %s" % (b["id"], seg))
+        if not missing:
+            continue
+        partial += 1
+        if b.get("cost_excludes") != missing:
+            bad_index.append(b["id"])
+        page = os.path.join(ROOT, "site", "broker", b["id"], "index.html")
+        h = open(page, encoding="utf-8").read() if os.path.exists(page) else ""
+        tile = "Rs %.2f + %s" % (cost["monthly_total"], _htmlmod.escape(missing))
+        if h and (tile not in h or "not counting %s orders" % _htmlmod.escape(missing) not in h
+                  or "real total is higher" not in h):
+            bad_page.append(b["id"])
+    check("no rate-card plan pairs a flat fee with a 0% leg (that prices as free)", not zero_flat, str(zero_flat[:5]))
+    if partial:
+        check("directory index marks every partial cost total with what it excludes", not bad_index, str(bad_index[:5]))
+        check("broker pages qualify every partial cost total (tile, summary, FAQ)", not bad_page, str(bad_page[:5]))
+    else:
+        skip("partial cost totals are qualified", "no partial totals in this build")
 
     # Static, server-rendered /broker/:id pages (progressive enhancement: real
     # facts with zero JS, app.js hydrates the same #app element on top). These

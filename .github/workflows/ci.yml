@@ -14,16 +14,11 @@ name: QA + VAPT, then deploy
 # 2026 (commit cc7f523 onward). The "Deploy to Cloudflare Workers Assets"
 # step at the end of the `test` job below (`npx wrangler@4.114.0 deploy`) is meant to
 # be this pipeline's only deploy path, the same way the old `deploy` job
-# (needs: test, curl to VERCEL_DEPLOY_HOOK) was before the migration - but as
-# of 16 Nov 2026 CLOUDFLARE_API_TOKEN is NOT set as a repository secret, so
-# that step is a silent no-op on every run (its own echo line says so in the
-# log). Production has nonetheless been updated repeatedly via a developer or
-# agent running `wrangler deploy` by hand, from whatever `site/` happens to
-# be on their machine, which never runs tests/qa_e2e.py or tests/vapt.py.
-# A red `test` job on GitHub does NOT currently stop a bad change from
-# reaching production. To close this gap, add CLOUDFLARE_API_TOKEN as a
-# repository secret (Settings > Secrets and variables > Actions) so this
-# step starts actually deploying, restoring a single, tested, gated path.
+# (needs: test, curl to VERCEL_DEPLOY_HOOK) was before the migration.
+# CLOUDFLARE_API_TOKEN has been a repository secret since 30 Nov 2026, so
+# every green run on main now deploys. A manual `wrangler deploy` from a local
+# tree skips tests/qa_e2e.py and tests/vapt.py and is replaced by the next
+# push anyway; prefer pushing to main.
 
 on:
   push:
@@ -72,6 +67,12 @@ jobs:
         env:
           SITE_URL: https://www.brokerlens.in
           SEBI_MAX_PAGES: "100"
+          # This build is what the deploy step below ships, so it must drop the
+          # placeholder datasets in data/manual/ (provenance "sample") exactly
+          # as daily-pipeline.yml does. Without it, the first automatic deploys
+          # (30 Nov and 1 Dec 2026) published sample broker charges, such as a
+          # Zerodha F&O fee nobody verified, until a manual deploy replaced them.
+          PUBLISH_MODE: "production"
         run: |
           python3 -m pipeline.run fetch || true
           python3 -m pipeline.run complaints || true

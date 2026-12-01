@@ -293,6 +293,26 @@ def _apply_sebi(profiles, resolver, registry, defaulters):
     return len(matched), unmatched, flags
 
 
+def _rate_card_plan(flat, pct):
+    """One trade_cost_engine rate-card leg (flat Rs, pct as a fraction) as a
+    metrics.cost_of_basket plan.
+
+    The rate card writes a flat-only plan as pct 0.0 ("Rs 20 per order", no
+    percentage leg). Copied across verbatim, metrics read that as "Rs 20 or 0%,
+    whichever is lower" and priced 5paisa's flat Rs 20 orders at Rs 0, so a
+    Rs 280 basket was published as free. Zero means "no such leg" here."""
+    if flat is None and pct is None:
+        return None
+    flat, pct = flat or 0.0, pct or 0.0
+    if not flat and not pct:
+        return {"flat_per_order": 0.0}
+    if not pct:
+        return {"flat_per_order": flat}
+    if not flat:
+        return {"pct_of_turnover": round(pct * 100, 6)}
+    return {"flat_per_order": flat, "pct_of_turnover": round(pct * 100, 6)}
+
+
 def build():
     master = read_json(os.path.join(CONFIG, "brokers_master.json"), {})
     sources_cfg = read_json(os.path.join(CONFIG, "sources.json"), {})
@@ -405,12 +425,9 @@ def build():
             from .trade_cost_engine import BROKER_RATES as _broker_rates
             if _has_real_charges(bid):
                 r = _broker_rates[bid]
-                d_pct, i_pct = r.get("delivery_pct"), r.get("intraday_pct")
                 ch = {
-                    "delivery": {"flat_per_order": r.get("delivery_flat"),
-                                 "pct_of_turnover": d_pct * 100 if d_pct is not None else None},
-                    "intraday": {"flat_per_order": r.get("intraday_flat"),
-                                 "pct_of_turnover": i_pct * 100 if i_pct is not None else None},
+                    "delivery": _rate_card_plan(r.get("delivery_flat"), r.get("delivery_pct")),
+                    "intraday": _rate_card_plan(r.get("intraday_flat"), r.get("intraday_pct")),
                     "demat_amc_annual": r.get("demat_amc"),
                 }
         cost = metrics.cost_of_basket(ch)
@@ -492,6 +509,9 @@ def build():
                         if (b.get("reliability") or {}).get("rankable") else None),
         "reliability_confidence": (b.get("reliability") or {}).get("confidence"),
         "cost": (b.get("cost") or {}).get("monthly_total"),
+        # '' when the total covers every leg, else the legs it leaves out
+        # ("F&O"), so the directory never shows a partial total unqualified.
+        "cost_excludes": metrics.cost_missing_label(b.get("cost")),
         "tier": b["listing"].get("tier"),
         "claimed": bool(b["listing"].get("claimed")),
         "flagged": bool(b["regulatory_flags"]["defaulter"]) or bool(b["regulatory_flags"]["circulars"]),
@@ -1887,9 +1907,14 @@ def _broker_facts_html(b, built=None, reg_to_registry_slug=None, valid_pairs=Non
         '12-month window is confirmed.</div>'
     )
 
+    cost_missing = metrics.cost_missing_label(cost)
     cost_html = (
         '<div class="mega-seg"><div class="mega-seg-label">Monthly cost, standard basket</div>'
-        '<div style="margin-top:2px">%s</div></div>' % _esc("Rs %.2f" % cost["monthly_total"])
+        '<div style="margin-top:2px">%s</div>%s</div>' % (
+            _esc("Rs %.2f" % cost["monthly_total"] + (" + %s" % cost_missing if cost_missing else "")),
+            ('<div class="xs faint" style="margin-top:2px">Excludes %s orders: %s charges are not verified '
+             'yet, so this is not the full monthly cost.</div>' % (_esc(cost_missing), _esc(cost_missing)))
+            if cost_missing else "")
         if cost.get("monthly_total") is not None else
         '<div class="pending"><strong>Charges not verified yet</strong>'
         'Shown only once traced to the broker\'s own disclosed rate card.</div>'
@@ -1989,7 +2014,12 @@ def _broker_summary(b):
         if c.get("market_share_pct") is not None:
             line += ", %.2f%% of all active clients at NSE brokers" % c["market_share_pct"]
         sentences.append(line + ".")
-    if cost.get("monthly_total") is not None:
+    missing = metrics.cost_missing_label(cost)
+    if cost.get("monthly_total") is not None and missing:
+        sentences.append("On BrokerLens's fixed basket, %s's verified charges come to Rs %.2f a month in brokerage and "
+                         "demat charges, not counting %s orders, whose charges are not verified yet (statutory "
+                         "charges, the same at every broker, excluded)." % (brand, cost["monthly_total"], missing))
+    elif cost.get("monthly_total") is not None:
         sentences.append("A standard month of trading on BrokerLens's fixed basket costs Rs %.2f in brokerage and demat "
                          "charges at %s (statutory charges, the same at every broker, excluded)."
                          % (cost["monthly_total"], brand))
@@ -2102,7 +2132,16 @@ def _broker_depth(b, built):
         faqs.append(("How many active clients does %s have?" % brand,
                      "%s had %s active clients as of %s, from NSE's member-wise active client data." % (
                          brand, format(_c["active_clients"], ","), _month_label(_c["as_of"]))))
-    if _cost.get("monthly_total") is not None:
+    _missing = metrics.cost_missing_label(_cost)
+    if _cost.get("monthly_total") is not None and _missing:
+        faqs.append(("How much does trading with %s cost per month?" % brand,
+                     "BrokerLens does not have a full answer yet. On its fixed standard-month basket, %s's verified "
+                     "charges come to Rs %.2f in brokerage plus demat AMC, but that leaves out the basket's %s orders "
+                     "because %s's %s charges are not verified yet, so the real total is higher. Statutory charges (STT, "
+                     "stamp duty, exchange and SEBI fees, GST) are excluded because they are the same at every broker. "
+                     "Check %s's own rate card for current charges; the methodology page defines the basket."
+                     % (brand, _cost["monthly_total"], _missing, brand, _missing, brand)))
+    elif _cost.get("monthly_total") is not None:
         faqs.append(("How much does trading with %s cost per month?" % brand,
                      "On BrokerLens's fixed standard-month basket, %s costs Rs %.2f in brokerage plus demat AMC. "
                      "Statutory charges (STT, stamp duty, exchange and SEBI fees, GST) are excluded because they are the "
@@ -7526,7 +7565,9 @@ def _dir_row_html(b):
         _cls_class(b.get("clients_yoy")), faint_dash(_pct_html(b.get("clients_yoy"))),
         faint_dash("%.2f" % b["complaints_per_10k"] if b.get("complaints_per_10k") is not None else "-"),
         faint_dash("%.1f" % b["reliability"] if b.get("reliability") is not None else "-"),
-        _inr_html(b["cost"], decimals=0) if b.get("cost") is not None else '<span class="faint">unverified</span>',
+        (_inr_html(b["cost"], decimals=0)
+         + ('<div class="xs faint">excl. %s</div>' % _esc(b["cost_excludes"]) if b.get("cost_excludes") else ""))
+        if b.get("cost") is not None else '<span class="faint">unverified</span>',
         _esc(TYPE_LABEL.get(b.get("type"), b.get("type") or "")),
     )
 
@@ -7650,18 +7691,39 @@ def _write_brokers_page(overview):
     log("brokers page: written, %d brokers, hasClients=%s" % (len(rows_sorted), has_clients), "ok")
 
 
-def _calc_leg_cost(plan, turnover, trades):
-    """Python port of the leg() closure inside pages.js's calculator() -
-    per-leg brokerage for one basket component (delivery/intraday/F&O)."""
-    if not plan or not trades:
-        return 0.0
-    per_order = (turnover / trades) * plan["pct_of_turnover"] / 100 if plan.get("pct_of_turnover") is not None else 0.0
-    flat = plan.get("flat_per_order")
-    v = max(per_order, flat) if (flat is not None and plan.get("pct_of_turnover") is not None) else \
-        (flat if flat is not None else per_order)
-    if plan.get("cap_per_order") is not None:
-        v = min(v, plan["cap_per_order"])
-    return v * trades
+def _calc_rows(priced, basket):
+    """Price `basket` at each broker for /calculator, cheapest first. Same
+    rules as pages.js's calculator() and as metrics.leg_cost (the broker
+    profile figure): "Rs 20 or 0.03%" is whichever is LOWER. The calculator
+    used to take the higher, so its numbers disagreed with every broker page.
+
+    A leg the visitor trades but the broker has no verified price for is
+    listed in `missing` rather than counted as Rs 0. Rows with a gap come
+    after the fully priced ones and carry no rank: a partial total placed in
+    a cheapest-first list read as a cheaper broker."""
+    legs = (("delivery", "delivery_buy_value", "delivery_trades"),
+            ("intraday", "intraday_turnover", "intraday_trades"),
+            ("fno", "fno_premium_turnover", "fno_trades"))
+    rows = []
+    for b in priced:
+        c = b.get("charges") or {}
+        total, missing = 0.0, []
+        for key, turnover, trades in legs:
+            if not basket[trades]:
+                continue
+            v = metrics.leg_cost(c.get(key), basket[turnover], basket[trades])
+            if v is None:
+                missing.append(key)
+            else:
+                total += v
+        if c.get("demat_amc_annual") is None:
+            missing.append("amc_monthly")
+        else:
+            total += c["demat_amc_annual"] / 12
+        rows.append({"id": b["id"], "brand": b["profile"]["brand"], "total": total,
+                     "missing": metrics.cost_missing_label({"complete": not missing, "missing": missing})})
+    rows.sort(key=lambda r: (bool(r["missing"]), r["total"]))
+    return rows
 
 
 def _fmt_plan_html(plan):
@@ -7727,18 +7789,28 @@ def _write_calculator_tool_page(built):
             "Until those are verified, we show nothing rather than an estimate you might act on.")
     else:
         basket = _CALC_DEFAULT_BASKET
-        rows = []
-        for b in priced:
-            c = b.get("charges") or {}
-            total = (
-                _calc_leg_cost(c.get("delivery"), basket["delivery_buy_value"], basket["delivery_trades"])
-                + _calc_leg_cost(c.get("intraday"), basket["intraday_turnover"], basket["intraday_trades"])
-                + _calc_leg_cost(c.get("fno"), basket["fno_premium_turnover"], basket["fno_trades"])
-                + (c.get("demat_amc_annual") or 0) / 12
-            )
-            rows.append((b["id"], b["profile"]["brand"], total))
-        rows.sort(key=lambda r: r[2])
-        max_total = rows[-1][2] if rows else 0
+        rows = _calc_rows(priced, basket)
+        max_total = max((r["total"] for r in rows), default=0)
+        ranked = 0
+        row_html = []
+        for r in rows:
+            if not r["missing"]:
+                ranked += 1
+            row_html.append(
+                '<tr><td class="rank-cell">%s</td><td><div class="bname">%s%s</div></td>'
+                '<td class="right num">%s</td><td class="right num">%s</td>'
+                '<td class="right"><div class="minibar"><i style="width:%d%%"></i></div></td></tr>'
+                % ('<span class="faint">-</span>' if r["missing"] else ranked,
+                   _mark_html(r["id"], r["brand"], 22),
+                   '<a href="/broker/%s/" data-link>%s</a>' % (_esc(r["id"]), _esc(r["brand"])),
+                   _inr_html(r["total"], decimals=0) + (
+                       '<div class="xs faint">+ %s, not verified</div>' % _esc(r["missing"]) if r["missing"] else ""),
+                   _inr_html(r["total"] * 12, decimals=0) if not r["missing"] else '<span class="faint">-</span>',
+                   round(r["total"] / max_total * 100) if max_total else 0))
+        partial_note = (
+            ' Brokers marked "not verified" have no verified price on file for part of your month, so their '
+            'figure leaves those orders out, is not a full cost, and is not ranked.'
+            if any(r["missing"] for r in rows) else "")
         body += (
             '<h1 style="margin-top:16px">What will a broker actually cost you?</h1>'
             '<p class="muted" style="max-width:64ch">Enter a typical month of your own trading. We price it '
@@ -7764,20 +7836,12 @@ def _write_calculator_tool_page(built):
             '<th class="right">Per year</th><th></th></tr></thead><tbody>%s</tbody></table></div>'
             '<p class="xs faint" style="margin-top:10px">Brokerage plus amortised AMC only. Statutory charges '
             'are excluded because they are identical at every broker for the same trade. Only brokers with '
-            'verified published pricing appear (%d of %d today).</p></div></div>'
+            'verified published pricing appear (%d of %d today).%s</p></div></div>'
         ) % (
             basket["delivery_buy_value"], basket["delivery_trades"], basket["intraday_turnover"],
             basket["intraday_trades"], basket["fno_premium_turnover"], basket["fno_trades"],
-            "".join(
-                '<tr><td class="rank-cell">%d</td><td><div class="bname">%s%s</div></td>'
-                '<td class="right num">%s</td><td class="right num">%s</td>'
-                '<td class="right"><div class="minibar"><i style="width:%d%%"></i></div></td></tr>'
-                % (i + 1, _mark_html(bid, brand, 22), '<a href="/broker/%s/" data-link>%s</a>' % (_esc(bid), _esc(brand)),
-                   _inr_html(total, decimals=0), _inr_html(total * 12, decimals=0),
-                   round(total / max_total * 100) if max_total else 0)
-                for i, (bid, brand, total) in enumerate(rows)
-            ),
-            len(priced), len(built),
+            "".join(row_html),
+            len(priced), len(built), _esc(partial_note),
         )
     body += ibslBanner_html("wide", "calculator")
     body += _APP_SHELL_FOOT

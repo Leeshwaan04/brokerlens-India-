@@ -696,6 +696,9 @@ function filterSort(list) {
     if (k === 'brand') return String(av).localeCompare(String(bv)) * dirState.dir;
     if (av == null) return 1;
     if (bv == null) return -1;
+    // A partial cost total (no verified F&O price, say) is not comparable
+    // with a full one, so fully priced brokers always sort first.
+    if (k === 'cost' && !a.cost_excludes !== !b.cost_excludes) return a.cost_excludes ? 1 : -1;
     return (av - bv) * dirState.dir;
   });
   // Featured listings surface above equally-ranked peers; never above a broker
@@ -721,7 +724,7 @@ function dirRow(b) {
     <td>${sparkCell(b)}</td>
     <td class="right num">${faintDash(b.complaints_per_10k?.toFixed(2) ?? '-')}</td>
     <td class="right num">${faintDash(b.reliability?.toFixed(1) ?? '-')}</td>
-    <td class="right num">${b.cost != null ? inr(b.cost, { decimals: 0 }) : '<span class="faint">unverified</span>'}</td>
+    <td class="right num">${b.cost != null ? inr(b.cost, { decimals: 0 }) + (b.cost_excludes ? `<div class="xs faint">excl. ${esc(b.cost_excludes)}</div>` : '') : '<span class="faint">unverified</span>'}</td>
     <td class="small">${esc(TYPE_LABEL[b.type] || b.type || '')}</td>
   </tr>`;
 }
@@ -748,6 +751,10 @@ export async function broker(id) {
   const o = await loadOverview();
   const p = b.profile, c = b.clients || {}, k = b.complaints || {}, rel = b.reliability || {}, cost = b.cost || {};
   const flags = b.regulatory_flags || {};
+  // The slider estimator prices intraday and delivery orders, so it needs a
+  // verified plan for both; otherwise the card is left out, not guessed.
+  const estimable = !!(b.charges?.intraday && b.charges?.delivery);
+  const est0 = estimable ? estimatorBrokerage(b.charges, 20, 5) : null;
 
   onMount(() => {
     const cc = document.getElementById('p-clients');
@@ -778,19 +785,19 @@ export async function broker(id) {
     const bDelVal = document.getElementById('broker-del-val');
     const bTotalVal = document.getElementById('broker-total-val');
     const bBreakdownVal = document.getElementById('broker-breakdown-val');
-    if (bIntra && bDel) {
+    if (bIntra && bDel && estimable) {
+      // Priced from this broker's own verified plans (estimatorBrokerage). It
+      // used to charge every broker one hard-coded intraday fee plus Zerodha's
+      // DP fee, and showed a fixed default total even for brokers with no
+      // verified pricing at all.
       const calcCharges = () => {
         const iOrders = Number(bIntra.value);
         const dOrders = Number(bDel.value);
         if (bIntraVal) bIntraVal.textContent = String(iOrders);
         if (bDelVal) bDelVal.textContent = String(dOrders);
-        const intraRate = 20;
-        const delRate = (cost.delivery && cost.delivery > 0) ? Math.min(20, Math.round(cost.delivery / 4)) : 0;
-        const brokerage = (iOrders * intraRate) + (dOrders * delRate);
-        const dpCharges = Math.round(dOrders * 15.34);
-        const total = brokerage + dpCharges;
-        if (bTotalVal) bTotalVal.textContent = '₹' + total.toLocaleString('en-IN');
-        if (bBreakdownVal) bBreakdownVal.textContent = `₹${brokerage.toLocaleString('en-IN')} brokerage + ₹${dpCharges.toLocaleString('en-IN')} DP`;
+        const e = estimatorBrokerage(b.charges, iOrders, dOrders);
+        if (bTotalVal) bTotalVal.textContent = inr(e.total, { decimals: 0 });
+        if (bBreakdownVal) bBreakdownVal.textContent = `${inr(e.intraday, { decimals: 0 })} intraday + ${inr(e.delivery, { decimals: 0 })} delivery brokerage`;
       };
       bIntra.addEventListener('input', calcCharges);
       bDel.addEventListener('input', calcCharges);
@@ -927,42 +934,47 @@ export async function broker(id) {
         <div class="card-title">Cost of a standard month</div>
         ${cost.monthly_total != null ? `
           <div class="stat" style="margin-top:8px">
-            <div class="stat-value">${inr(cost.monthly_total, { decimals: 0 })}</div>
-            <div class="stat-sub">brokerage + AMC on the standard basket</div>
+            <div class="stat-value">${inr(cost.monthly_total, { decimals: 0 })}${costMissing(cost) ? ` <span class="small muted">+ ${esc(costMissing(cost))}</span>` : ''}</div>
+            <div class="stat-sub">${costMissing(cost)
+              ? `brokerage + AMC on the standard basket, excluding ${esc(costMissing(cost))} orders: those charges are not verified yet, so this is not the full monthly cost`
+              : 'brokerage + AMC on the standard basket'}</div>
           </div>
           <dl class="kv" style="margin-top:12px">
-            <dt>Delivery</dt><dd class="num">${inr(cost.delivery, { decimals: 0 })}</dd>
-            <dt>Intraday</dt><dd class="num">${inr(cost.intraday, { decimals: 0 })}</dd>
-            <dt>F&amp;O</dt><dd class="num">${inr(cost.fno, { decimals: 0 })}</dd>
-            <dt>AMC (monthly)</dt><dd class="num">${inr(cost.amc_monthly, { decimals: 0 })}</dd>
+            <dt>Delivery</dt><dd class="num">${legCell(cost.delivery)}</dd>
+            <dt>Intraday</dt><dd class="num">${legCell(cost.intraday)}</dd>
+            <dt>F&amp;O</dt><dd class="num">${legCell(cost.fno)}</dd>
+            <dt>AMC (monthly)</dt><dd class="num">${legCell(cost.amc_monthly)}</dd>
           </dl>
           <div class="xs faint" style="margin-top:8px">${provDot(b.provenance?.charges)} Statutory charges excluded:
             identical at every broker. <a href="/methodology/" data-link>Basket definition</a></div>`
           : `<p class="small muted" style="margin-top:8px">This broker has not published verified pricing here yet, so we
              show nothing rather than guess. Check the broker's own website for current charges.</p>`}
       </div>
-      <div class="card" style="margin-top:16px">
-        <div class="card-title">Interactive Monthly Cost Estimator</div>
-        <p class="xs faint" style="margin-top:4px">Estimate your personalized monthly trading expense based on your trade volume.</p>
+      ${estimable ? `<div class="card" style="margin-top:16px">
+        <div class="card-title">Monthly brokerage estimator</div>
+        <p class="xs faint" style="margin-top:4px">Move the sliders to price your own month on ${esc(p.brand)}'s verified rates.</p>
         <div style="margin-top:12px">
           <div class="row-between small">
-            <span>Intraday trades / mo:</span>
+            <span>Intraday orders / mo:</span>
             <strong><span id="broker-intra-val">20</span></strong>
           </div>
-          <input type="range" id="broker-intra-slider" min="0" max="100" value="20" step="5" style="width:100%;margin-top:4px">
+          <input type="range" id="broker-intra-slider" min="0" max="100" value="20" step="5" style="width:100%;margin-top:4px" aria-label="Intraday orders per month">
         </div>
         <div style="margin-top:12px">
           <div class="row-between small">
-            <span>Delivery trades / mo:</span>
+            <span>Delivery orders / mo:</span>
             <strong><span id="broker-del-val">5</span></strong>
           </div>
-          <input type="range" id="broker-del-slider" min="0" max="50" value="5" step="1" style="width:100%;margin-top:4px">
+          <input type="range" id="broker-del-slider" min="0" max="50" value="5" step="1" style="width:100%;margin-top:4px" aria-label="Delivery orders per month">
         </div>
         <div class="stat" style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">
-          <div class="stat-value" id="broker-total-val">&#8377;477</div>
-          <div class="stat-sub" id="broker-breakdown-val">Estimated monthly brokerage + DP charges</div>
+          <div class="stat-value" id="broker-total-val">${inr(est0.total, { decimals: 0 })}</div>
+          <div class="stat-sub" id="broker-breakdown-val">${inr(est0.intraday, { decimals: 0 })} intraday + ${inr(est0.delivery, { decimals: 0 })} delivery brokerage</div>
         </div>
-      </div>
+        <p class="xs faint" style="margin-top:8px">Brokerage only, assuming ${inr(ESTIMATOR_ORDER.intraday, { decimals: 0 })} per
+          intraday order and ${inr(ESTIMATOR_ORDER.delivery, { decimals: 0 })} per delivery order (the standard basket's sizes).
+          DP charges, AMC and statutory charges are not included.</p>
+      </div>` : ''}
     </div>
   </div>
 
@@ -1105,7 +1117,8 @@ export async function compare(params) {
     ['Complaints /10k clients', (b) => b.complaints.per_10k_clients_12m?.toFixed(2) ?? null, 'num'],
     ['Complaint resolution', (b) => b.complaints.resolution_rate_pct != null ? b.complaints.resolution_rate_pct.toFixed(1) + '%' : null, 'num'],
     ['Reliability score', (b) => b.reliability.score?.toFixed(1) ?? null, 'num'],
-    ['Cost / month (basket)', (b) => b.cost?.monthly_total != null ? inr(b.cost.monthly_total, { decimals: 0 }) : null, 'num'],
+    ['Cost / month (basket)', (b) => b.cost?.monthly_total != null ? inr(b.cost.monthly_total, { decimals: 0 })
+      + (costMissing(b.cost) ? `<div class="xs faint">excl. ${esc(costMissing(b.cost))} (not verified)</div>` : '') : null, 'num'],
     ['Delivery brokerage', (b) => b.charges?.delivery ? fmtPlan(b.charges.delivery) : null, ''],
     ['Intraday brokerage', (b) => b.charges?.intraday ? fmtPlan(b.charges.intraday) : null, ''],
     ['F&O brokerage', (b) => b.charges?.fno ? fmtPlan(b.charges.fno) : null, ''],
@@ -1165,6 +1178,48 @@ function fmtPlan(plan) {
   if (plan.pct_of_turnover != null) bits.push(`${plan.pct_of_turnover}%`);
   if (plan.cap_per_order != null) bits.push(`max ₹${plan.cap_per_order}`);
   return esc(bits.join(', ') || '-');
+}
+
+// Mirrors metrics.cost_missing_label(): the legs a partial basket total leaves
+// out ('F&O', 'F&O and demat AMC'), or '' when it covers every leg. A partial
+// total shown bare read as the broker's full monthly cost.
+const COST_LEG_LABELS = { delivery: 'delivery', intraday: 'intraday', fno: 'F&O', amc_monthly: 'demat AMC' };
+function costMissing(cost) {
+  if (!cost || cost.complete !== false) return '';
+  const keys = Array.isArray(cost.missing) ? cost.missing
+    : Object.keys(COST_LEG_LABELS).filter((k) => cost[k] == null);
+  const legs = keys.map((k) => COST_LEG_LABELS[k]).filter(Boolean);
+  if (!legs.length) return '';
+  return legs.length === 1 ? legs[0] : `${legs.slice(0, -1).join(', ')} and ${legs[legs.length - 1]}`;
+}
+const legCell = (v) => (v != null ? inr(v, { decimals: 0 }) : '<span class="faint">not verified</span>');
+
+// Mirrors metrics.leg_cost(), the rule behind every broker's profile figure:
+// "₹20 or 0.03%" means whichever is LOWER (plan.pricing may say otherwise).
+// null when the broker has no verified price for this leg.
+function legCost(plan, turnover, trades) {
+  if (!plan) return null;
+  const flat = plan.flat_per_order, pct = plan.pct_of_turnover, cap = plan.cap_per_order;
+  const mode = plan.pricing || 'lower';
+  if (flat == null && pct == null) return cap == null ? null : cap * trades;
+  const pctCost = pct != null ? (turnover / Math.max(trades, 1)) * pct / 100 : null;
+  let per;
+  if (flat == null) per = pctCost;
+  else if (pctCost == null) per = flat;
+  else if (mode === 'higher') per = Math.max(pctCost, flat);
+  else if (mode === 'sum') per = pctCost + flat;
+  else per = Math.min(pctCost, flat);
+  if (cap != null) per = Math.min(per, cap);
+  return per * trades;
+}
+
+// Order sizes of metrics.COST_BASKET (₹50,000 over 4 delivery orders, ₹1,00,000
+// over 10 intraday orders), used by the broker-page slider estimator.
+const ESTIMATOR_ORDER = { delivery: 12500, intraday: 10000 };
+function estimatorBrokerage(charges, intradayOrders, deliveryOrders) {
+  const intraday = legCost(charges?.intraday, intradayOrders * ESTIMATOR_ORDER.intraday, intradayOrders) || 0;
+  const delivery = legCost(charges?.delivery, deliveryOrders * ESTIMATOR_ORDER.delivery, deliveryOrders) || 0;
+  return { intraday, delivery, total: intraday + delivery };
 }
 
 /* =========================================================== LEADERBOARDS */
@@ -1307,38 +1362,44 @@ export async function calculator(params) {
         fno_trades: Number(v.fno_trades) || 0,
       };
       const full_ = await Promise.all(priced.map((b) => loadBroker(b.id).catch(() => null)));
+      // Same rules as publish._calc_rows(): a leg the visitor trades but the
+      // broker has no verified price for is listed, not counted as ₹0, and
+      // such rows follow the fully priced ones without a rank.
+      const LEGS = [['delivery', 'delivery_buy_value', 'delivery_trades'],
+        ['intraday', 'intraday_turnover', 'intraday_trades'],
+        ['fno', 'fno_premium_turnover', 'fno_trades']];
       const rows = full_.filter(Boolean).map((b) => {
         const c = b.charges || {};
-        const leg = (plan, turnover, trades) => {
-          if (!plan || !trades) return 0;
-          const per = plan.pct_of_turnover != null ? (turnover / trades) * plan.pct_of_turnover / 100 : 0;
-          let v2 = plan.flat_per_order != null
-            ? (plan.pct_of_turnover != null ? Math.max(per, plan.flat_per_order) : plan.flat_per_order)
-            : per;
-          if (plan.cap_per_order != null) v2 = Math.min(v2, plan.cap_per_order);
-          return v2 * trades;
-        };
-        const total = leg(c.delivery, basket.delivery_buy_value, basket.delivery_trades)
-          + leg(c.intraday, basket.intraday_turnover, basket.intraday_trades)
-          + leg(c.fno, basket.fno_premium_turnover, basket.fno_trades)
-          + (c.demat_amc_annual || 0) / 12;
-        return { id: b.profile.id, brand: b.profile.brand, total };
-      }).sort((a, b) => a.total - b.total);
+        let total = 0;
+        const missing = [];
+        for (const [key, turnover, trades] of LEGS) {
+          if (!basket[trades]) continue;
+          const v = legCost(c[key], basket[turnover], basket[trades]);
+          if (v == null) missing.push(key); else total += v;
+        }
+        if (c.demat_amc_annual == null) missing.push('amc_monthly'); else total += c.demat_amc_annual / 12;
+        return { id: b.profile.id, brand: b.profile.brand, total,
+          missing: costMissing({ complete: !missing.length, missing }) };
+      }).sort((a, b) => (!a.missing === !b.missing ? a.total - b.total : (a.missing ? 1 : -1)));
+      const maxTotal = Math.max(0, ...rows.map((r) => r.total));
+      let ranked = 0;
 
       out.innerHTML = rows.length ? `
         <div class="table-scroll"><table class="data">
           <thead><tr><th>#</th><th>Broker</th><th class="right">Your monthly cost</th><th class="right">Per year</th><th></th></tr></thead>
-          <tbody>${rows.map((r, i) => `<tr>
-            <td class="rank-cell">${i + 1}</td>
+          <tbody>${rows.map((r) => `<tr>
+            <td class="rank-cell">${r.missing ? '<span class="faint">-</span>' : ++ranked}</td>
             <td><div class="bname">${mark(r.id, r.brand, 22)}<a href="/broker/${esc(r.id)}" data-link>${esc(r.brand)}</a></div></td>
-            <td class="right num">${inr(r.total, { decimals: 0 })}</td>
-            <td class="right num">${inr(r.total * 12, { decimals: 0 })}</td>
-            <td class="right"><div class="minibar"><i style="width:${(r.total / rows[rows.length - 1].total * 100).toFixed(0)}%"></i></div></td>
+            <td class="right num">${inr(r.total, { decimals: 0 })}${r.missing ? `<div class="xs faint">+ ${esc(r.missing)}, not verified</div>` : ''}</td>
+            <td class="right num">${r.missing ? '<span class="faint">-</span>' : inr(r.total * 12, { decimals: 0 })}</td>
+            <td class="right"><div class="minibar"><i style="width:${maxTotal ? (r.total / maxTotal * 100).toFixed(0) : 0}%"></i></div></td>
           </tr>`).join('')}</tbody>
         </table></div>
         <p class="xs faint" style="margin-top:10px">Brokerage plus amortised AMC only. Statutory charges are excluded
         because they are identical at every broker for the same trade. Only brokers with verified published pricing
-        appear (${priced.length} of ${o.metadata.broker_count} today).</p>`
+        appear (${priced.length} of ${o.metadata.broker_count} today).${rows.some((r) => r.missing)
+          ? ' Brokers marked "not verified" have no verified price on file for part of your month, so their figure leaves those orders out, is not a full cost, and is not ranked.'
+          : ''}</p>`
         : `<div class="empty">No broker has verified pricing on file yet.</div>`;
       runAfter();
     };
