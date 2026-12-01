@@ -450,6 +450,30 @@ def test_published():
                   or "real total is higher" not in h):
             bad_page.append(b["id"])
     check("no rate-card plan pairs a flat fee with a 0% leg (that prices as free)", not zero_flat, str(zero_flat[:5]))
+
+    # The fallback schedule (trade_cost_engine.BROKER_RATES) is indicative: held
+    # in the BrokerLens model and not checked against any broker's rate card,
+    # as its own /broker/<id>/charges/ pages say. The first caveat release
+    # called those figures "verified"; nothing built from them may.
+    unlabelled = []
+    for b in brokers:
+        if b.get("cost") is None or not b.get("cost_indicative"):
+            continue
+        fb = json.load(open(os.path.join(ROOT, "site", "data", "brokers", "%s.json" % b["id"]), encoding="utf-8"))
+        page = os.path.join(ROOT, "site", "broker", b["id"], "index.html")
+        h = open(page, encoding="utf-8").read() if os.path.exists(page) else ""
+        if ((fb.get("provenance") or {}).get("charges") != "indicative"
+                or "not checked against" not in h or "verified charges" in h):
+            unlabelled.append(b["id"])
+    check("every cost total built from the indicative schedule is labelled indicative, never verified",
+          not unlabelled, str(unlabelled[:5]))
+    _calc_page = os.path.join(ROOT, "site", "calculator", "index.html")
+    _calc_html = open(_calc_page, encoding="utf-8").read() if os.path.exists(_calc_page) else ""
+    _pages_js = open(os.path.join(ROOT, "site", "assets", "js", "pages.js"), encoding="utf-8").read()
+    _false = ("verified published pricing", "published verified charges", "verified rates", "using their published charges")
+    check("calculator and pages.js make no 'verified pricing' claim about the indicative schedule",
+          not any(x in _calc_html or x in _pages_js for x in _false),
+          str([x for x in _false if x in _calc_html or x in _pages_js]))
     if partial:
         check("directory index marks every partial cost total with what it excludes", not bad_index, str(bad_index[:5]))
         check("broker pages qualify every partial cost total (tile, summary, FAQ)", not bad_page, str(bad_page[:5]))

@@ -78,7 +78,7 @@ const DESCRIPTIONS = {
   '/match/': 'Find the ideal stock broker for your investment style, trading capital, and platform needs in 30 seconds. Objective recommendations based on verified SEBI registrations and fee cards.',
   '/cms/': 'BrokerLens Executive Analytics, Content Management, and Partner Conversion Portal.',
   '/leaderboards/': "Today's real NSE top gainers, losers and most-active stocks, plus crypto market-cap and 24h movers. Broker rankings by active clients, complaints and cost publish once that data is live.",
-  '/calculator/': 'Work out what a month of your actual trading costs at each Indian broker, using their published charges.',
+  '/calculator/': 'Price a month of your own trading at Indian brokers, using the indicative fee schedules BrokerLens holds. Confirm charges with your broker.',
   '/registry/': 'Search every SEBI-registered broking and depository-participant entity: legal name, registration number, city, exchange memberships and validity.',
   '/algo/': 'Algo trading platforms in India: official broker APIs, no-code strategy builders, backtesting tools and institutional vendors, with SEBI framework context.',
   '/methodology/': 'How every figure on BrokerLens is calculated: the cost basket, the reliability weights, and what each provenance marker means.',

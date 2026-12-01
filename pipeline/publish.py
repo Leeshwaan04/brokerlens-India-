@@ -414,13 +414,14 @@ def build():
             (complaints_raw.get("brokers") or {}).get(bid) or [], cm.get("active_clients")
         )
         ch = (charges_raw.get("brokers") or {}).get(bid)
+        charges_indicative = False
         if ch is None:
             # data/manual/charges.json is sample-only and dropped in production
-            # (see PRODUCTION MODE above), so this basket figure would otherwise
-            # read "not verified yet" even for a broker whose real, cited rate
-            # card already powers its own /broker/<id>/charges/ page. Reuse that
-            # same real data here instead of leaving an honest page with a
-            # misleadingly-pending stat tile.
+            # (see PRODUCTION MODE above). Fall back to the schedule behind the
+            # broker's /broker/<id>/charges/ page. That schedule is INDICATIVE:
+            # held in the BrokerLens model and not checked against the broker's
+            # own rate card (broker_charges_engine says so on every page), so
+            # every figure built from it is labelled indicative, never verified.
             from .broker_charges_engine import has_page as _has_real_charges
             from .trade_cost_engine import BROKER_RATES as _broker_rates
             if _has_real_charges(bid):
@@ -430,7 +431,10 @@ def build():
                     "intraday": _rate_card_plan(r.get("intraday_flat"), r.get("intraday_pct")),
                     "demat_amc_annual": r.get("demat_amc"),
                 }
+                charges_indicative = True
         cost = metrics.cost_of_basket(ch)
+        if cost is not None:
+            cost["indicative"] = charges_indicative
         listing = dict(master.get("listing_defaults") or {})
         listing.update((listings_raw.get("brokers") or {}).get(bid) or {})
 
@@ -458,7 +462,7 @@ def build():
             "provenance": {
                 "active_clients": declared["active_clients"] if cm.get("active_clients") is not None else None,
                 "complaints": declared["complaints"] if comp.get("available") else None,
-                "charges": declared["charges"] if ch else None,
+                "charges": "indicative" if charges_indicative else (declared["charges"] if ch else None),
                 "identity": "sebi_registry" if p["legal_name_verified"] else "curated",
             },
         })
@@ -512,6 +516,7 @@ def build():
         # '' when the total covers every leg, else the legs it leaves out
         # ("F&O"), so the directory never shows a partial total unqualified.
         "cost_excludes": metrics.cost_missing_label(b.get("cost")),
+        "cost_indicative": bool((b.get("cost") or {}).get("indicative")),
         "tier": b["listing"].get("tier"),
         "claimed": bool(b["listing"].get("claimed")),
         "flagged": bool(b["regulatory_flags"]["defaulter"]) or bool(b["regulatory_flags"]["circulars"]),
@@ -1908,16 +1913,20 @@ def _broker_facts_html(b, built=None, reg_to_registry_slug=None, valid_pairs=Non
     )
 
     cost_missing = metrics.cost_missing_label(cost)
+    cost_note = " ".join(x for x in (
+        "Indicative: from the schedule in the BrokerLens model, not checked against the broker's own rate card."
+        if cost.get("indicative") else "",
+        "Leaves out %s orders (no %s rates on file), so the full monthly cost is higher." % (cost_missing, cost_missing)
+        if cost_missing else "",
+    ) if x)
     cost_html = (
         '<div class="mega-seg"><div class="mega-seg-label">Monthly cost, standard basket</div>'
         '<div style="margin-top:2px">%s</div>%s</div>' % (
             _esc("Rs %.2f" % cost["monthly_total"] + (" + %s" % cost_missing if cost_missing else "")),
-            ('<div class="xs faint" style="margin-top:2px">Excludes %s orders: %s charges are not verified '
-             'yet, so this is not the full monthly cost.</div>' % (_esc(cost_missing), _esc(cost_missing)))
-            if cost_missing else "")
+            ('<div class="xs faint" style="margin-top:2px">%s</div>' % _esc(cost_note)) if cost_note else "")
         if cost.get("monthly_total") is not None else
-        '<div class="pending"><strong>Charges not verified yet</strong>'
-        'Shown only once traced to the broker\'s own disclosed rate card.</div>'
+        '<div class="pending"><strong>No fee schedule on file</strong>'
+        'BrokerLens shows nothing here rather than guess. Check the broker\'s own website for current charges.</div>'
     )
 
     flag_html = ""
@@ -2015,10 +2024,12 @@ def _broker_summary(b):
             line += ", %.2f%% of all active clients at NSE brokers" % c["market_share_pct"]
         sentences.append(line + ".")
     missing = metrics.cost_missing_label(cost)
-    if cost.get("monthly_total") is not None and missing:
-        sentences.append("On BrokerLens's fixed basket, %s's verified charges come to Rs %.2f a month in brokerage and "
-                         "demat charges, not counting %s orders, whose charges are not verified yet (statutory "
-                         "charges, the same at every broker, excluded)." % (brand, cost["monthly_total"], missing))
+    if cost.get("monthly_total") is not None and (missing or cost.get("indicative")):
+        sentences.append("On BrokerLens's fixed basket, the %sschedule held for %s comes to Rs %.2f a month in brokerage "
+                         "and demat charges%s%s (statutory charges, the same at every broker, excluded)." % (
+                             "indicative " if cost.get("indicative") else "", brand, cost["monthly_total"],
+                             (", not counting %s orders, which it has no rates for" % missing) if missing else "",
+                             ("; it is not checked against %s's own rate card" % brand) if cost.get("indicative") else ""))
     elif cost.get("monthly_total") is not None:
         sentences.append("A standard month of trading on BrokerLens's fixed basket costs Rs %.2f in brokerage and demat "
                          "charges at %s (statutory charges, the same at every broker, excluded)."
@@ -2133,14 +2144,19 @@ def _broker_depth(b, built):
                      "%s had %s active clients as of %s, from NSE's member-wise active client data." % (
                          brand, format(_c["active_clients"], ","), _month_label(_c["as_of"]))))
     _missing = metrics.cost_missing_label(_cost)
-    if _cost.get("monthly_total") is not None and _missing:
+    if _cost.get("monthly_total") is not None and (_missing or _cost.get("indicative")):
         faqs.append(("How much does trading with %s cost per month?" % brand,
-                     "BrokerLens does not have a full answer yet. On its fixed standard-month basket, %s's verified "
-                     "charges come to Rs %.2f in brokerage plus demat AMC, but that leaves out the basket's %s orders "
-                     "because %s's %s charges are not verified yet, so the real total is higher. Statutory charges (STT, "
-                     "stamp duty, exchange and SEBI fees, GST) are excluded because they are the same at every broker. "
-                     "Check %s's own rate card for current charges; the methodology page defines the basket."
-                     % (brand, _cost["monthly_total"], _missing, brand, _missing, brand)))
+                     "%sOn BrokerLens's fixed standard-month basket, the %sschedule held for %s comes to Rs %.2f in "
+                     "brokerage plus demat AMC.%s%s Statutory charges (STT, stamp duty, exchange and SEBI fees, GST) are "
+                     "excluded because they are the same at every broker. Check %s's own rate card for current charges; "
+                     "the methodology page defines the basket." % (
+                         "BrokerLens does not have a full answer yet. " if _missing else "",
+                         "indicative " if _cost.get("indicative") else "", brand, _cost["monthly_total"],
+                         (" It has no %s rates, so the basket's %s orders are left out and the real total is higher."
+                          % (_missing, _missing)) if _missing else "",
+                         (" The schedule is not checked against %s's own rate card." % brand)
+                         if _cost.get("indicative") else "",
+                         brand)))
     elif _cost.get("monthly_total") is not None:
         faqs.append(("How much does trading with %s cost per month?" % brand,
                      "On BrokerLens's fixed standard-month basket, %s costs Rs %.2f in brokerage plus demat AMC. "
@@ -5850,8 +5866,9 @@ _CALC_HUB_FAQS = [
      "Only the Capital Gains Tax Calculator and GST Calculator compute tax directly. The others (SIP, "
      "lumpsum, SWP, PPF, retirement) show pre-tax growth; any tax due on withdrawal is not deducted."),
     ("Where can I compare actual broker charges instead of financial formulas?",
-     "Use the brokerage cost calculator, which compares real published charges across every broker "
-     "BrokerLens tracks, rather than a generic formula."),
+     "Use the brokerage cost calculator. It prices a month of trading at each broker with a fee schedule on "
+     "file (indicative schedules held in the BrokerLens model, not checked against each broker's rate card) "
+     "rather than with a generic formula."),
 ]
 
 
@@ -7697,7 +7714,7 @@ def _calc_rows(priced, basket):
     profile figure): "Rs 20 or 0.03%" is whichever is LOWER. The calculator
     used to take the higher, so its numbers disagreed with every broker page.
 
-    A leg the visitor trades but the broker has no verified price for is
+    A leg the visitor trades but the broker has no rate on file for is
     listed in `missing` rather than counted as Rs 0. Rows with a gap come
     after the fully priced ones and carry no rank: a partial total placed in
     a cheapest-first list read as a cheaper broker."""
@@ -7755,14 +7772,14 @@ def _write_calculator_tool_page(built):
     informational /calculators/<slug>/ pages) - pre-renders the same default
     basket the JS form is pre-filled with, so first paint already shows a
     real, correct result table instead of an empty form. Matches
-    calculator()'s own "nothing to price yet" gate exactly: production has
-    zero brokers with verified charges today, so this renders the pending
-    notice, not a table of computed zeros."""
+    calculator()'s own "nothing to price yet" gate exactly: with no broker
+    fee schedule on file it renders the pending notice, not a table of
+    computed zeros. Today's schedules are indicative (see build())."""
     priced = [b for b in built if (b.get("cost") or {}).get("monthly_total") is not None]
     canonical = "%s/calculator/" % SITE_URL
     title = "Brokerage Cost Calculator | BrokerLens"
-    description = ("Work out what a month of your actual trading costs at each Indian broker, using their "
-                    "published charges.")[:300]
+    description = ("Price a month of your own trading at Indian brokers, using the indicative fee schedules "
+                    "BrokerLens holds. Confirm charges with your broker.")[:300]
     crumb_html, crumb_jsonld = _breadcrumb([("BrokerLens", "/"), ("Calculator", None)])
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "url": canonical, "description": description},
@@ -7785,8 +7802,7 @@ def _write_calculator_tool_page(built):
             '<a href="/registry/" data-link>SEBI register</a> carry regulator-sourced facts on every firm.</p>'
         ) % _pending_html(
             "Broker charges",
-            "Charges are published only where they can be traced to the broker's own disclosed rate card. "
-            "Until those are verified, we show nothing rather than an estimate you might act on.")
+            "No broker fee schedule is on file yet, so we show nothing rather than an estimate you might act on.")
     else:
         basket = _CALC_DEFAULT_BASKET
         rows = _calc_rows(priced, basket)
@@ -7804,17 +7820,17 @@ def _write_calculator_tool_page(built):
                    _mark_html(r["id"], r["brand"], 22),
                    '<a href="/broker/%s/" data-link>%s</a>' % (_esc(r["id"]), _esc(r["brand"])),
                    _inr_html(r["total"], decimals=0) + (
-                       '<div class="xs faint">+ %s, not verified</div>' % _esc(r["missing"]) if r["missing"] else ""),
+                       '<div class="xs faint">+ %s, no rates on file</div>' % _esc(r["missing"]) if r["missing"] else ""),
                    _inr_html(r["total"] * 12, decimals=0) if not r["missing"] else '<span class="faint">-</span>',
                    round(r["total"] / max_total * 100) if max_total else 0))
         partial_note = (
-            ' Brokers marked "not verified" have no verified price on file for part of your month, so their '
+            ' Brokers marked "no rates on file" have no rate on file for part of your month, so their '
             'figure leaves those orders out, is not a full cost, and is not ranked.'
             if any(r["missing"] for r in rows) else "")
         body += (
             '<h1 style="margin-top:16px">What will a broker actually cost you?</h1>'
             '<p class="muted" style="max-width:64ch">Enter a typical month of your own trading. We price it '
-            'against every broker that has published verified charges, cheapest first.</p>'
+            'against every broker with a fee schedule on file, cheapest first.</p>'
             '<div class="grid g-main" style="margin-top:16px">'
             '<form class="card" id="calc-form"><div class="card-title">Your typical month</div>'
             '<div class="grid g2" style="margin-top:12px">'
@@ -7835,8 +7851,10 @@ def _write_calculator_tool_page(built):
             '<thead><tr><th>#</th><th>Broker</th><th class="right">Your monthly cost</th>'
             '<th class="right">Per year</th><th></th></tr></thead><tbody>%s</tbody></table></div>'
             '<p class="xs faint" style="margin-top:10px">Brokerage plus amortised AMC only. Statutory charges '
-            'are excluded because they are identical at every broker for the same trade. Only brokers with '
-            'verified published pricing appear (%d of %d today).%s</p></div></div>'
+            'are excluded because they are identical at every broker for the same trade. Only brokers with a '
+            'fee schedule on file appear (%d of %d today). The schedules are indicative: held in the BrokerLens '
+            'model and not checked against each broker\'s own rate card, so confirm with the broker before '
+            'you choose.%s</p></div></div>'
         ) % (
             basket["delivery_buy_value"], basket["delivery_trades"], basket["intraday_turnover"],
             basket["intraday_trades"], basket["fno_premium_turnover"], basket["fno_trades"],
@@ -8318,8 +8336,8 @@ def _write_calculator_hub():
         '<h2 style="margin-top:28px;font-size:18px">Compare broker charges instead</h2>'
         '<a class="card" href="/calculator/" style="display:block;max-width:520px">'
         '<h3 style="font-size:15px">Brokerage cost calculator</h3>'
-        '<p class="small muted" style="margin-top:6px">Work out what a month of your actual trading '
-        'costs at each Indian broker, using their published charges.</p></a>'
+        '<p class="small muted" style="margin-top:6px">Price a month of your own trading at Indian brokers, '
+        'using the indicative fee schedules BrokerLens holds. Confirm charges with your broker.</p></a>'
         '<a class="card" href="/trade-costs/" style="display:block;max-width:520px;margin-top:12px">'
         '<h3 style="font-size:15px">Trade cost calculator by stock and broker</h3>'
         '<p class="small muted" style="margin-top:6px">Brokerage, STT, exchange charges, stamp duty, SEBI fee '

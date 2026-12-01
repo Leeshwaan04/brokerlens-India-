@@ -643,7 +643,7 @@ export async function brokers(params) {
             <th class="sortable right tip-end" data-sort="reliability"
               data-tip="BrokerLens composite score out of 100: complaint rate vs peers (40%), complaint resolution rate (20%), regulatory record (20%), complaint backlog (10%) and years in business (10%). Built only from regulator and exchange disclosures; full formula on the methodology page.">Reliability <span class="arrow">↕</span></th>
             <th class="sortable right tip-end" data-sort="cost"
-              data-tip="Estimated brokerage for a fixed monthly basket (4 delivery trades, 10 intraday, 10 F&O orders) plus AMC, priced on each broker's published charges. Statutory taxes are excluded since they are identical across brokers. Shows 'unverified' until a broker publishes charges on its claimed profile.">Cost /month <span class="arrow">↕</span></th>
+              data-tip="Estimated brokerage for a fixed monthly basket (4 delivery trades, 10 intraday, 10 F&O orders) plus AMC, priced on the indicative fee schedule held in the BrokerLens model, which is not checked against each broker's own rate card. 'excl. F&O' means no F&O rates are on file, so the figure is not the full cost. Statutory taxes are excluded since they are identical across brokers. Shows 'unverified' where no schedule is on file.">Cost /month <span class="arrow">↕</span></th>
             <th class="tip-end"
               data-tip="Business model. Discount: flat per-order fee, app first. Full service: research, advisory and branch network. Bank backed: the broking arm of a bank, usually with a 3-in-1 account.">Type</th>` : `
             <th class="sortable sorted" data-sort="brand"
@@ -789,7 +789,7 @@ export async function broker(id) {
       // Priced from this broker's own verified plans (estimatorBrokerage). It
       // used to charge every broker one hard-coded intraday fee plus Zerodha's
       // DP fee, and showed a fixed default total even for brokers with no
-      // verified pricing at all.
+      // pricing on file at all.
       const calcCharges = () => {
         const iOrders = Number(bIntra.value);
         const dOrders = Number(bDel.value);
@@ -935,9 +935,9 @@ export async function broker(id) {
         ${cost.monthly_total != null ? `
           <div class="stat" style="margin-top:8px">
             <div class="stat-value">${inr(cost.monthly_total, { decimals: 0 })}${costMissing(cost) ? ` <span class="small muted">+ ${esc(costMissing(cost))}</span>` : ''}</div>
-            <div class="stat-sub">${costMissing(cost)
-              ? `brokerage + AMC on the standard basket, excluding ${esc(costMissing(cost))} orders: those charges are not verified yet, so this is not the full monthly cost`
-              : 'brokerage + AMC on the standard basket'}</div>
+            <div class="stat-sub">brokerage + AMC on the standard basket${cost.indicative
+              ? ", from the indicative schedule in the BrokerLens model (not checked against the broker's own rate card)" : ''}${costMissing(cost)
+              ? `. Leaves out ${esc(costMissing(cost))} orders (no ${esc(costMissing(cost))} rates on file), so the full monthly cost is higher` : ''}</div>
           </div>
           <dl class="kv" style="margin-top:12px">
             <dt>Delivery</dt><dd class="num">${legCell(cost.delivery)}</dd>
@@ -947,12 +947,13 @@ export async function broker(id) {
           </dl>
           <div class="xs faint" style="margin-top:8px">${provDot(b.provenance?.charges)} Statutory charges excluded:
             identical at every broker. <a href="/methodology/" data-link>Basket definition</a></div>`
-          : `<p class="small muted" style="margin-top:8px">This broker has not published verified pricing here yet, so we
+          : `<p class="small muted" style="margin-top:8px">No fee schedule is on file for this broker, so we
              show nothing rather than guess. Check the broker's own website for current charges.</p>`}
       </div>
       ${estimable ? `<div class="card" style="margin-top:16px">
         <div class="card-title">Monthly brokerage estimator</div>
-        <p class="xs faint" style="margin-top:4px">Move the sliders to price your own month on ${esc(p.brand)}'s verified rates.</p>
+        <p class="xs faint" style="margin-top:4px">Move the sliders to price your own month on the indicative schedule held for
+          ${esc(p.brand)}, which is not checked against the broker's own rate card.</p>
         <div style="margin-top:12px">
           <div class="row-between small">
             <span>Intraday orders / mo:</span>
@@ -1118,7 +1119,8 @@ export async function compare(params) {
     ['Complaint resolution', (b) => b.complaints.resolution_rate_pct != null ? b.complaints.resolution_rate_pct.toFixed(1) + '%' : null, 'num'],
     ['Reliability score', (b) => b.reliability.score?.toFixed(1) ?? null, 'num'],
     ['Cost / month (basket)', (b) => b.cost?.monthly_total != null ? inr(b.cost.monthly_total, { decimals: 0 })
-      + (costMissing(b.cost) ? `<div class="xs faint">excl. ${esc(costMissing(b.cost))} (not verified)</div>` : '') : null, 'num'],
+      + (costMissing(b.cost) || b.cost.indicative ? `<div class="xs faint">${[b.cost.indicative ? 'indicative' : '',
+        costMissing(b.cost) ? `excl. ${esc(costMissing(b.cost))} (no rates on file)` : ''].filter(Boolean).join(', ')}</div>` : '') : null, 'num'],
     ['Delivery brokerage', (b) => b.charges?.delivery ? fmtPlan(b.charges.delivery) : null, ''],
     ['Intraday brokerage', (b) => b.charges?.intraday ? fmtPlan(b.charges.intraday) : null, ''],
     ['F&O brokerage', (b) => b.charges?.fno ? fmtPlan(b.charges.fno) : null, ''],
@@ -1192,11 +1194,11 @@ function costMissing(cost) {
   if (!legs.length) return '';
   return legs.length === 1 ? legs[0] : `${legs.slice(0, -1).join(', ')} and ${legs[legs.length - 1]}`;
 }
-const legCell = (v) => (v != null ? inr(v, { decimals: 0 }) : '<span class="faint">not verified</span>');
+const legCell = (v) => (v != null ? inr(v, { decimals: 0 }) : '<span class="faint">no rates on file</span>');
 
 // Mirrors metrics.leg_cost(), the rule behind every broker's profile figure:
 // "₹20 or 0.03%" means whichever is LOWER (plan.pricing may say otherwise).
-// null when the broker has no verified price for this leg.
+// null when the broker has no rate on file for this leg.
 function legCost(plan, turnover, trades) {
   if (!plan) return null;
   const flat = plan.flat_per_order, pct = plan.pct_of_turnover, cap = plan.cap_per_order;
@@ -1334,13 +1336,13 @@ export async function calculator(params) {
   const o = await loadOverview();
   const priced = (o.brokers || []).filter((b) => b.cost != null);
 
-  // With no verified charges there is nothing to price. Showing an interactive
+  // With no fee schedule on file there is nothing to price. Showing an interactive
   // form that returns an empty table is worse than saying so.
   if (!priced.length) {
     return `<h1 style="margin-top:16px">Brokerage cost calculator</h1>
       <p class="muted" style="max-width:70ch">Work out what a month of your actual trading costs at each broker.</p>
       <div style="margin-top:16px">${pending('Broker charges',
-        'Charges are published only where they can be traced to the broker\'s own disclosed rate card. Until those are verified, we show nothing rather than an estimate you might act on.')}</div>
+        'No broker fee schedule is on file yet, so we show nothing rather than an estimate you might act on.')}</div>
       <p class="small muted" style="margin-top:16px">In the meantime, the
       <a href="/brokers/" data-link>broker directory</a> and the
       <a href="/registry/" data-link>SEBI register</a> carry regulator-sourced facts on every firm.</p>`;
@@ -1363,7 +1365,7 @@ export async function calculator(params) {
       };
       const full_ = await Promise.all(priced.map((b) => loadBroker(b.id).catch(() => null)));
       // Same rules as publish._calc_rows(): a leg the visitor trades but the
-      // broker has no verified price for is listed, not counted as ₹0, and
+      // broker has no rate on file for is listed, not counted as ₹0, and
       // such rows follow the fully priced ones without a rank.
       const LEGS = [['delivery', 'delivery_buy_value', 'delivery_trades'],
         ['intraday', 'intraday_turnover', 'intraday_trades'],
@@ -1390,17 +1392,18 @@ export async function calculator(params) {
           <tbody>${rows.map((r) => `<tr>
             <td class="rank-cell">${r.missing ? '<span class="faint">-</span>' : ++ranked}</td>
             <td><div class="bname">${mark(r.id, r.brand, 22)}<a href="/broker/${esc(r.id)}" data-link>${esc(r.brand)}</a></div></td>
-            <td class="right num">${inr(r.total, { decimals: 0 })}${r.missing ? `<div class="xs faint">+ ${esc(r.missing)}, not verified</div>` : ''}</td>
+            <td class="right num">${inr(r.total, { decimals: 0 })}${r.missing ? `<div class="xs faint">+ ${esc(r.missing)}, no rates on file</div>` : ''}</td>
             <td class="right num">${r.missing ? '<span class="faint">-</span>' : inr(r.total * 12, { decimals: 0 })}</td>
             <td class="right"><div class="minibar"><i style="width:${maxTotal ? (r.total / maxTotal * 100).toFixed(0) : 0}%"></i></div></td>
           </tr>`).join('')}</tbody>
         </table></div>
         <p class="xs faint" style="margin-top:10px">Brokerage plus amortised AMC only. Statutory charges are excluded
-        because they are identical at every broker for the same trade. Only brokers with verified published pricing
-        appear (${priced.length} of ${o.metadata.broker_count} today).${rows.some((r) => r.missing)
-          ? ' Brokers marked "not verified" have no verified price on file for part of your month, so their figure leaves those orders out, is not a full cost, and is not ranked.'
+        because they are identical at every broker for the same trade. Only brokers with a fee schedule on file
+        appear (${priced.length} of ${o.metadata.broker_count} today). The schedules are indicative: held in the BrokerLens
+        model and not checked against each broker's own rate card, so confirm with the broker before you choose.${rows.some((r) => r.missing)
+          ? ' Brokers marked "no rates on file" have no rate on file for part of your month, so their figure leaves those orders out, is not a full cost, and is not ranked.'
           : ''}</p>`
-        : `<div class="empty">No broker has verified pricing on file yet.</div>`;
+        : `<div class="empty">No broker fee schedule is on file yet.</div>`;
       runAfter();
     };
 
@@ -1412,7 +1415,7 @@ export async function calculator(params) {
   return `
   <h1 style="margin-top:16px">What will a broker actually cost you?</h1>
   <p class="muted" style="max-width:64ch">Enter a typical month of your own trading. We price it against every broker
-  that has published verified charges, cheapest first.</p>
+  with a fee schedule on file, cheapest first.</p>
 
   <div class="grid g-main" style="margin-top:16px">
     <form class="card" id="calc-form">
