@@ -3,6 +3,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { isDevAuth } from "@/lib/session";
 import { AppRuntime } from "@/components/AppInstall";
 import { APP_URL, SITE_NAME } from "@/lib/site";
+import { THEME_CHROME, THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const DESCRIPTION =
@@ -36,14 +37,19 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
-    { media: "(prefers-color-scheme: dark)", color: "#131316" },
+    { media: "(prefers-color-scheme: light)", color: THEME_CHROME.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_CHROME.dark },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const doc = (
-    <html lang="en-IN" className="h-full">
+    // suppressHydrationWarning: the head script may set data-theme on <html>
+    // before React hydrates (a saved light/dark choice; see lib/theme.ts).
+    <html lang="en-IN" className="h-full" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         {children}
         <AppRuntime />

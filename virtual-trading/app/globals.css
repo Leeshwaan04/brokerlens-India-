@@ -30,8 +30,44 @@
   --info-soft: #e6f2f8;
 }
 
+/* Dark palette. It applies when the visitor picks dark with the header's
+   theme button (data-theme="dark" on <html>, saved as "bl-theme" in
+   localStorage, as on www.brokerlens.in), or when they have not picked and
+   their device is in dark mode. A pick of light wins over a dark device.
+   Keep the two dark blocks identical. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131316;
+  --bg-raised: #1b1b1f;
+  --bg-sunken: #0e0e11;
+  --bg-sub: #16161a;
+  --bg-hover: #23232a;
+  --border: #2c2c33;
+  --border-strong: #3d3d46;
+  --text: #ececef;
+  --text-muted: #a2a2ac;
+  --text-faint: #74747e;
+  --text-invert: #131316;
+  --accent: #8fa8e8;
+  --accent-hover: #a8bcf0;
+  --accent-soft: #1e2438;
+  --accent-text: #a8bcf0;
+  --up: #4cc38a;
+  --up-soft: #14291f;
+  --down: #f0736a;
+  --down-soft: #2d1917;
+  --warn: #e0b155;
+  --warn-soft: #2b2213;
+  --info: #6ab6d8;
+  --info-soft: #12242c;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #131316;
     --bg-raised: #1b1b1f;
     --bg-sunken: #0e0e11;

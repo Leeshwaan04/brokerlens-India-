@@ -4,6 +4,7 @@ import { isDevAuth } from "@/lib/session";
 import { LensMark } from "./LensMark";
 import { MarketClock } from "./MarketClock";
 import { NavLinks } from "./NavLinks";
+import { ThemeToggle } from "./ThemeToggle";
 import { buttonClass, Pill } from "./ui";
 
 export function AppHeader({
@@ -33,6 +34,7 @@ export function AppHeader({
                   Practising with <span className="font-medium text-ink">{brokerBrand}</span>
                 </Link>
               )}
+              <ThemeToggle />
               <Link href="/account" className="text-sm text-muted hover:text-ink">
                 Account
               </Link>
@@ -40,6 +42,7 @@ export function AppHeader({
             </>
           ) : (
             <>
+              <ThemeToggle />
               <Link href="/sign-in" className={buttonClass("ghost", "sm")}>
                 Sign in
               </Link>
