@@ -129,6 +129,18 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npm run cf:build
 
+      - name: Check the build carries nothing local
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          if grep -rl -e user_local_dev -e rzp_test_ -e localhost:5432 .open-next; then
+            echo "::error::The build contains local-only values (listed above)."
+            exit 1
+          fi
+
+      # As in LAUNCH.md: OpenNext's own deploy command first starts a local
+      # emulator that insists on a local Hyperdrive connection string, and with
+      # no incremental cache configured it adds nothing to wrangler deploy.
+      # OPEN_NEXT_DEPLOY stops wrangler handing the deploy back to OpenNext.
       - name: Deploy worker
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npx opennextjs-cloudflare deploy
+        run: OPEN_NEXT_DEPLOY=true npx wrangler deploy
