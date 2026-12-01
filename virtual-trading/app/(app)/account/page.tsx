@@ -10,6 +10,7 @@ import { getPlusStatus } from "@/lib/billing";
 import { deleteAccountAction, resetPortfolioAction } from "../actions";
 import { ConfirmForm } from "@/components/ConfirmForm";
 import { Card, CardTitle, PageHeader } from "@/components/ui";
+import { InstallAppSection } from "@/components/AppInstall";
 
 export const metadata: Metadata = { title: "Account" };
 
@@ -65,6 +66,8 @@ export default async function AccountPage() {
         </Card>
 
         <div className="flex flex-col gap-6">
+          <InstallAppSection />
+
           <Card>
             <CardTitle>Start over</CardTitle>
             <p className="mb-4 text-sm text-muted">

@@ -48,6 +48,10 @@ const FAQ = [
     a: "Nifty 500 stocks, delivery (CNC) and intraday (MIS) including short selling, with market, limit and stop-loss orders, valid for the day or GTT for up to a year.",
   },
   {
+    q: "Can I install it on my phone?",
+    a: "Yes, from the browser, with nothing to download from an app store. On Android, open paper.brokerlens.in in Chrome and choose Install app. On iPhone or iPad, open it in Safari, tap Share, then Add to Home Screen. It then opens full screen from your home screen, like an app.",
+  },
+  {
     q: "How are charges calculated?",
     a: "Each order is charged with your practice broker's published brokerage plus STT, NSE transaction charges, SEBI fees, stamp duty, GST and DP charges, leg by leg. You can switch broker at any time and replay your trades at every broker.",
   },

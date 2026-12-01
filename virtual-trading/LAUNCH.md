@@ -194,14 +194,40 @@ is enough: the practice market reads closes 30 days old, so a gap only shows
 if nothing is fetched for about four weeks. The database had closes to
 25 Nov 2026 at launch.
 
-Optional, so CI deploys on every push to `main` (Owner):
+**CI deploys (live since 1 Dec 2026).** With the `CLOUDFLARE_API_TOKEN`
+secret (Workers Scripts: Edit) and the `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+repository variable set, `virtual-trading-ci.yml` deploys on every push to
+`main` that touches `virtual-trading/`, and on "Run workflow" from the
+Actions tab. It builds with the same public values as `wrangler.jsonc`
+(and stops if any differs), checks the build carries nothing local, and runs
+the same `wrangler deploy` as steps 4 to 8, which still work by hand.
 
-```bash
-gh secret set CLOUDFLARE_API_TOKEN              # a token scoped to Workers Scripts: Edit
-```
+Because every push deploys, code that needs a new table or column must not
+reach `main` before its migration is applied in production (step 3, then
+`scripts/supabase-lockdown.sql` when it adds tables).
 
-Without it, `virtual-trading-ci.yml` tests but skips the deploy, and deploys
-are run by hand (steps 4 to 8).
+## 10d. Installing the app from the browser (since 1 Dec 2026)
+
+The app is a progressive web app: Android Chrome offers "Install app", and
+iPhone and iPad users choose Share, then Add to Home Screen. It opens full
+screen as "Paper Trade" (not "BrokerLens", which is brokerlens.in's own
+installable name). There is no app store listing.
+
+- `app/manifest.ts` (served at `/manifest.webmanifest`), icons in
+  `public/icons/` (from brokerlens.in's mark; maskable ones padded for
+  Android launchers), `app/apple-icon.png`, and `appleWebApp` in the layout.
+- `components/AppInstall.tsx`: an install card on the dashboard (touch
+  screens only, "Not now" hides it for 30 days) and an "App on your phone"
+  section on the Account page. Events `app_installed` (Chromium only; Safari
+  reports nothing) and `app_opened` (at most once a day per device).
+- `public/sw.js` registers only inside the installed app. It caches nothing
+  but `public/offline.html`, shown when a page cannot load. To retire it,
+  replace `sw.js` with one that calls `self.registration.unregister()` on
+  activate and deploy; do not just delete the file, or installed copies keep
+  the old worker.
+- On iOS the installed app keeps its own cookies, separate from Safari, so
+  people sign in once more inside it. Check sign-in on a real iPhone after
+  changes to Clerk settings.
 
 ## 10a. Monitoring (live since 26 Nov 2026)
 

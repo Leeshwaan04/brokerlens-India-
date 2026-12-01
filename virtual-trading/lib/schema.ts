@@ -363,6 +363,8 @@ export const EVENT_NAMES = [
   "payment_succeeded",
   "payment_failed",
   "chart_layout_saved",
+  "app_installed",
+  "app_opened",
 ] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
 

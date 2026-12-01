@@ -367,6 +367,81 @@ test("the trade screen fits a phone without sideways scrolling", async () => {
   await page.setViewportSize({ width: 1400, height: 900 });
 });
 
+test("the app installs from the browser: Android button, iPhone steps, offline screen when installed", async ({ browser }) => {
+  const ANDROID = "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+  const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
+  const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+  const errors: string[] = [];
+
+  // Android: Chrome offers the install; the card's button opens that dialog.
+  const android = await browser.newContext({ ...phone, userAgent: ANDROID });
+  const a = await android.newPage();
+  a.on("pageerror", (e) => errors.push(e.message));
+  await a.goto("/dashboard");
+  await expect(a.getByRole("heading", { name: "Your portfolio" })).toBeVisible();
+  await a.evaluate(() => {
+    const offer = new Event("beforeinstallprompt") as Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> };
+    offer.prompt = async () => { (window as unknown as { prompted: boolean }).prompted = true; };
+    offer.userChoice = Promise.resolve({ outcome: "accepted" });
+    window.dispatchEvent(offer);
+  });
+  const card = a.getByTestId("install-card");
+  await card.getByRole("button", { name: "Install" }).click();
+  expect(await a.evaluate(() => (window as unknown as { prompted?: boolean }).prompted)).toBe(true);
+  await expect(card).toHaveCount(0); // the offer is used up
+  await a.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
+  await expect
+    .poll(async () => (await sql(`select count(*)::int n from events where name = 'app_installed' and account_id = $1 and props->>'platform' = 'android'`, [await accountId()]))[0].n)
+    .toBe(1);
+  await android.close();
+
+  // iPhone: Safari never offers an install, so the card explains the two taps, and "Not now" sticks.
+  const iphone = await browser.newContext({ ...phone, userAgent: IPHONE });
+  const i = await iphone.newPage();
+  i.on("pageerror", (e) => errors.push(e.message));
+  await i.goto("/dashboard");
+  const icard = i.getByTestId("install-card");
+  await icard.getByRole("button", { name: "Show me how" }).click();
+  await expect(icard.getByText(/Tap Share .*, then Add to Home Screen/)).toBeVisible();
+  await icard.getByRole("button", { name: "Not now" }).click();
+  await expect(icard).toHaveCount(0);
+  await i.reload();
+  await expect(i.getByRole("heading", { name: "Your portfolio" })).toBeVisible();
+  await expect(i.getByTestId("install-card")).toHaveCount(0);
+  // The Account page always has the steps, for later.
+  await i.goto("/account");
+  const section = i.getByTestId("install-section");
+  await expect(section).toContainText("iPhone and iPad:");
+  await expect(section).toContainText("Android:");
+  await iphone.close();
+
+  // Running installed: the offline worker registers, the open is counted once, and a dropped connection shows the offline screen.
+  const installed = await browser.newContext({ ...phone, userAgent: IPHONE });
+  await installed.addInitScript(() => Object.defineProperty(navigator, "standalone", { value: true }));
+  const app = await installed.newPage();
+  app.on("pageerror", (e) => errors.push(e.message));
+  await app.goto("/dashboard");
+  await expect(app.getByTestId("install-card")).toHaveCount(0);
+  await expect.poll(() => app.evaluate(async () => Boolean(await navigator.serviceWorker.getRegistration()?.then((r) => r?.active)))).toBe(true);
+  await expect
+    .poll(async () => (await sql(`select count(*)::int n from events where name = 'app_opened' and account_id = $1`, [await accountId()]))[0].n)
+    .toBe(1);
+  await app.reload(); // controlled by the worker from here
+  await expect(app.getByRole("heading", { name: "Your portfolio" })).toBeVisible();
+  await installed.setOffline(true);
+  await app.goto("/portfolio").catch(() => undefined);
+  await expect(app.getByRole("heading", { name: "You are offline" })).toBeVisible();
+  await expect(app.getByRole("button", { name: "Try again" })).toBeVisible();
+  // Back online, the screen reloads on its own into the page that was asked for.
+  await installed.setOffline(false);
+  await expect(app.getByRole("heading", { name: "You are offline" })).toHaveCount(0);
+  await expect(app).toHaveURL(/\/portfolio$/);
+  await app.goto("/account");
+  await expect(app.getByTestId("install-section")).toContainText("You are using the installed app.");
+  await installed.close();
+  expect(errors).toEqual([]);
+});
+
 test("starting over clears trades and restores the cash", async () => {
   await page.goto("/account");
   const form = page.locator("form", { has: page.getByRole("button", { name: "Reset portfolio" }) });

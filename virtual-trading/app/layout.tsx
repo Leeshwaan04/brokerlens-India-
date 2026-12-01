@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { isDevAuth } from "@/lib/session";
+import { AppRuntime } from "@/components/AppInstall";
 import { APP_URL, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
@@ -29,6 +30,8 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   formatDetection: { telephone: false },
+  // Installed on iPhone or iPad (Share, then Add to Home Screen): full screen, labelled as on Android.
+  appleWebApp: { capable: true, title: "Paper Trade", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -41,7 +44,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const doc = (
     <html lang="en-IN" className="h-full">
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <AppRuntime />
+      </body>
     </html>
   );
   // Local development without a Clerk instance renders no ClerkProvider at

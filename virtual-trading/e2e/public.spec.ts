@@ -51,6 +51,38 @@ test("robots.txt, the sitemap and the share image are served", async ({ request 
   expect(og.headers()["content-type"]).toBe("image/png");
 });
 
+test("the app can be installed: manifest, icons, iOS tags, offline page", async ({ page, request }) => {
+  const res = await request.get("/manifest.webmanifest");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("manifest+json");
+  const m = await res.json();
+  expect(m).toMatchObject({ short_name: "Paper Trade", start_url: "/dashboard", scope: "/", display: "standalone" });
+  const sizes = (purpose: string) => m.icons.filter((i: { purpose: string }) => i.purpose === purpose).map((i: { sizes: string }) => i.sizes);
+  expect(sizes("any")).toEqual(["192x192", "512x512"]);
+  expect(sizes("maskable")).toEqual(["192x192", "512x512"]);
+  for (const icon of m.icons) {
+    const r = await request.get(icon.src);
+    expect(r.status(), icon.src).toBe(200);
+    expect(r.headers()["content-type"]).toBe("image/png");
+  }
+  for (const [path, type] of [["/sw.js", "javascript"], ["/offline.html", "text/html"]]) {
+    const r = await request.get(path);
+    expect(r.status(), path).toBe(200);
+    expect(r.headers()["content-type"]).toContain(type);
+  }
+
+  await page.goto("/");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", /manifest\.webmanifest/);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "Paper Trade");
+  await expect(page.getByText("Can I install it on my phone?")).toBeVisible();
+  // Chrome's own verdict on whether the page can be installed.
+  const cdp = await page.context().newCDPSession(page);
+  await expect
+    .poll(async () => ((await cdp.send("Page.getInstallabilityErrors")) as { installabilityErrors: { errorId: string }[] }).installabilityErrors.map((e) => e.errorId))
+    .toEqual([]);
+});
+
 test("sign-in and sign-up are kept out of search results", async ({ page }) => {
   for (const path of ["/sign-in", "/sign-up"]) {
     await page.goto(path);

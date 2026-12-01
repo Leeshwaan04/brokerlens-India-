@@ -10,6 +10,7 @@ import { inr, shortDate, signedInr, signedPct, pnlTone } from "@/lib/format";
 import { PendingOrders } from "@/components/PendingOrders";
 import { ReadinessCard } from "@/components/ReadinessCard";
 import { CostInsightCard } from "@/components/CostInsightCard";
+import { InstallAppCard } from "@/components/AppInstall";
 import { buttonClass, Card, CardTitle, cx, Notice, PageHeader, Stat } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -66,6 +67,8 @@ export default async function DashboardPage() {
           </Notice>
         </div>
       )}
+
+      <InstallAppCard />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <Stat
