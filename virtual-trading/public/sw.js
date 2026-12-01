@@ -9,16 +9,23 @@
 // To retire it, replace this file with one that calls
 // self.registration.unregister() in "activate" and deploy.
 
-const CACHE = "offline-v1";
+const CACHE = "offline-v2";
 const OFFLINE_URL = "/offline.html";
-const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png"];
+const ICON_URL = "/icons/icon-192.png";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: "reload" }))))
-      .then(() => self.skipWaiting()),
+    (async () => {
+      const cache = await caches.open(CACHE);
+      // Cloudflare's static hosting redirects /offline.html to /offline. A
+      // response that went through a redirect cannot answer a page load, so
+      // a fresh copy of the page is stored instead of the fetched response.
+      const page = await fetch(new Request(OFFLINE_URL, { cache: "reload" }));
+      if (!page.ok) throw new Error(`offline page ${page.status}`);
+      await cache.put(OFFLINE_URL, new Response(await page.blob(), { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }));
+      await cache.add(new Request(ICON_URL, { cache: "reload" }));
+      await self.skipWaiting();
+    })(),
   );
 });
 
@@ -49,7 +56,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   // The offline screen's own icon; everything else goes straight to the network.
-  if (request.method === "GET" && new URL(request.url).pathname === "/icons/icon-192.png") {
+  if (request.method === "GET" && new URL(request.url).pathname === ICON_URL) {
     event.respondWith(fetch(request).catch(async () => (await caches.match(request)) ?? Response.error()));
   }
 });
