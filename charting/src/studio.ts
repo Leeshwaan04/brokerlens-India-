@@ -44,12 +44,22 @@ export interface StudioOptions {
    * but not active: listed, locked, with a link to upgradeUrl.
    */
   plus?: { active: boolean; upgradeUrl: string; module: PlusModule };
+  /**
+   * A saved layout (an object from StudioHandle.layout()) to open with instead
+   * of this device's saved settings. It is checked like saved settings and
+   * becomes this device's settings.
+   */
+  layout?: unknown;
 }
 
 export interface StudioHandle {
   destroy(): void;
   setTimeframe(tf: Timeframe): Promise<void>;
+  /** The current settings (chart type, scale, indicators, timeframe, Plus indicators) as plain data, for saving as a layout. */
+  layout(): Record<string, unknown>;
 }
+
+const INERT: StudioHandle = { destroy() {}, setTimeframe: async () => {}, layout: () => ({}) };
 
 // ------------------------------------------------------------------ settings
 
@@ -119,18 +129,24 @@ function writeJson(key: string, value: unknown) {
 
 function loadPrefs(prefix: string): Prefs {
   // v1 (the old stock chart) used the same field names; read it once as a fallback.
-  const saved = readJson(`${prefix}_prefs_${PREFS_VERSION}`) ?? readJson(`${prefix}_prefs_v1`) ?? {};
-  const ind = (saved.indicators ?? {}) as Record<string, unknown>;
+  return parsePrefs(readJson(`${prefix}_prefs_${PREFS_VERSION}`) ?? readJson(`${prefix}_prefs_v1`) ?? {});
+}
+
+/** Settings from saved data, with anything missing or unknown put back to the default. */
+export function parsePrefs(raw: unknown): Prefs {
+  const saved = (raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}) as Record<string, unknown>;
+  const ind = (saved.indicators && typeof saved.indicators === "object" ? saved.indicators : {}) as Record<string, unknown>;
   const type = CHART_TYPES.some((t) => t.id === saved.chartType) ? (saved.chartType as ChartType) : "candles";
   const tf = (["D", "W", "M"] as Timeframe[]).includes(saved.timeframe as Timeframe) ? (saved.timeframe as Timeframe) : "D";
   return {
     chartType: type,
-    logScale: Boolean(saved.logScale),
-    magnet: Boolean(saved.magnet),
+    // Only a real true turns something on (settings were always saved as booleans).
+    logScale: saved.logScale === true,
+    magnet: saved.magnet === true,
     timeframe: tf,
     indicators: {
-      sma: Boolean(ind.sma), ema20: Boolean(ind.ema20), ema: Boolean(ind.ema), bb: Boolean(ind.bb), rsi: Boolean(ind.rsi),
-      zones: Boolean(ind.zones), vol: typeof ind.vol === "boolean" ? ind.vol : true,
+      sma: ind.sma === true, ema20: ind.ema20 === true, ema: ind.ema === true, bb: ind.bb === true, rsi: ind.rsi === true,
+      zones: ind.zones === true, vol: ind.vol !== false,
     },
     plus: saved.plus,
   };
@@ -185,21 +201,21 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
 
   if (!LWC) {
     message("The chart library failed to load.");
-    return { destroy() {}, setTimeframe: async () => {} };
+    return INERT;
   }
   let daily: Bar[];
   try {
     daily = await adapter.loadDaily();
   } catch {
     message("Price history is not available for this instrument yet.");
-    return { destroy() {}, setTimeframe: async () => {} };
+    return INERT;
   }
   if (daily.length < 2) {
     message("Not enough price history yet.");
-    return { destroy() {}, setTimeframe: async () => {} };
+    return INERT;
   }
 
-  const prefs = loadPrefs(prefix);
+  const prefs = opts.layout !== undefined ? parsePrefs(opts.layout) : loadPrefs(prefix);
   const intradayCache = new Map<Timeframe, Bar[]>();
   let tf: Timeframe = prefs.timeframe;
   let rangeId = DEFAULT_RANGE[tf] ?? "6M";
@@ -209,11 +225,11 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
   let timeIndex = new Map<string | number, number>();
   const disposers: (() => void)[] = [];
 
-  const savePrefsNow = () =>
-    writeJson(`${prefix}_prefs_${PREFS_VERSION}`, {
-      chartType: prefs.chartType, logScale: prefs.logScale, magnet: prefs.magnet, indicators: prefs.indicators,
-      timeframe: isIntraday(tf) ? "D" : tf, plus: prefs.plus,
-    });
+  const snapshot = () => ({
+    chartType: prefs.chartType, logScale: prefs.logScale, magnet: prefs.magnet, indicators: { ...prefs.indicators },
+    timeframe: isIntraday(tf) ? "D" : tf, plus: prefs.plus,
+  });
+  const savePrefsNow = () => writeJson(`${prefix}_prefs_${PREFS_VERSION}`, snapshot());
 
   // ---- chart
   const canvasWrap = el("div", "blc-canvas");
@@ -254,6 +270,8 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
   const plusMod = opts.plus?.module ?? null;
   const plusPrefs = plusMod ? plusMod.parsePlusPrefs(prefs.plus) : null;
   if (plusPrefs) prefs.plus = plusPrefs;
+  // An opened layout becomes this device's settings.
+  if (opts.layout !== undefined) savePrefsNow();
   const plusCtl: PlusController = plusMod && plusPrefs ? plusMod.createPlusController(
     {
       chart, LWC,
@@ -696,16 +714,23 @@ export async function mountStudio(host: HTMLElement, opts: StudioOptions): Promi
       host.classList.remove("blc", "blc-expanded");
     },
     setTimeframe: switchTimeframe,
+    layout: () => JSON.parse(JSON.stringify(snapshot())) as Record<string, unknown>,
   };
 }
 
 // ------------------------------------------------------------- adapters
 
-/** The paper app's /api/history/<symbol>: columnar, adjusted, capped at the practice date. */
+/**
+ * The paper app's /api/history/<symbol>: columnar, adjusted, capped at the
+ * practice date. A successful load is kept, so reopening the chart with the
+ * same adapter (to open a saved layout) does not fetch again.
+ */
 export function columnsAdapter(symbol: string, url: string): DataAdapter {
+  let loaded: Bar[] | null = null;
   const adapter: DataAdapter = {
     symbol,
     async loadDaily() {
+      if (loaded) return loaded.map((b) => ({ ...b }));
       const res = await fetch(url, { credentials: "same-origin" });
       if (!res.ok) throw new Error(`history ${res.status}`);
       const cols = (await res.json()) as DailyColumns;
@@ -715,7 +740,8 @@ export function columnsAdapter(symbol: string, url: string): DataAdapter {
         (dates.length
           ? ` Large one-day falls on ${dates.slice(0, 4).join(", ")}${dates.length > 4 ? ` and ${dates.length - 4} more` : ""} were not adjusted: each may be a smaller bonus issue or a real market move.`
           : "");
-      return barsFromColumns(cols);
+      loaded = barsFromColumns(cols);
+      return loaded.map((b) => ({ ...b }));
     },
   };
   return adapter;

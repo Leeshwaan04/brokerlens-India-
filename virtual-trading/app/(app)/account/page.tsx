@@ -69,7 +69,7 @@ export default async function AccountPage() {
             <CardTitle>Start over</CardTitle>
             <p className="mb-4 text-sm text-muted">
               Clears your holdings, orders and history and restores {inr(Number(current.account.startingBalance))} of virtual
-              cash. Your practice broker and watchlist stay. This cannot be undone.
+              cash. Your practice broker, watchlist and saved chart layouts stay. This cannot be undone.
             </p>
             <ConfirmForm action={resetPortfolioAction} word="RESET" buttonLabel="Reset portfolio" />
           </Card>

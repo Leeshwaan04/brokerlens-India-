@@ -362,6 +362,7 @@ export const EVENT_NAMES = [
   "checkout_started",
   "payment_succeeded",
   "payment_failed",
+  "chart_layout_saved",
 ] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
 
@@ -423,3 +424,28 @@ export const webhookEvents = pgTable("webhook_events", {
   source: text("source").notNull(),
   receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// Plus: a chart set-up saved under a name (chart type, indicators and their
+// settings, timeframe), so it can be opened on any device. prefs is the chart
+// engine's own settings object, cleaned by lib/chart-layouts.ts before it is
+// stored and cleaned again by the engine when it is applied. name_key is the
+// lower-cased name, so "Swing" and "swing" are the same layout. Deleted with
+// the account (lib/account-admin.ts).
+export const chartLayouts = pgTable(
+  "chart_layouts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id),
+    name: text("name").notNull(),
+    nameKey: text("name_key").notNull(),
+    prefs: jsonb("prefs").$type<Record<string, unknown>>().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("chart_layouts_user_name_idx").on(t.userId, t.nameKey),
+    check("chart_layouts_name_length", sql`char_length(${t.name}) BETWEEN 1 AND 40`),
+  ],
+);

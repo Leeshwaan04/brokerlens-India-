@@ -168,6 +168,76 @@ test("the Plus indicators work during the trial and lock when it ends", async ()
   await expect(studio.getByRole("group", { name: "Indicators" }).getByRole("button", { name: "Bollinger" })).toBeEnabled();
 });
 
+test("Plus chart layouts are saved by name, open on another device, and lock when Plus ends", async ({ browser }) => {
+  await sql(`update users set plus_until = now() + interval '7 days' where id = $1`, [E2E_USER]);
+  await page.goto("/trade?symbol=RELIANCE");
+  const studio = page.locator('[data-testid="chart-studio"]');
+  await expect(studio.locator(".blc-canvas canvas").first()).toBeVisible({ timeout: 15_000 });
+  const bar = page.getByTestId("chart-layouts");
+  const picker = bar.getByLabel("Layout", { exact: true });
+  await expect(picker.locator("option")).toHaveText(["No saved layouts yet"]);
+
+  // This device still has the seven Plus indicators from the test above; add a chart type and save it all.
+  await studio.getByRole("button", { name: "Line", exact: true }).click();
+  await bar.getByRole("button", { name: "Save layout" }).click();
+  await bar.getByLabel("Layout name").fill("  Swing   set-up ");
+  await bar.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(bar.getByText('Saved "Swing set-up".')).toBeVisible();
+  await expect(picker.locator("option:checked")).toHaveText("Swing set-up");
+
+  // Another device: nothing saved in its browser, so it starts on the plain chart, then opens the layout.
+  const other = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  const p2 = await other.newPage();
+  const errors2: string[] = [];
+  p2.on("pageerror", (e) => errors2.push(e.message));
+  await p2.goto("/trade?symbol=TCS");
+  const studio2 = p2.locator('[data-testid="chart-studio"]');
+  await expect(studio2.locator(".blc-canvas canvas").first()).toBeVisible({ timeout: 15_000 });
+  await expect(studio2.getByRole("button", { name: "Candles", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(studio2.getByRole("button", { name: /More indicators/ })).toHaveText(/More indicators(?! \()/);
+  const bar2 = p2.getByTestId("chart-layouts");
+  await bar2.getByLabel("Layout", { exact: true }).selectOption({ label: "Swing set-up" });
+  await expect(bar2.getByText('Opened "Swing set-up".')).toBeVisible();
+  await expect(studio2.getByRole("button", { name: "Line", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(studio2.getByRole("button", { name: /More indicators \(7\)/ })).toBeVisible();
+  await studio2.getByRole("button", { name: /More indicators/ }).click();
+  await expect(studio2.getByRole("spinbutton", { name: "Fast" })).toHaveValue("8");
+  // An opened layout becomes that device's chart.
+  await p2.reload();
+  await expect(studio2.locator(".blc-canvas canvas").first()).toBeVisible({ timeout: 15_000 });
+  await expect(studio2.getByRole("button", { name: "Line", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  // The same name in another case replaces it; a second name adds one; deleting asks first.
+  await studio2.getByRole("button", { name: "Area", exact: true }).click();
+  await bar2.getByRole("button", { name: "Save layout" }).click();
+  await bar2.getByLabel("Layout name").fill("SWING SET-UP");
+  await bar2.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(bar2.getByText('Updated "SWING SET-UP".')).toBeVisible();
+  await bar2.getByRole("button", { name: "Save layout" }).click();
+  await bar2.getByLabel("Layout name").fill("Weekly");
+  await bar2.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(bar2.getByLabel("Layout", { exact: true }).locator("option")).toHaveText(["Open a saved layout", "SWING SET-UP", "Weekly"]);
+  await bar2.getByLabel("Layout", { exact: true }).selectOption({ label: "SWING SET-UP" });
+  await bar2.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(bar2.getByText(/Delete .SWING SET-UP.\? This cannot be undone\./)).toBeVisible();
+  await bar2.getByRole("button", { name: "Delete layout" }).click();
+  await expect(bar2.getByText("Layout deleted.")).toBeVisible();
+  await expect(bar2.getByLabel("Layout", { exact: true }).locator("option")).toHaveText(["Open a saved layout", "Weekly"]);
+  expect(errors2).toEqual([]);
+  await other.close();
+
+  // When Plus ends, saving and opening lock; what was saved is kept.
+  await sql(`update users set plus_until = now() - interval '1 minute' where id = $1`, [E2E_USER]);
+  await page.reload();
+  await expect(studio.locator(".blc-canvas canvas").first()).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId("chart-layouts")).toHaveCount(0);
+  const locked = page.getByTestId("chart-layouts-locked");
+  await expect(locked).toContainText("Your saved layout is kept.");
+  await expect(locked.getByRole("link", { name: "See what Plus includes" })).toHaveAttribute("href", "/plus?from=layouts");
+  const [{ n }] = await sql<{ n: number }>(`select count(*)::int n from chart_layouts where user_id = $1`, [E2E_USER]);
+  expect(n).toBe(1);
+});
+
 test("the history API needs a session and refuses bad symbols", async ({ request }) => {
   const ok = await request.get("/api/history/RELIANCE");
   expect(ok.status()).toBe(200);
@@ -314,4 +384,5 @@ test("deleting the account removes the user and everything tied to them", async 
   await form.getByRole("button", { name: "Delete my account" }).click();
   await expect.poll(async () => (await sql(`select 1 from users where id = $1`, [E2E_USER])).length).toBe(0);
   expect(await sql(`select 1 from virtual_accounts where user_id = $1`, [E2E_USER])).toHaveLength(0);
+  expect(await sql(`select 1 from chart_layouts where user_id = $1`, [E2E_USER])).toHaveLength(0);
 });

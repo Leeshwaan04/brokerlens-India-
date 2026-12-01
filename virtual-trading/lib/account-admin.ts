@@ -3,6 +3,7 @@
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { getDb } from "./db";
 import {
+  chartLayouts,
   ctaClicks,
   events,
   holdings,
@@ -58,6 +59,7 @@ export async function deleteUserData(userId: string): Promise<boolean> {
     // were never paid are not tax records and go.
     await tx.delete(payments).where(and(eq(payments.userId, userId), ne(payments.status, "paid")));
     await tx.update(payments).set({ userId: null }).where(eq(payments.userId, userId));
+    await tx.delete(chartLayouts).where(eq(chartLayouts.userId, userId));
     const deleted = await tx.delete(users).where(eq(users.id, userId)).returning({ id: users.id });
     return deleted.length > 0 || ids.length > 0;
   });

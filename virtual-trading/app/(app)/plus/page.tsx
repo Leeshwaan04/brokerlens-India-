@@ -28,7 +28,7 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
   const cfg = dodo ?? (dodoCfg ? null : razorpayConfig());
   const { from, payment_id: returnedPayment, status: returnedStatus } = await searchParams;
   const accountId = current.account.id;
-  const source = from === "statement" || from === "chart" ? from : "direct";
+  const source = from === "statement" || from === "chart" || from === "layouts" ? from : "direct";
   after(() => track("plus_viewed", { active, trial, from: source }, accountId));
 
   return (
@@ -54,6 +54,12 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
       {from === "chart" && !active && (
         <div className="mb-6">
           <Notice tone="info">The extra chart indicators are part of Plus. The chart itself, and its other indicators, stay free.</Notice>
+        </div>
+      )}
+
+      {from === "layouts" && !active && (
+        <div className="mb-6">
+          <Notice tone="info">Saving chart layouts is part of Plus. Layouts you saved before are kept and come back with Plus.</Notice>
         </div>
       )}
 
@@ -88,6 +94,10 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
               <span className="text-ink">More chart indicators, with your own settings.</span> MACD, Stochastic, ADX and DMI, ATR,
               Supertrend, Ichimoku cloud, on-balance volume, money flow index, a rolling VWAP worked out from daily prices, pivot
               points and Fibonacci retracement, on the chart of every stock you can practise with.
+            </li>
+            <li>
+              <span className="text-ink">Saved chart layouts.</span> Keep up to 10 chart set-ups (chart type, timeframe, and
+              indicators with their settings) under names of your own, and open them on any device you sign in on.
             </li>
             <li>
               <span className="text-ink">Your full practice statement.</span> Every order with its fill, each charge and tax

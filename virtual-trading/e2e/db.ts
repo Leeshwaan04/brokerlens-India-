@@ -26,6 +26,7 @@ export async function purgeE2eUser() {
     `delete from orders where account_id in (select id from virtual_accounts where user_id = $1)`,
     `delete from virtual_accounts where user_id = $1`,
     `delete from payments where user_id = $1`,
+    `delete from chart_layouts where user_id = $1`,
     `delete from users where id = $1`,
   ];
   for (const s of steps) await sql(s, [E2E_USER]);

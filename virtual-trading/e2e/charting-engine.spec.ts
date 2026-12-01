@@ -122,3 +122,64 @@ test("every Plus indicator draws at once on daily, weekly and monthly bars; with
   await host.getByRole("group", { name: "Time range" }).getByRole("button", { name: "All" }).click();
   expect(errors).toEqual([]);
 });
+
+test("a layout taken from one chart opens the same set-up in another", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("about:blank");
+  await page.setContent(`<!doctype html><body style="width:1000px"><div id="a"></div><div id="b"></div></body>`);
+  await page.addScriptTag({ path: path.join(pub, "lightweight-charts.js") });
+  await page.addScriptTag({ path: path.join(pub, "engine.js") });
+  await page.addScriptTag({ path: path.join(pub, "plus.js") });
+
+  await page.evaluate(async () => {
+    const w = window as unknown as { BrokerLensCharting: any; BrokerLensChartingPlus: any; handleA: any };
+    const bars: any[] = [];
+    for (let i = 0; i < 300; i++) {
+      const p = 200 + Math.sin(i / 7) * 20 + i * 0.1;
+      bars.push({ t: Date.UTC(2025, 0, 1) / 1000 + i * 86400 - 19800, o: p - 1, h: p + 2, l: p - 2, c: p, v: 1000 + i });
+    }
+    (window as any).bars = bars;
+    w.handleA = await w.BrokerLensCharting.mountStudio(document.getElementById("a")!, {
+      adapter: { symbol: "A", loadDaily: async () => bars },
+      storagePrefix: "t_layout_a",
+      plus: { active: true, upgradeUrl: "/plus", module: w.BrokerLensChartingPlus },
+    });
+  });
+
+  const a = page.locator("#a");
+  await a.getByRole("button", { name: "Line", exact: true }).click();
+  await a.getByRole("button", { name: "Log", exact: true }).click();
+  await a.getByRole("button", { name: "RSI 14", exact: true }).click();
+  await a.getByRole("group", { name: "Timeframe" }).getByRole("button", { name: "1W", exact: true }).click();
+  await a.getByRole("button", { name: /More indicators/ }).click();
+  await a.getByRole("checkbox", { name: "MACD" }).check();
+  await a.getByLabel("Fast").first().fill("8");
+  await a.getByLabel("Fast").first().press("Enter");
+  await a.getByLabel("Fast").first().blur();
+
+  const layout = await page.evaluate(() => (window as any).handleA.layout());
+  expect(layout).toMatchObject({ chartType: "line", logScale: true, timeframe: "W", indicators: { rsi: true, vol: true } });
+  expect(layout.plus.macd).toEqual({ on: true, p: { fast: 8, slow: 26, signal: 9 } });
+
+  // A second chart opened with that layout, plus one unknown field and one bad value that must be ignored.
+  await page.evaluate(async (l) => {
+    const w = window as unknown as { BrokerLensCharting: any; BrokerLensChartingPlus: any };
+    await w.BrokerLensCharting.mountStudio(document.getElementById("b")!, {
+      adapter: { symbol: "B", loadDaily: async () => (window as any).bars },
+      storagePrefix: "t_layout_b",
+      plus: { active: true, upgradeUrl: "/plus", module: w.BrokerLensChartingPlus },
+      layout: { ...l, magnet: "yes", extra: { nested: true } },
+    });
+  }, layout);
+  const b = page.locator("#b");
+  await expect(b.getByRole("button", { name: "Line", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(b.getByRole("button", { name: "Log", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(b.getByRole("button", { name: "Magnet", exact: true })).toHaveAttribute("aria-pressed", "false");
+  await expect(b.getByRole("button", { name: "RSI 14", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(b.getByRole("group", { name: "Timeframe" }).getByRole("button", { name: "1W", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(b.getByRole("button", { name: /More indicators \(1\)/ })).toBeVisible();
+  await b.getByRole("button", { name: /More indicators/ }).click();
+  await expect(b.getByLabel("Fast").first()).toHaveValue("8");
+  expect(errors).toEqual([]);
+});

@@ -6,6 +6,7 @@ import { and, asc, desc, eq, inArray, lte } from "drizzle-orm";
 import { getCurrentAccount } from "@/lib/auth";
 import { getAccountSummary } from "@/lib/account-summary";
 import { getPlusStatus } from "@/lib/billing";
+import { listChartLayouts } from "@/lib/chart-layouts";
 import { getDb } from "@/lib/db";
 import { dailyPrices, marketHolidays, stockUniverse, watchlistItems } from "@/lib/schema";
 import { closesWithChange } from "@/lib/prices";
@@ -54,7 +55,7 @@ export default async function TradePage({
   const symbol = rawSymbol?.trim().toUpperCase().slice(0, 20);
   const db = getDb();
 
-  const [stockRows, popularRows, holidayRows, rankable, watchRows, plus] = await Promise.all([
+  const [stockRows, popularRows, holidayRows, rankable, watchRows, plus, layouts] = await Promise.all([
     symbol ? db.select().from(stockUniverse).where(eq(stockUniverse.symbol, symbol)).limit(1) : Promise.resolve([]),
     db
       .select({ symbol: stockUniverse.symbol, name: stockUniverse.name })
@@ -69,6 +70,13 @@ export default async function TradePage({
       .where(eq(watchlistItems.accountId, current.account.id))
       .orderBy(asc(watchlistItems.addedAt)),
     getPlusStatus(current.userId),
+    // Saved layouts are an extra: if they cannot be read, the chart and the order window still load.
+    symbol
+      ? listChartLayouts(current.userId).catch((err) => {
+          console.error("listChartLayouts failed", err);
+          return [];
+        })
+      : Promise.resolve([]),
   ]);
   const stock = stockRows[0];
   const popular = POPULAR.map((s) => popularRows.find((r) => r.symbol === s)).filter((r) => r !== undefined);
@@ -266,7 +274,7 @@ export default async function TradePage({
 
               {history.length > 1 && (
                 <div className="mt-4 border-t border-line pt-4">
-                  <ChartStudio symbol={stock.symbol} plusActive={plus.active} fallback={<PriceChart points={history} symbol={stock.symbol} />} />
+                  <ChartStudio key={stock.symbol} symbol={stock.symbol} plusActive={plus.active} layouts={layouts} fallback={<PriceChart points={history} symbol={stock.symbol} />} />
                 </div>
               )}
 

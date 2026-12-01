@@ -41,7 +41,7 @@ export default async function PrivacyPage() {
               </li>
               <li>
                 <span className="text-ink">Your practice activity.</span> The broker you practise with, your virtual cash
-                balance, virtual orders, holdings, the stocks on your watchlist and the daily value of your virtual portfolio. None of it is real money or
+                balance, virtual orders, holdings, the stocks on your watchlist, any chart layouts you save, and the daily value of your virtual portfolio. None of it is real money or
                 a real position.
               </li>
               <li>
