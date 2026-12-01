@@ -70,7 +70,8 @@ jobs:
 
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # A push to main, or "Run workflow" on main from the Actions tab.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     concurrency:
       group: virtual-trading-deploy
@@ -79,6 +80,13 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 60b50388dc161e3a172c8a5fc35ba3a9
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+      # NEXT_PUBLIC_* values are inlined at build time, so the build needs the
+      # same public values as the worker's vars in wrangler.jsonc. Without the
+      # two sign-in paths, signed-out visitors would be sent to Clerk's hosted
+      # pages instead of the app's own.
+      NEXT_PUBLIC_APP_URL: https://paper.brokerlens.in
+      NEXT_PUBLIC_CLERK_SIGN_IN_URL: /sign-in
+      NEXT_PUBLIC_CLERK_SIGN_UP_URL: /sign-up
     steps:
       - name: Skip until Cloudflare is configured
         if: env.CLOUDFLARE_API_TOKEN == ''
@@ -104,6 +112,14 @@ jobs:
             echo "::error::Set the NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY repository variable (Clerk production publishable key) before deploying."
             exit 1
           fi
+          # Each build-time value must match the worker's var of the same name.
+          for name in NEXT_PUBLIC_APP_URL NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY NEXT_PUBLIC_CLERK_SIGN_IN_URL NEXT_PUBLIC_CLERK_SIGN_UP_URL; do
+            want=$(grep -E "^\s*\"$name\":" wrangler.jsonc | sed -E 's/.*: *"([^"]*)".*/\1/')
+            if [ "${!name}" != "$want" ]; then
+              echo "::error::$name at build time does not match wrangler.jsonc."
+              exit 1
+            fi
+          done
 
       - name: Install dependencies
         if: env.CLOUDFLARE_API_TOKEN != ''
