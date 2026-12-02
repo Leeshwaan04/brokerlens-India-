@@ -877,7 +877,7 @@ def render_trade_cost_page(broker_id: str, stock_sym: str, stock_name: str, isin
 
 <div class="row-between" style="align-items:flex-start;flex-wrap:wrap;gap:16px;margin-top:10px">
   <div>
-    <div class="pill-tag accent" style="margin-bottom:8px"><span>✦</span> Primary-Disclosed Fee Matrix</div>
+    <div class="pill-tag accent" style="margin-bottom:8px"><span class="pill-dot" aria-hidden="true"></span> Primary-Disclosed Fee Matrix</div>
     <h1 style="margin:0 0 4px 0">Indicative {brand} Charges for {stock_name}</h1>
     <p class="muted" style="margin:0">NSE: <strong>{stock_sym}</strong> &middot; Last Close: <strong>&#8377;{price:,.2f}</strong> &middot; Sector: {sector or 'Diversified'}</p>
   </div>

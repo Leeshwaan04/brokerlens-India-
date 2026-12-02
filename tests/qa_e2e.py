@@ -2727,6 +2727,29 @@ def test_instrument_pages():
           "/stock/:symbol/share-price-target-:year" in sources
           and "/stock/:symbol/share-price-target-:year/" in sources)
 
+    # Zero emojis / pictographs / variation selectors across source and UI files
+    emoji_re = re.compile(
+        "[\U0001F000-\U0001FAFF\uFE0F\u26A1\u2713\u2726\u2691\u2605\u2606]+|"
+        r"&#(?:12[789]\d{2}|x1[fF][0-9a-fA-F]+|10003|10022|9873);"
+    )
+    emoji_hits = []
+    for sub in ("pipeline", os.path.join("site", "assets", "js"), os.path.join("site", "assets", "css"),
+                os.path.join("virtual-trading", "app"), os.path.join("virtual-trading", "components")):
+        base = os.path.join(ROOT, sub)
+        if not os.path.exists(base):
+            continue
+        for dp, dns, fns in os.walk(base):
+            dns[:] = [d for d in dns if d not in ("__pycache__", "node_modules", ".next", "vendor")]
+            for fn in fns:
+                if not fn.endswith((".py", ".js", ".ts", ".tsx", ".css")):
+                    continue
+                fp = os.path.join(dp, fn)
+                txt = open(fp, encoding="utf-8").read()
+                m = emoji_re.findall(txt)
+                if m:
+                    emoji_hits.append("%s: %s" % (os.path.relpath(fp, ROOT), m[:3]))
+    check("no emojis or decorative pictographs in source or UI assets", not emoji_hits, str(emoji_hits[:5]))
+
 
 def main():
     ap = argparse.ArgumentParser()

@@ -1720,10 +1720,10 @@ def _broker_badge_html(b):
         out.append('<span class="badge badge-verified">Claimed</span>')
     if b.get("verified"):
         out.append('<span class="badge badge-verified" title="Legal entity and SEBI registration matched to '
-                    'the SEBI register">SEBI &#10003;</span>')
+                    'the SEBI register"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="margin-right:3px;vertical-align:-1px" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>SEBI Verified</span>')
     if b.get("flagged"):
         out.append('<span class="badge badge-warn" title="Named in an exchange circular or on the SEBI '
-                    'defaulter list">&#9873; Flagged</span>')
+                    'defaulter list"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin-right:3px;vertical-align:-1px" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Flagged</span>')
     return " ".join(out)
 
 
@@ -1932,7 +1932,7 @@ def _broker_facts_html(b, built=None, reg_to_registry_slug=None, valid_pairs=Non
     flag_html = ""
     if flags.get("defaulter"):
         flag_html = (
-            '<div class="banner" style="margin-top:16px"><span>&#9873;</span><div>'
+            '<div class="banner" style="margin-top:16px"><span style="display:inline-flex;align-items:center;color:var(--warn)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div>'
             '<strong>This entity appears on SEBI\'s defaulter / expelled broker list.</strong> '
             'Matched names: %s. Verify directly with SEBI before proceeding.</div></div>'
             % _esc("; ".join(flags.get("defaulter_names") or []))
@@ -8000,7 +8000,7 @@ def _prerender_home(overview):
     html = (
         '<section class="pitch" style="margin-top:16px">'
         '%s'
-        '<div class="pill-tag accent" style="margin-bottom:12px"><span>✦</span> Verified Regulatory &amp; Market Intelligence</div>'
+        '<div class="pill-tag accent" style="margin-bottom:12px"><span class="pill-dot" aria-hidden="true"></span> Verified Regulatory &amp; Market Intelligence</div>'
         '<h1 style="max-width:24ch">Every Indian stock broker, measured the same way.</h1>'
         '<p class="muted" style="max-width:64ch;margin-top:12px">%d brokers tracked in depth and %s '
         'SEBI-registered entities on file. %s</p>'
@@ -8255,7 +8255,7 @@ def _prerender_home(overview):
         '<div class="row-between" style="align-items:center;flex-wrap:wrap;gap:18px">'
         '<div style="max-width:68ch">'
         '<div class="row-wrap" style="gap:8px;align-items:center;margin-bottom:6px">'
-        '<span class="badge badge-verified" style="font-size:12px;padding:3px 10px">&#10022; SEBI Register Primary Sourced</span>'
+        '<span class="badge badge-verified" style="font-size:12px;padding:3px 10px"><span class="pill-dot" aria-hidden="true"></span> SEBI Register Primary Sourced</span>'
         '<span class="xs muted">Updated daily directly from regulatory circulars</span></div>'
         '<div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">Verify Any Market Intermediary Before You Deposit Funds</div>'
         '<div class="xs muted" style="line-height:1.5">'
@@ -8431,7 +8431,7 @@ def _write_find_broker_page(overview, built=None):
     body += crumb_html
     body += (
         '<div style="margin-top:16px">'
-        '<div class="pill-tag accent" style="margin-bottom:8px"><span>✦</span> Automated Concierge</div>'
+        '<div class="pill-tag accent" style="margin-bottom:8px"><span class="pill-dot" aria-hidden="true"></span> Automated Concierge</div>'
         '<h1 style="margin:0 0 8px 0;font-size:28px">Find Your Ideal Stock Broker</h1>'
         '<p class="muted" style="max-width:68ch;margin:0 0 24px 0">Answer 3 quick questions about your trading style, '
         'capital, and workflow preferences to get an instant, unbiased recommendation based on verified SEBI filings and fee cards.</p>'
@@ -8445,28 +8445,28 @@ def _write_find_broker_page(overview, built=None):
         '      <div class="match-step-dot">3</div>'
         '    </div>'
         '    <div class="matchmaker-header">'
-        '      <div class="pill-tag accent" style="margin-bottom:8px"><span>✦</span> 30-Second Matchmaker</div>'
+        '      <div class="pill-tag accent" style="margin-bottom:8px"><span class="pill-dot" aria-hidden="true"></span> 30-Second Matchmaker</div>'
         '      <h2 style="margin:0 0 6px 0;font-size:22px">What is your primary trading or investment goal?</h2>'
         '      <p class="muted small" style="margin:0">We match broker fee structures and platform strengths to your activity.</p>'
         '    </div>'
         '    <div class="match-grid">'
         '      <div class="match-card" data-val="investing">'
-        '        <div class="match-card-icon">📈</div>'
+        '        <div class="match-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>'
         '        <div class="match-card-title">Long-Term Investing</div>'
         '        <div class="match-card-desc">Buy &amp; hold equity delivery, ETFs, and direct mutual funds without commissions.</div>'
         '      </div>'
         '      <div class="match-card" data-val="fno">'
-        '        <div class="match-card-icon">⚡</div>'
+        '        <div class="match-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>'
         '        <div class="match-card-title">Options &amp; Day Trading</div>'
         '        <div class="match-card-desc">Active Nifty/BankNifty derivatives and intraday with fast charts and flat brokerage.</div>'
         '      </div>'
         '      <div class="match-card" data-val="ipos">'
-        '        <div class="match-card-icon">🚀</div>'
+        '        <div class="match-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16V8"/><path d="M8.5 11.5L12 8l3.5 3.5"/></svg></div>'
         '        <div class="match-card-title">IPOs &amp; Primary Issues</div>'
         '        <div class="match-card-desc">Apply for upcoming mainboard and SME public issues easily via UPI mandate.</div>'
         '      </div>'
         '      <div class="match-card" data-val="bank_3in1">'
-        '        <div class="match-card-icon">🏦</div>'
+        '        <div class="match-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18"/><path d="M5 10v8"/><path d="M9 10v8"/><path d="M15 10v8"/><path d="M19 10v8"/><path d="M2 20h20"/><path d="M12 3L3 8v2h18V8l-9-5z"/></svg></div>'
         '        <div class="match-card-title">3-in-1 Bank Integration</div>'
         '        <div class="match-card-desc">All-in-one seamless savings bank, demat and trading account under one umbrella.</div>'
         '      </div>'
@@ -8531,7 +8531,7 @@ def _write_cms_page(overview, built=None):
         '<div style="margin-top:16px">'
         '<div id="brokerlens-cms-container">'
         '  <div style="text-align:center;padding:48px 20px;color:var(--text-faint)">'
-        '    <div style="font-size:24px;margin-bottom:8px">&#128274;</div>'
+        '    <div class="cms-auth-logo" style="margin-bottom:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>'
         '    <p>Loading BrokerLens CMS Portal&hellip;</p>'
         '  </div>'
         '</div>'

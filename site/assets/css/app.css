@@ -953,7 +953,7 @@ hr.sep { border: none; border-top: 1px solid var(--border); margin: var(--space-
 .tier.hi { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .tier ul { list-style: none; padding: 0; margin: var(--space-3) 0; font-size: var(--fs-sm); flex: 1; }
 .tier li { padding-left: 18px; position: relative; margin-bottom: 6px; }
-.tier li::before { content: "✓"; position: absolute; left: 0; color: var(--up); font-weight: 700; }
+.tier li::before { content: ""; position: absolute; left: 3px; top: 4px; width: 4px; height: 8px; border-right: 2px solid var(--up); border-bottom: 2px solid var(--up); transform: rotate(45deg); }
 .price { font-family: var(--font-mono); font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.03em; }
 
 .ad-slot { border: 1px dashed var(--border-strong); border-radius: var(--radius); padding: var(--space-4); background: var(--bg-sunken); }
@@ -1022,7 +1022,7 @@ hr.sep { border: none; border-top: 1px solid var(--border); margin: var(--space-
   display: flex; flex-direction: column; gap: 6px; flex: 1 0 auto;
 }
 .aff-features li { font-size: 12px; color: var(--text-muted); display: flex; gap: 7px; align-items: flex-start; line-height: 1.35; }
-.aff-features li::before { content: "✓"; color: var(--up); font-weight: 700; flex: none; }
+.aff-features li::before { content: ""; width: 4px; height: 8px; margin-top: 3px; margin-left: 2px; border-right: 2px solid var(--up); border-bottom: 2px solid var(--up); transform: rotate(45deg); flex: none; }
 .aff-cta {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   text-align: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 13.5px;
@@ -2003,8 +2003,35 @@ table.data tr:hover td {
   box-shadow: 0 0 0 1px var(--accent);
 }
 .match-card-icon {
-  font-size: 24px;
-  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  margin-bottom: 12px;
+}
+.pill-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.status-dot.up {
+  background: var(--up);
 }
 .match-card-title {
   font-size: 15px;

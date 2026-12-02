@@ -6,7 +6,7 @@
  */
 
 import { cls, esc, loadOverview, loadTicker, pct } from './store.js?v=b59cf0df04';
-import * as pages from './pages.js?v=d8cb36ddcd';
+import * as pages from './pages.js?v=ddcbdf48f6';
 import { clearRedraws } from './chart.js?v=22460af914';
 import './nav-widgets.js?v=e1e5535bd6';
 import './search.js?v=dcec15f948';

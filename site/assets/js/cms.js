@@ -162,7 +162,7 @@ function renderLogin(container) {
     <div class="cms-auth-wrap">
       <div class="cms-auth-box">
         <div class="cms-auth-header">
-          <div class="cms-auth-logo">🔒</div>
+          <div class="cms-auth-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <h1 style="margin:0 0 6px 0;font-size:22px">BrokerLens CMS Portal</h1>
           <p class="muted small" style="margin:0">Executive Analytics, Search Intelligence &amp; Platform Controls</p>
         </div>
@@ -287,9 +287,9 @@ async function renderDashboard(container) {
       <div class="cms-topbar">
         <div>
           <div class="row-wrap" style="gap:8px;align-items:center;margin-bottom:4px">
-            <span class="pill-tag accent" style="font-size:11px">✦ EXECUTIVE PORTAL</span>
+            <span class="pill-tag accent" style="font-size:11px"><span class="pill-dot" aria-hidden="true"></span> EXECUTIVE PORTAL</span>
             <span class="badge badge-verified" style="font-size:11px">Authenticated Admin</span>
-            <span class="badge badge-up" style="font-size:11px">🟢 GSC Live: sc-domain:brokerlens.in</span>
+            <span class="badge badge-up" style="font-size:11px"><span class="status-dot up" aria-hidden="true"></span>GSC Live: sc-domain:brokerlens.in</span>
           </div>
           <h1 style="margin:0;font-size:24px">Executive Analytics &amp; CMS Dashboard</h1>
           <p class="muted small" style="margin:2px 0 0 0">Verified live Google Search Console traffic, ranking keywords, partner parameters, and platform inventory.</p>

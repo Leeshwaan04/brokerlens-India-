@@ -1820,7 +1820,7 @@ def write_news_suite(ingest_data, site_url="https://www.brokerlens.in"):
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <div class="aff-trust-note">
-                <span style="color:var(--up);font-weight:700">✓</span>
+                <span style="color:var(--up);display:inline-flex;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
                 <span>100% Digital e-KYC in 5 Mins &middot; SEBI Reg: INZ000031633</span>
               </div>
             </div>
@@ -1866,7 +1866,7 @@ def write_news_suite(ingest_data, site_url="https://www.brokerlens.in"):
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <div class="aff-trust-note">
-                <span style="color:var(--up);font-weight:700">&#10003;</span>
+                <span style="color:var(--up);display:inline-flex;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
                 <span>SEBI Reg: INZ000036136 &middot; DP: IN-DP-423-2019</span>
               </div>
             </div>
@@ -1978,7 +1978,7 @@ def write_news_suite(ingest_data, site_url="https://www.brokerlens.in"):
     hub_body += (
         crumb_html
         + '<div class="hero-spotlight">'
-        + '<div class="pill-tag accent" style="margin-bottom:12px"><span>✦</span> Real-Time Intelligence &amp; Research</div>'
+        + '<div class="pill-tag accent" style="margin-bottom:12px"><span class="pill-dot" aria-hidden="true"></span> Real-Time Intelligence &amp; Research</div>'
         + '<h1>Market News, Blogs, IPO Bulletins &amp; Research</h1>'
         + '<p class="lead">Automated, data-backed market wraps, investor educational guides, live IPO bidding updates, and investigative broker research direct from exchange disclosures.</p>'
         + '</div>'

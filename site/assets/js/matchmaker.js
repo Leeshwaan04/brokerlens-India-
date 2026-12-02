@@ -18,6 +18,20 @@ const BROKER_SITES = {
 const SPONSORED_URLS = new Set(Object.values(PARTNER_LINKS));
 const relFor = (url) => (SPONSORED_URLS.has(url) ? "noopener sponsored" : "noopener nofollow");
 
+const ICONS = {
+  investing: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>',
+  fno: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  ipos: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16V8"/><path d="M8.5 11.5L12 8l3.5 3.5"/></svg>',
+  bank_3in1: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18"/><path d="M5 10v8"/><path d="M9 10v8"/><path d="M15 10v8"/><path d="M19 10v8"/><path d="M2 20h20"/><path d="M12 3L3 8v2h18V8l-9-5z"/></svg>',
+  beginner: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M12 10c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z"/><path d="M12 13c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"/></svg>',
+  active: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+  pro: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 22 9 12 22 2 9 12 2"/><path d="M2 9h20"/></svg>',
+  cost: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>',
+  charts: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="4" height="10" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="7" width="4" height="13" rx="1"/></svg>',
+  algo: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  branch: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>',
+};
+
 const QUESTIONS = [
   {
     id: "goal",
@@ -27,25 +41,25 @@ const QUESTIONS = [
     options: [
       {
         value: "investing",
-        icon: "📈",
+        icon: ICONS.investing,
         title: "Long-Term Investing",
         desc: "Buy & hold equity delivery, ETFs, and direct mutual funds without commissions."
       },
       {
         value: "fno",
-        icon: "⚡",
+        icon: ICONS.fno,
         title: "Options & Day Trading",
         desc: "Active Nifty/BankNifty derivatives and intraday with fast charts and flat brokerage."
       },
       {
         value: "ipos",
-        icon: "🚀",
+        icon: ICONS.ipos,
         title: "IPOs & Primary Issues",
         desc: "Apply for upcoming mainboard and SME public issues easily via UPI mandate."
       },
       {
         value: "bank_3in1",
-        icon: "🏦",
+        icon: ICONS.bank_3in1,
         title: "3-in-1 Bank Integration",
         desc: "All-in-one seamless savings bank, demat and trading account under one umbrella."
       }
@@ -59,19 +73,19 @@ const QUESTIONS = [
     options: [
       {
         value: "beginner",
-        icon: "🌱",
+        icon: ICONS.beginner,
         title: "Beginner (< Rs 50,000)",
         desc: "Looking for Rs 0 account opening, zero Demat AMC, and beginner-friendly apps."
       },
       {
         value: "active",
-        icon: "💼",
+        icon: ICONS.active,
         title: "Active Trader (Rs 50k - Rs 5 Lakhs)",
         desc: "Focus on flat Rs 20 fee caps, tight order execution, and zero delivery charges."
       },
       {
         value: "pro",
-        icon: "💎",
+        icon: ICONS.pro,
         title: "High Volume / HNI (> Rs 5 Lakhs)",
         desc: "Demanding high reliability, low complaints, advanced charting, and priority service."
       }
@@ -85,25 +99,25 @@ const QUESTIONS = [
     options: [
       {
         value: "cost",
-        icon: "🏷️",
+        icon: ICONS.cost,
         title: "Lowest Brokerage",
         desc: "Zero delivery brokerage + lowest flat fees on intraday and options."
       },
       {
         value: "charts",
-        icon: "📊",
+        icon: ICONS.charts,
         title: "TradingView Charts & Speed",
         desc: "Direct web charting, instant option chains, and lightning execution."
       },
       {
         value: "algo",
-        icon: "🤖",
+        icon: ICONS.algo,
         title: "Free Algo Trading API",
         desc: "Zero-cost developer APIs for Python and automated strategy webhooks."
       },
       {
         value: "branch",
-        icon: "🏢",
+        icon: ICONS.branch,
         title: "Physical Branch Support",
         desc: "Walk-in branches for physical share conversion, DIS slips, and advisory."
       }
@@ -323,7 +337,7 @@ export function renderMatchmaker(container, options = {}) {
             <div class="match-step-dot ${currentStep >= 2 ? 'active' : ''}">3</div>
           </div>
           <div class="matchmaker-header">
-            <div class="pill-tag accent" style="margin-bottom:8px"><span>✦</span> 30-Second Matchmaker</div>
+            <div class="pill-tag accent" style="margin-bottom:8px"><span class="pill-dot" aria-hidden="true"></span> 30-Second Matchmaker</div>
             <h2 style="margin:0 0 6px 0;font-size:22px">${esc(q.title)}</h2>
             <p class="muted small" style="margin:0">${esc(q.subtitle)}</p>
           </div>
@@ -369,7 +383,7 @@ export function renderMatchmaker(container, options = {}) {
       container.innerHTML = `
         <div class="matchmaker-wrap">
           <div class="row-between" style="align-items:center;margin-bottom:16px">
-            <div class="pill-tag up"><span>✓</span> Recommendation Complete</div>
+            <div class="pill-tag up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Recommendation Complete</div>
             <button class="btn btn-sm btn-outline" id="match-restart-btn">&#x21bb; Start Over</button>
           </div>
           <h2 style="margin:0 0 6px 0;font-size:22px">Your Personalized Broker Match</h2>
@@ -407,7 +421,7 @@ export function renderMatchmaker(container, options = {}) {
           <div class="card" style="margin-top:16px;padding:18px 20px;background:var(--bg)">
             <div class="row-between" style="align-items:center;flex-wrap:wrap;gap:12px">
               <div>
-                <div class="xs muted" style="font-weight:700">🥈 Close Alternative (${r.score}% Match)</div>
+                <div class="xs muted" style="font-weight:700">#2 Close Alternative (${r.score}% Match)</div>
                 <div style="font-size:16px;font-weight:700;margin-top:2px">${esc(r.brand)}</div>
                 <div class="xs muted" style="margin-top:2px">${esc(r.why_brief)}</div>
               </div>

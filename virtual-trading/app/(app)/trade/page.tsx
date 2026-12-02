@@ -237,8 +237,11 @@ export default async function TradePage({
                     <Pill tone="neutral">NSE</Pill>
                     <form action={toggleWatchlistAction}>
                       <input type="hidden" name="symbol" value={stock.symbol} />
-                      <SubmitButton aria-pressed={watching} className={cx(buttonClass("ghost", "sm"), "px-2 py-0.5 text-xs")}>
-                        {watching ? "★ Watching" : "☆ Watch"}
+                      <SubmitButton aria-pressed={watching} className={cx(buttonClass("ghost", "sm"), "inline-flex items-center gap-1 px-2 py-0.5 text-xs")}>
+                        <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M8 1.3l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.82l-4.13 2.17.79-4.59L1.33 6.15l4.61-.67L8 1.3z" fill={watching ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+                        </svg>
+                        <span>{watching ? "Watching" : "Watch"}</span>
                       </SubmitButton>
                     </form>
                   </div>

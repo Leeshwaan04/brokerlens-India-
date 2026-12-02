@@ -12,7 +12,11 @@ function Check({ done }: { done: boolean }) {
         done ? "border-up bg-up text-invert" : "border-line-strong text-transparent",
       )}
     >
-      ✓
+      {done ? (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      ) : null}
     </span>
   );
 }
