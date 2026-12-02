@@ -331,6 +331,29 @@ npx wrangler secret put RAZORPAY_WEBHOOK_SECRET  # a long random string you choo
 Payment records stay in the `payments` table after an account is deleted,
 unlinked from the person, as tax records must be kept.
 
+## 12a-dodo. Taking live payments through Dodo (Owner, then Agent)
+
+Dodo replaced Razorpay (12a above is kept for history). The code is ready for live mode: `DODO_MODE` is `"live"` in `wrangler.jsonc`, checkout hides the discount box and currency picker, a payment is granted only if Dodo reports the configured product once at the plan price in INR, and refunds or lost chargebacks take the pass's days back (once). Anything that needs a person (paid but not granted, a second charge on one checkout, a partial refund, an opened dispute) is listed under "Payment alerts" on `/admin` and logged as `payment_issue`.
+
+Until the owner finishes steps 1 to 4, payments stay off: the code refuses to run with no key, or with a key whose `dodo_live_` / `dodo_test_` prefix disagrees with `DODO_MODE`.
+
+1. **Live mode on Dodo (Owner).** Finish business verification so the account can take live payments. In **live mode**, create two one-time products: "BrokerLens Plus, 1 month" Rs 99 and "BrokerLens Plus, 12 months" Rs 799, currency INR, **tax inclusive** (so the buyer pays exactly the price shown on /plus). Test-mode products do not exist in live mode; copy the two live product ids.
+2. **Live webhook (Owner).** Live mode, Developer, Webhooks: endpoint `https://paper.brokerlens.in/api/webhooks/dodo`, events `payment.succeeded`, `payment.failed`, `refund.succeeded` and every `dispute.*` event. Copy its signing secret.
+3. **Worker secrets (Owner, in your own terminal; never paste keys into chat or files).** From `virtual-trading/`:
+   ```
+   npx wrangler secret put DODO_PAYMENTS_API_KEY       # the live key, starts dodo_live_
+   npx wrangler secret put DODO_PAYMENTS_WEBHOOK_KEY   # the live endpoint's signing secret
+   npx wrangler secret put DODO_PRODUCT_PLUS_MONTH     # live product id, Rs 99
+   npx wrangler secret put DODO_PRODUCT_PLUS_YEAR      # live product id, Rs 799
+   npx wrangler secret delete DODO_ALLOW_TEST_MODE     # only meaningful in test mode
+   ```
+   Keep `DODO_ONLY_USER_IDS` (your own user id) for now: live checkout opens only to you.
+4. **Refund terms published (Owner decision, Agent ships the page).** The /plus page links to them beside the pay buttons.
+5. **Live smoke test (Owner, real money).** Buy the Rs 99 month pass on paper.brokerlens.in. Check: /plus shows the new end date, /admin "Plus payments" shows 1 live paid, Dodo emailed the invoice. Then refund it in Dodo's dashboard and check that /plus loses those 30 days and /admin lists "Refunded (Plus days removed)".
+6. **Open to everyone (Owner says go; either runs it).** `npx wrangler secret delete DODO_ONLY_USER_IDS`. Watch `/admin` "Payment alerts" daily for the first weeks.
+
+Rollback: `npx wrangler secret delete DODO_PAYMENTS_API_KEY` turns payments off at once (existing Plus passes are untouched).
+
 ## 12b. Abuse limits at Cloudflare (Owner, in the dashboard)
 
 The app caps each account at 50 open orders (20 GTT) and 10 checkouts an

@@ -50,6 +50,10 @@
   "vars": {
     // Days the practice market runs behind the real one. Only lower on legal advice.
     "VT_PRICE_LAG_DAYS": "30",
+    // Dodo Payments mode (lib/dodo.ts). Must match DODO_PAYMENTS_API_KEY's
+    // dodo_live_ / dodo_test_ prefix or payments stay off. The key, the webhook
+    // key and the two product ids are worker secrets (wrangler secret put).
+    "DODO_MODE": "live",
     // Canonical URLs, the sitemap and Clerk's authorised origin.
     "NEXT_PUBLIC_APP_URL": "https://paper.brokerlens.in",
     // Clerk production instance "Brokerlens" (secondary application on

@@ -218,6 +218,25 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </Card>
 
         <Card className="mt-6">
+          <CardTitle>Payment alerts and refunds, last {days} days</CardTitle>
+          <p className="mb-3 text-xs text-muted">
+            Anything other than a refund or chargeback here is money that may have been taken without Plus being given, or a
+            second charge on one checkout. Find the payment id in Dodo&apos;s dashboard and refund or grant by hand.
+          </p>
+          <Table
+            head={["When (IST)", "Event", "Reason", "Dodo payment id", "Mode"]}
+            rows={m.paymentAlerts.map((a) => [
+              a.at.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }),
+              a.kind === "payment_issue" ? "Needs action" : a.kind === "payment_refunded" ? "Refunded (Plus days removed)" : "Chargeback",
+              a.reason.replace(/_/g, " ") || "-",
+              a.paymentId || "-",
+              a.mode === "live" ? "Live" : a.mode ? "Test" : "-",
+            ])}
+            empty="No payment alerts in this period."
+          />
+        </Card>
+
+        <Card className="mt-6">
           <CardTitle>Last 14 days</CardTitle>
           <Table
             head={["Day", "Landing views", "Accounts created", "Orders", "Account-opening clicks"]}

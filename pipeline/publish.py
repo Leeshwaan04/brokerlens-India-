@@ -6518,6 +6518,22 @@ def _write_terms_page():
         'one of those links. Account opening happens entirely on the broker\'s own site, under their own terms, '
         'not ours.</p></div>'
 
+        # Linked from paper.brokerlens.in/plus beside the pay buttons (owner's
+        # decision 2 Dec 2026: passes are non-refundable; charges made in error
+        # are always refunded). Keep the id: the link targets it.
+        '<div class="section-title"><h2 id="plus-payments">BrokerLens Plus payments and refunds</h2></div>'
+        '<div class="card"><p class="small muted">BrokerLens Plus, on paper.brokerlens.in, is a prepaid pass: '
+        'Rs 99 for 30 days or Rs 799 for 12 months. It does not renew automatically, so nothing is charged '
+        'again unless you buy another pass. Payments are processed by Dodo Payments, which issues the receipt '
+        'for each payment; your card, UPI or bank details go to them and never reach BrokerLens.</p>'
+        '<p class="small muted" style="margin-top:8px"><strong>Refunds.</strong> Passes are non-refundable once '
+        'bought, including when you stop using Plus before the pass ends. The one exception is a charge made in '
+        'error, such as a second payment for the same checkout, which is refunded in full. If a payment is '
+        'refunded or reversed, the days that pass added are removed from your Plus. The free practice market '
+        'is never affected.</p>'
+        '<p class="small muted" style="margin-top:8px">Payment questions: write to '
+        '<a href="mailto:%s">%s</a> with the payment reference from your receipt.</p></div>'
+
         '<div class="section-title"><h2>Intellectual property</h2></div>'
         '<div class="card"><p class="small muted">The BrokerLens name, logo and site design belong to '
         'BrokerLens. Underlying facts sourced from NSE, BSE, SEBI and AMFI remain the property of those '
@@ -6539,7 +6555,7 @@ def _write_terms_page():
         '<div class="section-title"><h2>Contact</h2></div>'
         '<div class="card"><p class="small muted">Questions about these terms: '
         '<a href="mailto:%s">%s</a>.</p></div>'
-    ) % (_month_html(now_iso()[:7]), CONTACT_EMAIL, CONTACT_EMAIL)
+    ) % (_month_html(now_iso()[:7]), CONTACT_EMAIL, CONTACT_EMAIL, CONTACT_EMAIL, CONTACT_EMAIL)
     body += _REGISTRY_PAGE_FOOT % {"source_note": _source_note(
         "This page states the terms for using BrokerLens.")}
     dest_dir = os.path.join(ROOT, "site", "terms-of-service")

@@ -224,6 +224,12 @@ export async function grantPlus(orderId: string, paymentId: string): Promise<Con
       ? [paid]
       : await tx.select().from(payments).where(eq(payments.razorpayOrderId, orderId)).limit(1);
     if (!row?.userId) return { ok: false, reason: "unknown_order" } as const;
+    // Two different payments confirmed for one order at the same moment: the
+    // first one won the update above. The second is a real extra charge, not
+    // "already granted", so it must be reported (and refunded), not hidden.
+    if (!paid && row.razorpayPaymentId && row.razorpayPaymentId !== paymentId) {
+      return { ok: false, reason: "duplicate_payment" } as const;
+    }
     if (!paid) {
       const [u] = await tx.select({ plusUntil: users.plusUntil }).from(users).where(eq(users.id, row.userId)).limit(1);
       return { ok: true, plusUntil: u?.plusUntil ?? new Date(), alreadyGranted: true } as const;

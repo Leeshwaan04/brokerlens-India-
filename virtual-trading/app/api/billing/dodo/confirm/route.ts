@@ -23,9 +23,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "That payment response was incomplete." }, { status: 400 });
   }
   try {
-    const result = await confirmDodoPayment(cfg, paymentId, { userId });
+    const result = await confirmDodoPayment(cfg, paymentId, { userId, via: "return" });
     if (!result.ok && result.reason === "duplicate_payment") {
-      return NextResponse.json({ error: "This checkout was already paid. The second payment will be refunded." }, { status: 409 });
+      // Recorded as a payment issue for the owner, who refunds it from Dodo's dashboard.
+      return NextResponse.json(
+        { error: "This checkout was already paid, so the second payment has been flagged for a refund. If it has not reached you within 7 days, write to letmeknow@brokerlens.in." },
+        { status: 409 },
+      );
     }
     if (!result.ok && result.reason === "not_paid") {
       // Still processing (UPI can take a moment) or declined: the webhook completes it if it succeeds.
@@ -33,7 +37,10 @@ export async function POST(request: Request) {
     }
     if (!result.ok) {
       await track("payment_failed", { reason: result.reason, mode: cfg.mode, provider: "dodo" });
-      return NextResponse.json({ error: "We could not confirm that payment. If money left your account it will be refunded." }, { status: 400 });
+      return NextResponse.json(
+        { error: `We could not confirm that payment. If money left your account, write to letmeknow@brokerlens.in with reference ${paymentId} and we will sort it out.` },
+        { status: 400 },
+      );
     }
     if (!result.alreadyGranted) await track("payment_succeeded", { mode: cfg.mode, provider: "dodo" });
     return NextResponse.json({ ok: true, plusUntil: result.plusUntil.toISOString() });

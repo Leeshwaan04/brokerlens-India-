@@ -362,6 +362,11 @@ export const EVENT_NAMES = [
   "checkout_started",
   "payment_succeeded",
   "payment_failed",
+  // A payment that needs the owner: paid but not granted, a second payment on
+  // one checkout, a partial refund, an opened dispute (lib/dodo.ts).
+  "payment_issue",
+  "payment_refunded",
+  "payment_disputed",
   "chart_layout_saved",
   "app_installed",
   "app_opened",

@@ -110,9 +110,16 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
             </li>
           </ul>
           <p className="mt-4 text-xs text-faint">
-            A one-time payment for a fixed period, with no automatic renewal. Payments are processed by {dodo ? "Dodo Payments" : "Razorpay"}; your card,
+            A one-time payment for a fixed period, with no automatic renewal. Payments are processed by {dodoCfg ? "Dodo Payments" : "Razorpay"}; your card,
             UPI or bank details go to them and never reach BrokerLens. Plus is for practice and learning, not investment
             advice.
+          </p>
+          <p className="mt-2 text-xs text-faint">
+            Passes are non-refundable once bought; a charge made in error, such as a second payment for one checkout, is
+            refunded in full.{" "}
+            <a href="https://www.brokerlens.in/terms-of-service/#plus-payments" className="text-accent-ink underline underline-offset-2">
+              Payment and refund terms
+            </a>
           </p>
         </Card>
 

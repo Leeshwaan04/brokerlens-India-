@@ -15,10 +15,11 @@
 //
 // Plain fetch and Web Crypto only, so this runs on Node and on Workers.
 
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { getDb } from "./db";
-import { grantPlus, PLANS, safeEqual, type ConfirmResult, type PlanId } from "./billing";
-import { payments } from "./schema";
+import { track } from "./events";
+import { grantPlus, isPlanId, PLANS, safeEqual, type ConfirmResult, type PlanId } from "./billing";
+import { payments, users, webhookEvents } from "./schema";
 
 type Env = Record<string, string | undefined>;
 
@@ -40,7 +41,15 @@ export function dodoConfig(env: Env = process.env): DodoConfig | null {
   const month = env.DODO_PRODUCT_PLUS_MONTH?.trim();
   const year = env.DODO_PRODUCT_PLUS_YEAR?.trim();
   if (!apiKey || !month || !year || !PRODUCT_ID.test(month) || !PRODUCT_ID.test(year)) return null;
-  const mode = apiKey.startsWith("dodo_live_") ? "live" : "test";
+  // DODO_MODE (wrangler.jsonc) states the mode; the key's own prefix
+  // (dodo_live_ / dodo_test_) must agree with it. Keys from before Dodo added
+  // prefixes have none, so for those the declared mode decides, and with
+  // neither the key counts as a test key (off on production, see below).
+  const declared = env.DODO_MODE?.trim().toLowerCase();
+  if (declared && declared !== "live" && declared !== "test") return null;
+  const fromPrefix = apiKey.startsWith("dodo_live_") ? "live" : apiKey.startsWith("dodo_test_") ? "test" : null;
+  if (declared && fromPrefix && declared !== fromPrefix) return null;
+  const mode: "test" | "live" = (declared as "test" | "live" | undefined) ?? fromPrefix ?? "test";
   const only = (env.DODO_ONLY_USER_IDS ?? "")
     .split(",")
     .map((s) => s.trim())
@@ -155,7 +164,15 @@ export async function createDodoCheckout(
       billing_currency: "INR",
       return_url: opts.returnUrl,
       metadata: { order_ref: row.id, plan, product: "brokerlens_plus" },
+      // The page must charge exactly the plan we show: no discount box and no
+      // currency picker (both are on by default). A payment that still differs
+      // is refused at confirmation and reported as an issue.
+      feature_flags: { allow_discount_code: false, allow_currency_selection: false },
     },
+  }).catch(async (err) => {
+    // Never leave a row that looks like a checkout in progress when none started.
+    await db.update(payments).set({ status: "failed" }).where(eq(payments.id, row.id));
+    throw err;
   });
   if (!session.checkout_url || !session.checkout_url.startsWith("https://")) throw new Error("Dodo returned no checkout url");
   return { checkoutUrl: session.checkout_url, label: p.label };
@@ -167,6 +184,32 @@ interface DodoPayment {
   currency?: string;
   total_amount?: number;
   metadata?: Record<string, unknown> | null;
+  product_cart?: { product_id?: string; quantity?: number }[] | null;
+  discounts?: unknown[] | null;
+  discount_id?: string | null;
+}
+
+/**
+ * A payment that needs the owner's attention (paid but not granted, a second
+ * charge on one checkout, a partial refund, a dispute). Written to the events
+ * table, which /admin lists, and to the worker log. Never holds card details,
+ * emails or exact amounts.
+ */
+export async function recordPaymentIssue(
+  reason: string,
+  details: { mode: string; paymentId?: string; orderRef?: string; plan?: string; via?: string },
+): Promise<void> {
+  const props = {
+    reason,
+    provider: "dodo",
+    mode: details.mode,
+    payment_id: details.paymentId ?? null,
+    order_ref: details.orderRef ?? null,
+    plan: details.plan ?? null,
+    via: details.via ?? null,
+  };
+  console.error(JSON.stringify({ alert: "payment_issue", ...props }));
+  await track("payment_issue", props);
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -175,24 +218,122 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
  * Confirms a payment by reading it back from Dodo and grants Plus once. userId,
  * when given (the browser return), must own the payment row.
  */
-export async function confirmDodoPayment(cfg: DodoConfig, paymentId: string, opts: { userId?: string }): Promise<ConfirmResult> {
+export async function confirmDodoPayment(
+  cfg: DodoConfig,
+  paymentId: string,
+  opts: { userId?: string; via?: "return" | "webhook" },
+): Promise<ConfirmResult> {
   const payment = await dodo<DodoPayment>(cfg, `/payments/${encodeURIComponent(paymentId)}`);
   const ref = payment.metadata?.order_ref;
-  if (typeof ref !== "string" || !UUID.test(ref)) return { ok: false, reason: "unknown_order" };
+  const issue = (reason: string, plan?: string) =>
+    recordPaymentIssue(reason, { mode: cfg.mode, paymentId, orderRef: typeof ref === "string" ? ref : undefined, plan, via: opts.via });
+  if (typeof ref !== "string" || !UUID.test(ref)) {
+    // A succeeded payment we cannot tie to a checkout is money taken with no Plus given.
+    if (payment.status === "succeeded" && opts.via === "webhook") await issue("paid_unknown_order");
+    return { ok: false, reason: "unknown_order" };
+  }
   const [row] = await getDb().select().from(payments).where(eq(payments.id, ref)).limit(1);
   if (!row || !row.razorpayOrderId.startsWith("dodo:") || (opts.userId && row.userId !== opts.userId)) {
+    if (payment.status === "succeeded" && opts.via === "webhook") await issue("paid_unknown_order");
     return { ok: false, reason: "unknown_order" };
   }
   // A payment must be a live one for a live row and a test one for a test row.
-  if (row.mode !== cfg.mode) return { ok: false, reason: "mismatch" };
-  if (payment.status !== "succeeded") return { ok: false, reason: "not_paid" };
-  // Dodo is the merchant of record and may add tax to the price, so the total
-  // can exceed our plan price but never fall below it.
-  if ((payment.currency && payment.currency !== row.currency) || typeof payment.total_amount !== "number" || payment.total_amount < row.amountPaise) {
+  if (row.mode !== cfg.mode) {
+    await issue("mode_mismatch", row.plan);
     return { ok: false, reason: "mismatch" };
   }
-  if (row.status === "paid" && row.razorpayPaymentId && row.razorpayPaymentId !== paymentId) {
-    return { ok: false, reason: "duplicate_payment" };
+  if (payment.status !== "succeeded") return { ok: false, reason: "not_paid" };
+  // Dodo is the merchant of record and may add tax to the price, so the total
+  // can exceed our plan price but never fall below it. When Dodo lists what
+  // was bought, it must be exactly one of the product configured for this
+  // plan, with no discount applied.
+  const expected = isPlanId(row.plan) ? cfg.products[row.plan] : null;
+  const cart = payment.product_cart;
+  const cartOk = !cart || (cart.length === 1 && cart[0]?.product_id === expected && (cart[0]?.quantity ?? 1) === 1);
+  const discounted = (payment.discounts?.length ?? 0) > 0 || !!payment.discount_id;
+  if (
+    (payment.currency && payment.currency !== row.currency) ||
+    typeof payment.total_amount !== "number" ||
+    payment.total_amount < row.amountPaise ||
+    !cartOk ||
+    discounted
+  ) {
+    await issue("paid_amount_or_product_mismatch", row.plan);
+    return { ok: false, reason: "mismatch" };
   }
-  return grantPlus(row.razorpayOrderId, paymentId);
+  const result =
+    row.status === "paid" && row.razorpayPaymentId && row.razorpayPaymentId !== paymentId
+      ? ({ ok: false, reason: "duplicate_payment" } as const)
+      : await grantPlus(row.razorpayOrderId, paymentId);
+  if (!result.ok && result.reason === "duplicate_payment") await issue("second_payment_on_paid_checkout", row.plan);
+  return result;
+}
+
+// ---------------------------------------------------------------------------
+// Refunds and disputes: the pass's days come off when the money goes back.
+
+interface DodoRefund {
+  refund_id?: string;
+  payment_id?: string;
+  status?: string;
+  is_partial?: boolean;
+}
+
+interface DodoDispute {
+  dispute_id?: string;
+  payment_id?: string;
+  dispute_status?: string;
+}
+
+/**
+ * Takes a refunded or charged-back pass's days off the buyer's Plus, once.
+ * The ledger row (webhook_events, keyed by the refund or dispute id) and the
+ * Plus change commit together, so a retried or duplicate event cannot take
+ * the days twice. Never moves Plus earlier than now: other passes and the
+ * sign-up trial keep their time.
+ */
+async function takeBackPass(ledgerId: string, providerPaymentId: string): Promise<"revoked" | "already" | "unknown_payment"> {
+  return getDb().transaction(async (tx) => {
+    const [row] = await tx.select().from(payments).where(eq(payments.razorpayPaymentId, providerPaymentId)).limit(1);
+    if (!row?.userId || row.status !== "paid") return "unknown_payment";
+    const [first] = await tx.insert(webhookEvents).values({ id: ledgerId, source: "dodo" }).onConflictDoNothing().returning();
+    if (!first) return "already";
+    const days = isPlanId(row.plan) ? PLANS[row.plan].days : 0;
+    await tx
+      .update(users)
+      .set({ plusUntil: sql`greatest(now(), ${users.plusUntil} - make_interval(days => ${days}))` })
+      .where(eq(users.id, row.userId));
+    return "revoked";
+  });
+}
+
+/** refund.succeeded: read the refund back from Dodo, then take the pass's days off (full refunds only). */
+export async function handleDodoRefund(cfg: DodoConfig, refundId: string): Promise<string> {
+  const refund = await dodo<DodoRefund>(cfg, `/refunds/${encodeURIComponent(refundId)}`);
+  if (refund.status !== "succeeded" || typeof refund.payment_id !== "string") return "ignored";
+  if (refund.is_partial) {
+    // A partial refund is a goodwill gesture the owner chose; Plus stays as it is.
+    await recordPaymentIssue("partial_refund", { mode: cfg.mode, paymentId: refund.payment_id, via: "webhook" });
+    return "partial";
+  }
+  const outcome = await takeBackPass(`dodo-refund:${refundId}`, refund.payment_id);
+  if (outcome === "revoked") await track("payment_refunded", { provider: "dodo", mode: cfg.mode });
+  if (outcome === "unknown_payment") await recordPaymentIssue("refund_for_unknown_payment", { mode: cfg.mode, paymentId: refund.payment_id, via: "webhook" });
+  return outcome;
+}
+
+/** dispute.*: a lost or accepted chargeback takes the pass's days off; an opened one is flagged for the owner. */
+export async function handleDodoDispute(cfg: DodoConfig, disputeId: string): Promise<string> {
+  const d = await dodo<DodoDispute>(cfg, `/disputes/${encodeURIComponent(disputeId)}`);
+  if (typeof d.payment_id !== "string") return "ignored";
+  if (d.dispute_status === "dispute_lost" || d.dispute_status === "dispute_accepted") {
+    const outcome = await takeBackPass(`dodo-dispute:${disputeId}`, d.payment_id);
+    if (outcome === "revoked") await track("payment_disputed", { provider: "dodo", mode: cfg.mode, status: d.dispute_status });
+    return outcome;
+  }
+  if (d.dispute_status === "dispute_opened") {
+    await recordPaymentIssue("dispute_opened", { mode: cfg.mode, paymentId: d.payment_id, via: "webhook" });
+    return "flagged";
+  }
+  return "ignored";
 }

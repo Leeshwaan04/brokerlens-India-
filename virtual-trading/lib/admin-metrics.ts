@@ -1,7 +1,9 @@
 // Read-only numbers for the private /admin page. Every figure is a count over
 // a period; nothing here returns an email, a name or a single user's activity.
+// The one exception is payment alerts: each carries Dodo's payment id, which
+// the owner needs to find the payment in Dodo's dashboard and refund it.
 
-import { count, countDistinct, desc, eq, gte, sql } from "drizzle-orm";
+import { and, count, countDistinct, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { getDb } from "./db";
 import { brokerCatalog, ctaClicks, events, orders, payments, priceSyncRuns, virtualAccounts } from "./schema";
 import { istDate } from "./market-calendar";
@@ -117,6 +119,14 @@ export async function getAdminMetrics(days: number, now: Date = new Date()) {
     .from(payments)
     .where(gte(payments.createdAt, since))
     .groupBy(payments.mode);
+  // Payments that need the owner (lib/dodo.ts recordPaymentIssue) plus refunds
+  // and chargebacks, newest first, so a paid-but-not-granted charge is seen.
+  const paymentAlerts = await db
+    .select({ at: events.createdAt, name: events.name, props: events.props })
+    .from(events)
+    .where(and(inArray(events.name, ["payment_issue", "payment_refunded", "payment_disputed"]), gte(events.createdAt, since)))
+    .orderBy(desc(events.createdAt))
+    .limit(25);
 
   const ev = (name: string) => eventRows.find((r) => r.name === name);
   const funnel = [
@@ -170,6 +180,11 @@ export async function getAdminMetrics(days: number, now: Date = new Date()) {
     daily,
     cronRuns,
     revenue: revenue.map((r) => ({ mode: r.mode, paid: n(r.paid), started: n(r.started), rupees: n(r.paise) / 100 })),
+    paymentAlerts: paymentAlerts.map((r) => {
+      const p = (r.props ?? {}) as Record<string, unknown>;
+      const str = (v: unknown) => (typeof v === "string" ? v : "");
+      return { at: r.at, kind: r.name, reason: str(p.reason) || str(p.status), paymentId: str(p.payment_id), mode: str(p.mode) };
+    }),
     hoursSinceLastOkSync: (() => {
       const ok = cronRuns.find((r) => r.status === "ok");
       return ok ? (now.getTime() - ok.runAt.getTime()) / 3_600_000 : null;

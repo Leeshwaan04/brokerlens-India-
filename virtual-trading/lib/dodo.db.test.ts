@@ -27,6 +27,9 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
   };
   let client: pg.Client;
   let confirmDodoPayment: typeof import("./dodo").confirmDodoPayment;
+  let handleDodoRefund: typeof import("./dodo").handleDodoRefund;
+  let handleDodoDispute: typeof import("./dodo").handleDodoDispute;
+  const startedAt = new Date();
   const rows: string[] = [];
 
   async function newRow(opts: { plan?: string; amount?: number; user?: string; mode?: string } = {}) {
@@ -42,6 +45,18 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
   const fake = (payment: Record<string, unknown>) =>
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(JSON.stringify(payment), { status: 200 }));
   const plusUntil = async () => (await client.query(`select plus_until from users where id = $1`, [USER])).rows[0].plus_until as Date | null;
+  // Answers each Dodo API path with its own object (payments, refunds, disputes).
+  const fakeApi = (byPath: Record<string, Record<string, unknown>>) =>
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      const hit = Object.entries(byPath).find(([path]) => url.includes(path));
+      return hit ? new Response(JSON.stringify(hit[1]), { status: 200 }) : new Response("{}", { status: 404 });
+    });
+  const issues = async (reason: string) =>
+    Number(
+      (await client.query(`select count(*) from events where name = 'payment_issue' and props->>'reason' = $1 and created_at >= $2`, [reason, startedAt]))
+        .rows[0].count,
+    );
 
   beforeAll(async () => {
     client = new pg.Client({ connectionString: process.env.DATABASE_URL });
@@ -49,10 +64,12 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     await client.query(`delete from payments where user_id = $1`, [USER]);
     await client.query(`delete from users where id = $1`, [USER]);
     await client.query(`insert into users (id, email) values ($1, 'dodo-unit@example.test')`, [USER]);
-    ({ confirmDodoPayment } = await import("./dodo"));
+    ({ confirmDodoPayment, handleDodoRefund, handleDodoDispute } = await import("./dodo"));
   });
   afterAll(async () => {
     vi.restoreAllMocks();
+    await client.query(`delete from events where name in ('payment_issue','payment_refunded','payment_disputed') and created_at >= $1`, [startedAt]);
+    await client.query(`delete from webhook_events where id like 'dodo-refund:rf_unit%' or id like 'dodo-dispute:dp_unit%'`);
     await client.query(`delete from payments where user_id = $1`, [USER]);
     await client.query(`delete from users where id = $1`, [USER]);
     await client.end();
@@ -106,6 +123,81 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     expect(await confirmDodoPayment(cfg, "pay_dup_001", { userId: USER })).toMatchObject({ ok: true });
     fake({ payment_id: "pay_dup_002", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: id } });
     expect(await confirmDodoPayment(cfg, "pay_dup_002", { userId: USER })).toEqual({ ok: false, reason: "duplicate_payment" });
+  });
+
+  it("refuses and reports a payment for the wrong product, a quantity above 1 or a discount", async () => {
+    const before = await issues("paid_amount_or_product_mismatch");
+    const a = await newRow();
+    fake({ payment_id: "pay_pc_001", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: a }, product_cart: [{ product_id: "pdt_year001", quantity: 1 }] });
+    expect(await confirmDodoPayment(cfg, "pay_pc_001", { userId: USER })).toEqual({ ok: false, reason: "mismatch" });
+    const b = await newRow();
+    fake({ payment_id: "pay_pc_002", status: "succeeded", currency: "INR", total_amount: 19800, metadata: { order_ref: b }, product_cart: [{ product_id: "pdt_month01", quantity: 2 }] });
+    expect(await confirmDodoPayment(cfg, "pay_pc_002", { userId: USER })).toEqual({ ok: false, reason: "mismatch" });
+    const c = await newRow();
+    fake({ payment_id: "pay_pc_003", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: c }, discounts: [{ discount_id: "dsc_1" }] });
+    expect(await confirmDodoPayment(cfg, "pay_pc_003", { userId: USER })).toEqual({ ok: false, reason: "mismatch" });
+    expect(await issues("paid_amount_or_product_mismatch")).toBe(before + 3);
+    // The right product, once, with no discount, is granted.
+    const d = await newRow();
+    fake({ payment_id: "pay_pc_004", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: d }, product_cart: [{ product_id: "pdt_month01", quantity: 1 }] });
+    expect(await confirmDodoPayment(cfg, "pay_pc_004", { userId: USER })).toMatchObject({ ok: true, alreadyGranted: false });
+  });
+
+  it("reports, never hides, a second payment confirmed at the same moment as the first", async () => {
+    const id = await newRow();
+    const before = await issues("second_payment_on_paid_checkout");
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const pid = String(input).split("/payments/")[1];
+      return new Response(JSON.stringify({ payment_id: pid, status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: id } }), { status: 200 });
+    });
+    const results = await Promise.all([confirmDodoPayment(cfg, "pay_race_001", {}), confirmDodoPayment(cfg, "pay_race_002", {})]);
+    expect(results.filter((r) => r.ok).length).toBe(1);
+    expect(results.filter((r) => !r.ok && r.reason === "duplicate_payment").length).toBe(1);
+    expect(await issues("second_payment_on_paid_checkout")).toBe(before + 1);
+  });
+
+  it("takes a fully refunded pass's days back exactly once, never before now", async () => {
+    const id = await newRow();
+    fake({ payment_id: "pay_rf_001", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: id } });
+    expect(await confirmDodoPayment(cfg, "pay_rf_001", { userId: USER })).toMatchObject({ ok: true });
+    const granted = (await plusUntil())!.getTime();
+    fakeApi({ "/refunds/rf_unit_001": { refund_id: "rf_unit_001", payment_id: "pay_rf_001", status: "succeeded", is_partial: false } });
+    expect(await handleDodoRefund(cfg, "rf_unit_001")).toBe("revoked");
+    const after = (await plusUntil())!.getTime();
+    expect(granted - after).toBeGreaterThan(29 * 86_400_000); // 30 days came off
+    expect(after).toBeGreaterThanOrEqual(Date.now() - 60_000); // but never earlier than now
+    expect(await handleDodoRefund(cfg, "rf_unit_001")).toBe("already"); // a retried event takes nothing more
+    expect((await plusUntil())!.getTime()).toBe(after);
+  });
+
+  it("leaves Plus alone on a partial or unfinished refund and flags the partial one", async () => {
+    const id = await newRow();
+    fake({ payment_id: "pay_rf_002", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: id } });
+    await confirmDodoPayment(cfg, "pay_rf_002", { userId: USER });
+    const until = (await plusUntil())!.getTime();
+    const before = await issues("partial_refund");
+    fakeApi({ "/refunds/rf_unit_002": { refund_id: "rf_unit_002", payment_id: "pay_rf_002", status: "succeeded", is_partial: true } });
+    expect(await handleDodoRefund(cfg, "rf_unit_002")).toBe("partial");
+    fakeApi({ "/refunds/rf_unit_003": { refund_id: "rf_unit_003", payment_id: "pay_rf_002", status: "pending", is_partial: false } });
+    expect(await handleDodoRefund(cfg, "rf_unit_003")).toBe("ignored");
+    expect((await plusUntil())!.getTime()).toBe(until);
+    expect(await issues("partial_refund")).toBe(before + 1);
+  });
+
+  it("flags an opened dispute and takes the days back once a chargeback is lost", async () => {
+    const id = await newRow();
+    fake({ payment_id: "pay_dp_001", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: id } });
+    await confirmDodoPayment(cfg, "pay_dp_001", { userId: USER });
+    const granted = (await plusUntil())!.getTime();
+    const before = await issues("dispute_opened");
+    fakeApi({ "/disputes/dp_unit_001": { dispute_id: "dp_unit_001", payment_id: "pay_dp_001", dispute_status: "dispute_opened" } });
+    expect(await handleDodoDispute(cfg, "dp_unit_001")).toBe("flagged");
+    expect(await issues("dispute_opened")).toBe(before + 1);
+    expect((await plusUntil())!.getTime()).toBe(granted);
+    fakeApi({ "/disputes/dp_unit_001": { dispute_id: "dp_unit_001", payment_id: "pay_dp_001", dispute_status: "dispute_lost" } });
+    expect(await handleDodoDispute(cfg, "dp_unit_001")).toBe("revoked");
+    expect(granted - (await plusUntil())!.getTime()).toBeGreaterThan(29 * 86_400_000);
+    expect(await handleDodoDispute(cfg, "dp_unit_001")).toBe("already");
   });
 
   it("does not leak the provider's response body in errors", async () => {

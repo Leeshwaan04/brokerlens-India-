@@ -30,6 +30,18 @@ describe("dodoConfig", () => {
     expect(dodoOpenTo(trial!, "user_someone")).toBe(false);
     expect(dodoConfig({ ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz", NODE_ENV: "production" })).not.toBeNull();
   });
+  it("takes the mode from DODO_MODE, which must agree with the key's prefix", () => {
+    const live = { ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz", NODE_ENV: "production" };
+    expect(dodoConfig({ ...live, DODO_MODE: "live" })).toMatchObject({ mode: "live", baseUrl: "https://live.dodopayments.com" });
+    // A test key under DODO_MODE=live (or the reverse) is a mistake: payments stay off.
+    expect(dodoConfig({ ...base, DODO_MODE: "live", NODE_ENV: "production" })).toBeNull();
+    expect(dodoConfig({ ...live, DODO_MODE: "test" })).toBeNull();
+    expect(dodoConfig({ ...live, DODO_MODE: "staging" })).toBeNull();
+    // A key from before Dodo added prefixes follows the declared mode; with none it counts as test.
+    const legacy = { ...base, DODO_PAYMENTS_API_KEY: "legacykey123" };
+    expect(dodoConfig({ ...legacy, DODO_MODE: "live", NODE_ENV: "production" })).toMatchObject({ mode: "live" });
+    expect(dodoConfig({ ...legacy, NODE_ENV: "production" })).toBeNull();
+  });
   it("is open to everyone unless a user list is set (a live trial run can use one too)", () => {
     const open = dodoConfig({ ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz" })!;
     expect(open.onlyUserIds).toBeNull();

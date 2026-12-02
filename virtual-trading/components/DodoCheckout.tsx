@@ -49,7 +49,7 @@ export function DodoReturn({ paymentId, status }: { paymentId: string; status: s
   const [state, setState] = useState<Status>(
     status === "succeeded" || status === "processing"
       ? { tone: "info", text: "Confirming your payment..." }
-      : { tone: "down", text: "The payment did not go through. Nothing was charged." },
+      : { tone: "down", text: "The payment was not completed. If money did leave your account, Plus turns on by itself once the payment clears; otherwise write to letmeknow@brokerlens.in." },
   );
 
   useEffect(() => {
