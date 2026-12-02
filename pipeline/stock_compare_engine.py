@@ -25,6 +25,7 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+from .indexation import social_meta as _social_meta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_DIR = os.path.join(ROOT, "site")
@@ -281,6 +282,7 @@ def render_comparison_hub(all_pairs, site_url="https://www.brokerlens.in"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(desc)}">
+{_social_meta(title, desc, canonical)}
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/assets/css/app.css">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -443,6 +445,7 @@ def render_stock_comparison_page(s1, m1, s2, m2, sector_name, site_url="https://
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(desc)}">
+{_social_meta(title, desc, canonical)}
 {'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/assets/css/app.css">

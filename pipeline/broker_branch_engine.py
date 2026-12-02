@@ -34,6 +34,22 @@ DATA_DIR = os.path.join(ROOT, "data")
 CONFIG_DIR = os.path.join(ROOT, "config")
 
 
+def _home(b_id):
+    """Where a broker's name should link: its profile when one exists, else its charges page,
+    else the brokers hub. Five brokers have branch and charges pages but no profile, so a
+    plain /broker/<id>/ link from their branch pages was a 404 (60 pages per broker)."""
+    try:
+        from .broker_charges_engine import has_page, charges_path, _profile_ids, PROFILE_ALIAS
+        pid = PROFILE_ALIAS.get(b_id, b_id)
+        if pid in _profile_ids():
+            return "/broker/%s/" % pid
+        if has_page(b_id):
+            return charges_path(b_id)
+    except Exception:
+        pass
+    return "/brokers/"
+
+
 def _esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -1052,7 +1068,7 @@ def _render_city_branch_page(b_id, meta, city_key, city_data, local_entities, si
         from .broker_charges_engine import cost_page_path
         cost_href = cost_page_path(b_id)
     except Exception:
-        cost_href = "/broker/%s/" % b_id
+        cost_href = _home(b_id)
     c_name = city_data["name"]
     state = city_data["state"]
     tier = city_data["tier"]
@@ -1102,7 +1118,7 @@ def _render_city_branch_page(b_id, meta, city_key, city_data, local_entities, si
                 f"for investors in {c_name}, and where to take a complaint.")
         office_type = f"No {c_name} office or authorised-person location on file"
         address_display = (f"No street address in {c_name} is on file for {brand}. Registration and head office "
-                           f'details are on the <a href="/broker/{b_id}/">{_esc(brand)} profile</a>.')
+                           f'details are on the <a href="{_home(b_id)}">{_esc(brand)} profile</a>.')
 
     partner_cta = f'<a class="btn primary" href="{meta["cta_url"]}" target="_blank" rel="noopener nofollow">Open {brand} Demat Account Online</a>'
     if meta.get("partner_badge"):
@@ -1170,12 +1186,12 @@ def _render_city_branch_page(b_id, meta, city_key, city_data, local_entities, si
     entity_node = {
         "@type": "FinancialService",
         "name": f"{brand} - {c_name}" if verified else brand,
-        "url": canonical if verified else f"{site_url}/broker/{b_id}/",
+        "url": canonical if verified else f"{site_url}{_home(b_id)}",
         "telephone": meta["helpline"],
         "parentOrganization": {
             "@type": "Organization",
             "name": brand,
-            "url": f"{site_url}/broker/{b_id}/"
+            "url": f"{site_url}{_home(b_id)}"
         },
     }
     if verified:
@@ -1203,7 +1219,7 @@ def _render_city_branch_page(b_id, meta, city_key, city_data, local_entities, si
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "BrokerLens", "item": f"{site_url}/"},
                     {"@type": "ListItem", "position": 2, "name": "Brokers", "item": f"{site_url}/brokers"},
-                    {"@type": "ListItem", "position": 3, "name": brand, "item": f"{site_url}/broker/{b_id}/"},
+                    {"@type": "ListItem", "position": 3, "name": brand, "item": f"{site_url}{_home(b_id)}"},
                     {"@type": "ListItem", "position": 4, "name": "Branches", "item": f"{site_url}/broker/{b_id}/branches/"},
                     {"@type": "ListItem", "position": 5, "name": c_name, "item": canonical}
                 ]
@@ -1250,7 +1266,7 @@ def _render_city_branch_page(b_id, meta, city_key, city_data, local_entities, si
   <div class="breadcrumb" style="font-size:13px;margin-bottom:16px;color:var(--text-muted);">
     <a href="/">BrokerLens</a> &rsaquo;
     <a href="/brokers/">Brokers</a> &rsaquo;
-    <a href="/broker/{b_id}/">{brand}</a> &rsaquo;
+    <a href="{_home(b_id)}">{brand}</a> &rsaquo;
     <a href="/broker/{b_id}/branches/">Branches</a> &rsaquo;
     <span>{c_name}</span>
   </div>
@@ -1362,7 +1378,7 @@ def _render_city_branch_page(b_id, meta, city_key, city_data, local_entities, si
     <p>BrokerLens India is an independent financial technology directory. Registration data sourced directly from SEBI intermediary records and exchange member listings.</p>
     <p style="margin-top:8px;">
       <a href="/branches/">All Broker Branches</a> &bull;
-      <a href="/broker/{b_id}/">Full {brand} Review</a> &bull;
+      <a href="{_home(b_id)}">Full {brand} Review</a> &bull;
       <a href="{cost_href}">{brand} Charges</a> &bull;
       <a href="/registry/">SEBI Registry</a> &bull;
       <a href="/methodology/">Methodology</a> &bull;
@@ -1414,7 +1430,7 @@ def _render_broker_branches_hub(b_id, meta, site_url):
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "BrokerLens", "item": f"{site_url}/"},
                     {"@type": "ListItem", "position": 2, "name": "Brokers", "item": f"{site_url}/brokers"},
-                    {"@type": "ListItem", "position": 3, "name": brand, "item": f"{site_url}/broker/{b_id}/"},
+                    {"@type": "ListItem", "position": 3, "name": brand, "item": f"{site_url}{_home(b_id)}"},
                     {"@type": "ListItem", "position": 4, "name": "Branches", "item": canonical}
                 ]
             }
@@ -1454,7 +1470,7 @@ def _render_broker_branches_hub(b_id, meta, site_url):
   <div class="breadcrumb" style="font-size:13px;margin-bottom:16px;color:var(--text-muted);">
     <a href="/">BrokerLens</a> &rsaquo;
     <a href="/brokers/">Brokers</a> &rsaquo;
-    <a href="/broker/{b_id}/">{brand}</a> &rsaquo;
+    <a href="{_home(b_id)}">{brand}</a> &rsaquo;
     <span>Branches</span>
   </div>
 

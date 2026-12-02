@@ -24,6 +24,7 @@ import json
 import math
 import os
 from datetime import datetime, timezone
+from .indexation import social_meta as _social_meta
 
 try:
     from .indexation import NOINDEX_META, sip_indexable
@@ -156,6 +157,7 @@ def render_sip_scenario_page(amount: int, years: int, site_url="https://www.brok
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(desc)}">
+{_social_meta(title, desc, canonical)}
 <link rel="canonical" href="{canonical}">
 {robots_meta}<link rel="stylesheet" href="/assets/css/app.css">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -361,6 +363,7 @@ def render_sip_hub(all_scenarios, site_url="https://www.brokerlens.in"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(desc)}">
+{_social_meta(title, desc, canonical)}
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/assets/css/app.css">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>

@@ -22,6 +22,31 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 NOINDEX_META = '<meta name="robots" content="noindex,follow">'
 
+SOCIAL_IMAGE = "https://www.brokerlens.in/assets/img/ads/ibsl-wide-2000x500.jpg"
+
+
+def social_meta(title, desc, canonical, image=SOCIAL_IMAGE):
+    """Open Graph and Twitter card tags for the generated page families whose own head
+    template never carried them (stock and fund comparisons, SIP scenarios), so a shared
+    link previews with a title, description and image like every other page. The image is
+    the same one publish.py uses site-wide. Values are escaped here."""
+    import html as _h
+    e = lambda v: _h.escape(str(v or ""), quote=True)
+    return (
+        '<meta property="og:type" content="website">\n'
+        '<meta property="og:site_name" content="BrokerLens">\n'
+        '<meta property="og:locale" content="en_IN">\n'
+        '<meta property="og:url" content="%s">\n'
+        '<meta property="og:title" content="%s">\n'
+        '<meta property="og:description" content="%s">\n'
+        '<meta property="og:image" content="%s">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:title" content="%s">\n'
+        '<meta name="twitter:description" content="%s">\n'
+        '<meta name="twitter:image" content="%s">'
+    ) % (e(canonical), e(title), e(desc), e(image), e(title), e(desc), e(image))
+
+
 # ---------------------------------------------------------------- SIP policy
 
 # Amounts and horizons that match real search phrasing ("5000 per month for 10
@@ -270,3 +295,4 @@ def enforce_index_allowlist(site_dir, allowed=None):
             fh.write(page)
         changed += 1
     return checked, changed
+

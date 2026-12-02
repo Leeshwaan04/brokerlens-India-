@@ -6,10 +6,10 @@
  */
 
 import { cls, esc, loadOverview, loadTicker, pct } from './store.js?v=b59cf0df04';
-import * as pages from './pages.js?v=9bfd23da0a';
+import * as pages from './pages.js?v=d8cb36ddcd';
 import { clearRedraws } from './chart.js?v=22460af914';
-import './nav-widgets.js?v=44111e04f6';
-import './search.js?v=9b75b122b7';
+import './nav-widgets.js?v=e1e5535bd6';
+import './search.js?v=dcec15f948';
 import './hero-video.js?v=9e658a1fa5';
 
 const app = document.getElementById('app');

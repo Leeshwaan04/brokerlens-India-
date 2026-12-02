@@ -23,6 +23,7 @@ import math
 import os
 import re
 from datetime import datetime, timezone
+from .indexation import social_meta as _social_meta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_DIR = os.path.join(ROOT, "site")
@@ -266,6 +267,7 @@ def _render_fund_comparison_page(f1, f2, cat_key, cat_meta, site_url, same_categ
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(desc)}">
+{_social_meta(title, desc, canonical)}
 {'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/assets/css/app.css">
@@ -490,6 +492,7 @@ def _render_category_hub(cat_key, cat_meta, funds, site_url):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(desc)}">
+{_social_meta(title, desc, canonical)}
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/assets/css/app.css">
 <script type="application/ld+json">
@@ -609,6 +612,7 @@ def _render_master_compare_hub(comparisons_by_cat, site_url):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(desc)}">
+{_social_meta(title, desc, canonical)}
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="/assets/css/app.css">
 <script type="application/ld+json">
