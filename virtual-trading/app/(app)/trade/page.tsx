@@ -130,7 +130,7 @@ export default async function TradePage({
     const selected = stock?.symbol === r.symbol;
     return (
       <li key={r.symbol} className="group relative">
-        <Link
+        <Link prefetch={false}
           href={`/trade?symbol=${r.symbol}`}
           scroll={false}
           aria-current={selected ? "true" : undefined}
@@ -151,7 +151,7 @@ export default async function TradePage({
           )}
         </Link>
         <div className="absolute inset-y-0 right-2 hidden items-center gap-1 group-hover:flex">
-          <Link
+          <Link prefetch={false}
             href={`/trade?symbol=${r.symbol}&side=BUY`}
             scroll={false}
             className="rounded-md bg-up px-2.5 py-1 text-xs font-semibold text-invert"
@@ -159,7 +159,7 @@ export default async function TradePage({
           >
             B
           </Link>
-          <Link
+          <Link prefetch={false}
             href={`/trade?symbol=${r.symbol}&side=SELL`}
             scroll={false}
             className="rounded-md bg-down px-2.5 py-1 text-xs font-semibold text-invert"
@@ -314,7 +314,7 @@ export default async function TradePage({
                 <li>The order is checked against the next session&apos;s official open, high, low and close.</li>
                 <li>
                   It fills by{" "}
-                  <Link href="/orders" className="text-accent-ink underline-offset-2 hover:underline">
+                  <Link prefetch={false} href="/orders" className="text-accent-ink underline-offset-2 hover:underline">
                     published rules
                   </Link>
                   , with your broker&apos;s fees and every statutory tax applied.

@@ -62,7 +62,7 @@ export function ReadinessCard({
             have charged you least for the way you trade.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/costs" className={buttonClass("primary", "sm")}>
+            <Link prefetch={false} href="/costs" className={buttonClass("primary", "sm")}>
               Compare brokers for my trades
             </Link>
             <a href={goHref(brokerId, "readiness")} target="_blank" rel="noopener sponsored nofollow" className={buttonClass("secondary", "sm")}>

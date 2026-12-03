@@ -101,7 +101,7 @@ export default async function PerformancePage() {
           <h2 className="font-semibold text-ink">Would another broker have charged you less?</h2>
           <p className="text-sm text-muted">Replay every order you have filled at each fully documented broker.</p>
         </div>
-        <Link href="/costs" className={buttonClass("primary")}>
+        <Link prefetch={false} href="/costs" className={buttonClass("primary")}>
           Open the cost replay
         </Link>
       </Card>

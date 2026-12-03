@@ -40,14 +40,14 @@ export default async function AccountPage() {
               {plus.active && plus.until
                 ? `${plus.trial ? "Free trial until" : "Active until"} ${plus.until.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })}`
                 : "Not active"}{" "}
-              <Link href="/plus" className="text-accent-ink hover:underline">
+              <Link prefetch={false} href="/plus" className="text-accent-ink hover:underline">
                 {plus.active ? "Details" : "See Plus"}
               </Link>
             </dd>
             <dt className="text-muted">Practice broker</dt>
             <dd className="text-ink">
               {broker?.brand ?? current.account.brokerId}{" "}
-              <Link href="/broker" className="text-accent-ink hover:underline">
+              <Link prefetch={false} href="/broker" className="text-accent-ink hover:underline">
                 Change
               </Link>
             </dd>
@@ -58,7 +58,7 @@ export default async function AccountPage() {
           </dl>
           <p className="mt-4 text-xs text-muted">
             What we store and why is in the{" "}
-            <Link href="/privacy" className="text-accent-ink hover:underline">
+            <Link prefetch={false} href="/privacy" className="text-accent-ink hover:underline">
               privacy notice
             </Link>
             .

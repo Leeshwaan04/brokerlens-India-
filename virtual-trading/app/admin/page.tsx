@@ -93,7 +93,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           action={
             <div className="flex gap-1 rounded-lg border border-line bg-raised p-1 text-sm">
               {PERIODS.map((p) => (
-                <Link
+                <Link prefetch={false}
                   key={p}
                   href={`/admin?days=${p}`}
                   className={cx("rounded-md px-3 py-1", p === days ? "bg-accent-soft font-medium text-accent-ink" : "text-muted hover:text-ink")}

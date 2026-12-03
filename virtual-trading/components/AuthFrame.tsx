@@ -30,7 +30,7 @@ export function AuthFrame({ title, children }: { title: string; children: ReactN
               terms of service
             </a>{" "}
             and the{" "}
-            <Link href="/privacy" className="underline underline-offset-2">
+            <Link prefetch={false} href="/privacy" className="underline underline-offset-2">
               privacy notice
             </Link>
             .

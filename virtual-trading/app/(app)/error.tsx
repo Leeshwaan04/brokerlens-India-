@@ -16,7 +16,7 @@ export default function AppError({ reset }: { error: Error & { digest?: string }
         <button type="button" onClick={reset} className={buttonClass("primary")}>
           Try again
         </button>
-        <Link href="/dashboard" className={buttonClass("secondary")}>
+        <Link prefetch={false} href="/dashboard" className={buttonClass("secondary")}>
           Go to the dashboard
         </Link>
       </div>

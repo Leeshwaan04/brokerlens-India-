@@ -68,7 +68,7 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
           <Notice tone="up">
             Your free {TRIAL_DAYS}-day Plus trial runs until {until}. Nothing is charged when it ends, and Plus never renews by
             itself. A pass bought now starts after the trial.{" "}
-            <Link href="/trade" className="font-medium text-accent-ink underline-offset-2 hover:underline">
+            <Link prefetch={false} href="/trade" className="font-medium text-accent-ink underline-offset-2 hover:underline">
               Try the extra indicators on any stock
             </Link>
           </Notice>
@@ -150,7 +150,7 @@ export default async function PlusPage({ searchParams }: { searchParams: Promise
 
       <p className="mt-6 text-sm text-muted">
         Questions about a payment? Email <span className="font-medium text-ink">letmeknow@brokerlens.in</span>.{" "}
-        <Link href="/account" className={buttonClass("ghost", "sm")}>
+        <Link prefetch={false} href="/account" className={buttonClass("ghost", "sm")}>
           Back to account
         </Link>
       </p>

@@ -81,7 +81,7 @@ export default async function BrokerPage({ searchParams }: { searchParams: Promi
             <a href={goHref(broker.id, "broker")} target="_blank" rel="noopener sponsored nofollow" className={buttonClass("primary")}>
               Open a real {broker.brand} account
             </a>
-            <Link href="/costs" className={buttonClass("secondary")}>
+            <Link prefetch={false} href="/costs" className={buttonClass("secondary")}>
               Compare with other brokers
             </Link>
           </div>

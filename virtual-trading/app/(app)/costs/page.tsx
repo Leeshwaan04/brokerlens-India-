@@ -119,7 +119,7 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
             Flat-fee brokers cost the same on a ₹10,000 order as on a ₹10 lakh one, while percentage brokers scale with
             size, so the cheapest broker depends on how you trade. Your replay will show the answer for your own orders.
           </p>
-          <Link href="/trade" className={`${buttonClass("primary", "sm")} mt-3`}>
+          <Link prefetch={false} href="/trade" className={`${buttonClass("primary", "sm")} mt-3`}>
             Place your first order
           </Link>
         </Card>

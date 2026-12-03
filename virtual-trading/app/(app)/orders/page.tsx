@@ -49,7 +49,7 @@ export default async function OrdersPage() {
         <PageHeader title="Orders" />
         <Card className="text-center">
           <p className="text-muted">No orders yet. Every order you place shows here, with its full cost breakdown once it fills.</p>
-          <Link href="/trade" className={cx(buttonClass("primary"), "mt-4")}>
+          <Link prefetch={false} href="/trade" className={cx(buttonClass("primary"), "mt-4")}>
             Place your first order
           </Link>
         </Card>

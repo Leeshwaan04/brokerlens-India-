@@ -19,7 +19,7 @@ export function AppHeader({
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-raised/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
-        <Link href={signedIn ? "/dashboard" : "/"} className="flex items-center gap-2.5 text-ink">
+        <Link prefetch={false} href={signedIn ? "/dashboard" : "/"} className="flex items-center gap-2.5 text-ink">
           <LensMark />
           <span className="font-semibold tracking-tight">BrokerLens</span>
           <span className="hidden text-sm text-muted md:inline">Virtual Trading</span>
@@ -30,12 +30,12 @@ export function AppHeader({
             <>
               <MarketClock />
               {brokerBrand && (
-                <Link href="/broker" className="hidden text-sm text-muted hover:text-ink sm:inline" title="Change practice broker">
+                <Link prefetch={false} href="/broker" className="hidden text-sm text-muted hover:text-ink sm:inline" title="Change practice broker">
                   Practising with <span className="font-medium text-ink">{brokerBrand}</span>
                 </Link>
               )}
               <ThemeToggle />
-              <Link href="/account" className="text-sm text-muted hover:text-ink">
+              <Link prefetch={false} href="/account" className="text-sm text-muted hover:text-ink">
                 Account
               </Link>
               {isDevAuth() ? <Pill tone="warn">Local dev mode</Pill> : <UserButton />}
@@ -43,10 +43,10 @@ export function AppHeader({
           ) : (
             <>
               <ThemeToggle />
-              <Link href="/sign-in" className={buttonClass("ghost", "sm")}>
+              <Link prefetch={false} href="/sign-in" className={buttonClass("ghost", "sm")}>
                 Sign in
               </Link>
-              <Link href="/sign-up" className={buttonClass("primary", "sm")}>
+              <Link prefetch={false} href="/sign-up" className={buttonClass("primary", "sm")}>
                 Start practising
               </Link>
             </>

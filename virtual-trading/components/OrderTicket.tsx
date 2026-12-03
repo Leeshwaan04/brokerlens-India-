@@ -504,7 +504,7 @@ export function OrderTicket(props: Props) {
               <span className="font-semibold">{cheapest.brand}</span>
               {cheapest.others > 0 && ` and ${cheapest.others} other ${cheapest.others === 1 ? "broker" : "brokers"} with the same charge`},{" "}
               <span className="num">{inr(saving)}</span> less than at {currentBroker.brand}.{" "}
-              <Link href="/costs" className="font-medium text-accent-ink underline-offset-2 hover:underline">
+              <Link prefetch={false} href="/costs" className="font-medium text-accent-ink underline-offset-2 hover:underline">
                 Compare brokers for your trades
               </Link>
             </>
@@ -525,7 +525,7 @@ export function OrderTicket(props: Props) {
       {state.status === "ok" && (
         <Notice tone="up">
           {state.message} Its first chance to fill is the {shortDate(state.targetTradeDate)} session.{" "}
-          <Link href="/orders" className="font-medium text-accent-ink underline-offset-2 hover:underline">
+          <Link prefetch={false} href="/orders" className="font-medium text-accent-ink underline-offset-2 hover:underline">
             Track it in Orders
           </Link>
         </Notice>

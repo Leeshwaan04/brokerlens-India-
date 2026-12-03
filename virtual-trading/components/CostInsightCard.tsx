@@ -34,7 +34,7 @@ export function CostInsightCard({ summary, rankable }: { summary: AccountSummary
           ))}
         </ol>
         <p className="mt-4 text-xs text-muted">Once your first orders fill, this becomes a replay of your own trades.</p>
-        <Link href="/costs" className={`${buttonClass("ghost", "sm")} mt-2 -ml-3`}>
+        <Link prefetch={false} href="/costs" className={`${buttonClass("ghost", "sm")} mt-2 -ml-3`}>
           See all brokers
         </Link>
       </Card>
@@ -68,7 +68,7 @@ export function CostInsightCard({ summary, rankable }: { summary: AccountSummary
         </>
       )}
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link href="/costs" className={buttonClass("primary", "sm")}>
+        <Link prefetch={false} href="/costs" className={buttonClass("primary", "sm")}>
           See the full replay
         </Link>
         {!isCheapest && (

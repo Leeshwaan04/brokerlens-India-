@@ -140,10 +140,10 @@ export default async function HowItWorksPage() {
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href={signedIn ? "/trade" : "/sign-up"} className={cx(buttonClass("primary"), "px-6 py-3")}>
+          <Link prefetch={false} href={signedIn ? "/trade" : "/sign-up"} className={cx(buttonClass("primary"), "px-6 py-3")}>
             {signedIn ? "Go to the trade screen" : "Start practising free"}
           </Link>
-          <Link href="/" className={cx(buttonClass("secondary"), "px-6 py-3")}>
+          <Link prefetch={false} href="/" className={cx(buttonClass("secondary"), "px-6 py-3")}>
             Compare broker charges
           </Link>
         </div>

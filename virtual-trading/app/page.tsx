@@ -123,7 +123,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 Then replay your own trades at {rankable.length} brokers to see who is cheapest for how you invest.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/sign-up" className={cx(buttonClass("primary"), "px-6 py-3 text-base")}>
+                <Link prefetch={false} href="/sign-up" className={cx(buttonClass("primary"), "px-6 py-3 text-base")}>
                   Start practising free
                 </Link>
                 <a href="#compare" className={cx(buttonClass("secondary"), "px-6 py-3 text-base")}>
@@ -207,7 +207,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </div>
               <div role="group" aria-label="Order size" className="flex flex-wrap gap-1.5">
                 {AMOUNTS.map((a) => (
-                  <Link
+                  <Link prefetch={false}
                     key={a}
                     href={`/?amount=${a}#compare`}
                     scroll={false}
@@ -235,7 +235,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <h3 className="text-lg font-semibold">The cheapest broker depends on how you trade.</h3>
                 <p className="text-sm opacity-90">Practise for free and replay your own trades at every broker.</p>
               </div>
-              <Link href="/sign-up" className="rounded-lg bg-raised px-5 py-2.5 text-sm font-semibold text-accent-ink hover:bg-hover">
+              <Link prefetch={false} href="/sign-up" className="rounded-lg bg-raised px-5 py-2.5 text-sm font-semibold text-accent-ink hover:bg-hover">
                 Start practising free
               </Link>
             </div>
@@ -254,7 +254,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
           <p className="mt-4 text-sm text-muted">
             The full rules for orders, fills, intraday and charges are on{" "}
-            <Link href="/how-it-works" className="text-accent-ink underline-offset-2 hover:underline">
+            <Link prefetch={false} href="/how-it-works" className="text-accent-ink underline-offset-2 hover:underline">
               How it works
             </Link>
             .

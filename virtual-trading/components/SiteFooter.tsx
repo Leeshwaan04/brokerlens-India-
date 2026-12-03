@@ -19,7 +19,7 @@ export function SiteFooter() {
         </p>
         <AffiliateDisclosure />
         <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
-          <Link href="/privacy" className="text-accent-ink underline-offset-2 hover:underline">
+          <Link prefetch={false} href="/privacy" className="text-accent-ink underline-offset-2 hover:underline">
             Privacy notice
           </Link>
           <a href="https://www.brokerlens.in/terms-of-service/" className="text-accent-ink underline-offset-2 hover:underline">

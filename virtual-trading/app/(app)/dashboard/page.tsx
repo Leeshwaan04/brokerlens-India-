@@ -36,7 +36,7 @@ export default async function DashboardPage() {
         title="Your portfolio"
         subtitle={dates[0] ? `Valued at the ${shortDate(dates[0])} NSE close` : "Waiting for the first NSE close to be ingested"}
         action={
-          <Link href="/trade" className={buttonClass("primary")}>
+          <Link prefetch={false} href="/trade" className={buttonClass("primary")}>
             Place an order
           </Link>
         }
@@ -49,7 +49,7 @@ export default async function DashboardPage() {
             You have {inr(s.cash)} of virtual cash and {s.broker.brand}&apos;s real fee schedule. Pick a stock, see exactly
             what the order will cost before you place it, and it fills against the next session&apos;s official NSE prices.
           </p>
-          <Link href="/trade" className={cx(buttonClass("primary"), "mt-4")}>
+          <Link prefetch={false} href="/trade" className={cx(buttonClass("primary"), "mt-4")}>
             Choose a stock
           </Link>
         </Card>
@@ -61,7 +61,7 @@ export default async function DashboardPage() {
             Your free Plus trial runs until{" "}
             {plus.until.toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}: open any stock on
             the Trade page and choose More indicators on its chart. Nothing is charged when the trial ends.{" "}
-            <Link href="/plus" className="font-medium text-accent-ink underline-offset-2 hover:underline">
+            <Link prefetch={false} href="/plus" className="font-medium text-accent-ink underline-offset-2 hover:underline">
               What Plus includes
             </Link>
           </Notice>
@@ -98,7 +98,7 @@ export default async function DashboardPage() {
 
       {s.pending.length > 0 && (
         <Card className="mt-6">
-          <CardTitle action={<Link href="/orders" className="text-sm text-accent-ink hover:underline">All orders</Link>}>
+          <CardTitle action={<Link prefetch={false} href="/orders" className="text-sm text-accent-ink hover:underline">All orders</Link>}>
             Waiting for the next close
           </CardTitle>
           <PendingOrders orders={s.pending} />
@@ -112,14 +112,14 @@ export default async function DashboardPage() {
 
       {s.holdings.length > 0 && (
         <Card className="mt-6">
-          <CardTitle action={<Link href="/portfolio" className="text-sm text-accent-ink hover:underline">All holdings</Link>}>
+          <CardTitle action={<Link prefetch={false} href="/portfolio" className="text-sm text-accent-ink hover:underline">All holdings</Link>}>
             Top holdings
           </CardTitle>
           <ul className="divide-y divide-line">
             {s.holdings.slice(0, 5).map((h) => (
               <li key={h.symbol} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
                 <div className="min-w-0">
-                  <Link href={`/trade?symbol=${h.symbol}`} className="font-medium text-ink hover:text-accent-ink">
+                  <Link prefetch={false} href={`/trade?symbol=${h.symbol}`} className="font-medium text-ink hover:text-accent-ink">
                     {h.symbol}
                   </Link>
                   <div className="truncate text-xs text-muted">

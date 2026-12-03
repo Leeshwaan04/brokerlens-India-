@@ -29,7 +29,7 @@ export default async function PortfolioPage() {
         <PageHeader title="Holdings" />
         <Card className="text-center">
           <p className="text-muted">You do not hold any stocks yet. Filled buy orders appear here.</p>
-          <Link href="/trade" className={cx(buttonClass("primary"), "mt-4")}>
+          <Link prefetch={false} href="/trade" className={cx(buttonClass("primary"), "mt-4")}>
             Place a buy order
           </Link>
         </Card>
@@ -101,10 +101,10 @@ export default async function PortfolioPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">
-                      <Link href={`/trade?symbol=${h.symbol}`} className={buttonClass("secondary", "sm")}>
+                      <Link prefetch={false} href={`/trade?symbol=${h.symbol}`} className={buttonClass("secondary", "sm")}>
                         Buy more
                       </Link>
-                      <Link href={`/trade?symbol=${h.symbol}&side=SELL`} className={buttonClass("danger", "sm")}>
+                      <Link prefetch={false} href={`/trade?symbol=${h.symbol}&side=SELL`} className={buttonClass("danger", "sm")}>
                         Sell
                       </Link>
                     </div>

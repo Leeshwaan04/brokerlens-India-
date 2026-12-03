@@ -49,7 +49,7 @@ export function OnboardingForm({
         )}
         {done && (
           <p className="text-sm text-muted">
-            Your account is ready. If the next page does not open, <Link className="text-accent-ink underline" href={nextPath}>continue here</Link>.
+            Your account is ready. If the next page does not open, <Link prefetch={false} className="text-accent-ink underline" href={nextPath}>continue here</Link>.
           </p>
         )}
       </div>

@@ -260,7 +260,7 @@ export function ChartStudio({
     <p className="mb-3 text-xs text-muted" data-testid="chart-layouts-locked">
       Save chart layouts and open them on any device with Plus.
       {layouts.length > 0 && ` Your ${layouts.length === 1 ? "saved layout is" : `${layouts.length} saved layouts are`} kept.`}{" "}
-      <Link href="/plus?from=layouts" className={LINK}>
+      <Link prefetch={false} href="/plus?from=layouts" className={LINK}>
         See what Plus includes
       </Link>
     </p>
