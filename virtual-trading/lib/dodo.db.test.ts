@@ -26,6 +26,7 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     onlyUserIds: null,
   };
   let client: pg.Client;
+  let createDodoCheckout: typeof import("./dodo").createDodoCheckout;
   let confirmDodoPayment: typeof import("./dodo").confirmDodoPayment;
   let handleDodoRefund: typeof import("./dodo").handleDodoRefund;
   let handleDodoDispute: typeof import("./dodo").handleDodoDispute;
@@ -64,7 +65,7 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     await client.query(`delete from payments where user_id = $1`, [USER]);
     await client.query(`delete from users where id = $1`, [USER]);
     await client.query(`insert into users (id, email) values ($1, 'dodo-unit@example.test')`, [USER]);
-    ({ confirmDodoPayment, handleDodoRefund, handleDodoDispute } = await import("./dodo"));
+    ({ createDodoCheckout, confirmDodoPayment, handleDodoRefund, handleDodoDispute } = await import("./dodo"));
   });
   afterAll(async () => {
     vi.restoreAllMocks();
@@ -204,5 +205,55 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(JSON.stringify({ secret: "hunter2-body" }), { status: 401 }));
     await expect(confirmDodoPayment(cfg, "pay_err_001", { userId: USER })).rejects.toThrow(/failed \(401\)/);
     await expect(confirmDodoPayment(cfg, "pay_err_001", { userId: USER })).rejects.not.toThrow(/hunter2/);
+  });
+
+  it("creates a single payment row with AbortSignal and marks failed on upstream error", async () => {
+    const seenSignals: boolean[] = [];
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
+      seenSignals.push(init?.signal instanceof AbortSignal);
+      const body = JSON.parse(String(init?.body ?? "{}")) as {
+        metadata?: { order_ref?: string };
+        feature_flags?: { allow_discount_code?: boolean; allow_currency_selection?: boolean };
+      };
+      expect(body.feature_flags).toEqual({ allow_discount_code: false, allow_currency_selection: false });
+      return new Response(JSON.stringify({ session_id: "cs_ok_001", checkout_url: "https://checkout.dodopayments.com/session/cs_ok_001" }), {
+        status: 200,
+      });
+    });
+
+    const out = await createDodoCheckout(cfg, USER, "plus_month", {
+      email: "dodo-unit@example.test",
+      name: "Dodo Buyer",
+      returnUrl: "https://paper.brokerlens.in/plus",
+    });
+    expect(out.checkoutUrl).toBe("https://checkout.dodopayments.com/session/cs_ok_001");
+    expect(seenSignals).toEqual([true]);
+
+    const { rows: okRows } = await client.query(
+      `select id, razorpay_order_id, status from payments where user_id = $1 order by created_at desc limit 1`,
+      [USER],
+    );
+    expect(okRows[0].razorpay_order_id).toBe(`dodo:${okRows[0].id}`);
+    expect(okRows[0].status).toBe("created");
+
+    fetchSpy.mockImplementationOnce(async (_input, init) => {
+      seenSignals.push(init?.signal instanceof AbortSignal);
+      return new Response("upstream timeout", { status: 504 });
+    });
+    await expect(
+      createDodoCheckout(cfg, USER, "plus_year", {
+        email: "dodo-unit@example.test",
+        name: "Dodo Buyer",
+        returnUrl: "https://paper.brokerlens.in/plus",
+      }),
+    ).rejects.toThrow(/failed \(504\)/);
+    expect(seenSignals).toEqual([true, true]);
+
+    const { rows: failRows } = await client.query(
+      `select id, razorpay_order_id, status from payments where user_id = $1 order by created_at desc limit 1`,
+      [USER],
+    );
+    expect(failRows[0].razorpay_order_id).toBe(`dodo:${failRows[0].id}`);
+    expect(failRows[0].status).toBe("failed");
   });
 });

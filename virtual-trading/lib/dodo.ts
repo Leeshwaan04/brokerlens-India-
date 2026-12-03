@@ -120,11 +120,14 @@ export async function verifyDodoWebhook(
 // ---------------------------------------------------------------------------
 // API
 
+const DODO_FETCH_TIMEOUT_MS = 8_000;
+
 async function dodo<T>(cfg: DodoConfig, path: string, init?: { method?: string; body?: unknown }): Promise<T> {
   const res = await fetch(`${cfg.baseUrl}${path}`, {
     method: init?.method ?? "GET",
     headers: { Authorization: `Bearer ${cfg.apiKey}`, "Content-Type": "application/json" },
     body: init?.body === undefined ? undefined : JSON.stringify(init.body),
+    signal: AbortSignal.timeout(DODO_FETCH_TIMEOUT_MS),
   });
   const json = (await res.json().catch(() => ({}))) as T & { message?: string; error?: string };
   // Never include the response body in the error: it can echo request details.
@@ -141,19 +144,19 @@ export async function createDodoCheckout(
 ): Promise<{ checkoutUrl: string; label: string }> {
   const p = PLANS[plan];
   const db = getDb();
+  const paymentRowId = crypto.randomUUID();
   const [row] = await db
     .insert(payments)
     .values({
+      id: paymentRowId,
       userId,
       plan,
       amountPaise: p.amountPaise,
       currency: "INR",
       mode: cfg.mode,
-      razorpayOrderId: `dodo:pending:${crypto.randomUUID()}`,
+      razorpayOrderId: `dodo:${paymentRowId}`,
     })
     .returning({ id: payments.id });
-  const orderId = `dodo:${row.id}`;
-  await db.update(payments).set({ razorpayOrderId: orderId }).where(eq(payments.id, row.id));
 
   const session = await dodo<{ session_id?: string; checkout_url?: string | null }>(cfg, "/checkouts", {
     method: "POST",

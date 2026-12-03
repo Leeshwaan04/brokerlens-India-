@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { buttonClass, cx, Notice } from "./ui";
+import { checkoutErrorMessage, isRetryableConfirmStatus } from "@/lib/dodo-client";
 
 type Status = { tone: "info" | "up" | "down"; text: string } | null;
 
@@ -20,11 +21,11 @@ export function DodoCheckout({ plan, label, testMode }: { plan: string; label: s
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ plan }),
-    });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok || typeof out.checkoutUrl !== "string") {
+    }).catch(() => null);
+    const out = await res?.json().catch(() => ({}));
+    if (!res?.ok || typeof out?.checkoutUrl !== "string") {
       setBusy(false);
-      setStatus({ tone: "down", text: out.error ?? "Could not start the payment." });
+      setStatus({ tone: "down", text: checkoutErrorMessage(res ? res.status : null, out?.error) });
       return;
     }
     window.location.assign(out.checkoutUrl);
@@ -70,13 +71,19 @@ export function DodoReturn({ paymentId, status }: { paymentId: string; status: s
           router.refresh();
           return;
         }
-        if (res && res.status !== 202) {
+        // Retry transient upstream/network errors (5xx, 429, null) as well as 202 processing.
+        if (!isRetryableConfirmStatus(res ? res.status : null)) {
           setState({ tone: "down", text: out?.error ?? "We could not confirm the payment." });
           return;
         }
-        await new Promise((r) => setTimeout(r, 2500));
+        if (attempt < 5) await new Promise((r) => setTimeout(r, 2500));
       }
-      if (!cancelled) setState({ tone: "info", text: "Your payment is still processing. Plus turns on automatically once it clears; refresh in a minute." });
+      if (!cancelled) {
+        setState({
+          tone: "info",
+          text: "Your payment is still processing. Plus turns on automatically once it clears; refresh in a minute.",
+        });
+      }
     })();
     return () => {
       cancelled = true;
