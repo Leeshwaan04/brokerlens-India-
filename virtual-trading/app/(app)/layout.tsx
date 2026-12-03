@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { eq } from "drizzle-orm";
 import { AppHeader } from "@/components/AppHeader";
 import { IndexStrip } from "@/components/IndexStrip";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getCurrentAccount } from "@/lib/auth";
-import { getDb } from "@/lib/db";
-import { brokerCatalog } from "@/lib/schema";
+import { getBrokerById } from "@/lib/brokers";
 
 // Private to each user: never indexed.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -16,15 +14,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 // between its pages, so it cannot be the only gate.
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const current = await getCurrentAccount();
-  let brokerBrand: string | null = null;
-  if (current?.account) {
-    const [b] = await getDb()
-      .select({ brand: brokerCatalog.brand })
-      .from(brokerCatalog)
-      .where(eq(brokerCatalog.id, current.account.brokerId))
-      .limit(1);
-    brokerBrand = b?.brand ?? null;
-  }
+  const broker = current?.account ? await getBrokerById(current.account.brokerId) : null;
+  const brokerBrand = broker?.brand ?? null;
 
   return (
     <>

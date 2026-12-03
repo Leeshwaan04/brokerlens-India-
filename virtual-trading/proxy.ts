@@ -4,6 +4,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { isDevAuth } from "@/lib/session";
 import { CAMPAIGN_COOKIE, encodeCampaign } from "@/lib/campaign";
+import { isSpeculativePrefetch, isUnauthenticatedSystemPath } from "@/lib/proxy-guards";
 import { APP_URL } from "@/lib/site";
 
 const isPublicRoute = createRouteMatcher([
@@ -57,6 +58,15 @@ const PAGE_METHODS = new Set(["GET", "HEAD", "POST", "OPTIONS"]);
 export default async function proxy(req: NextRequest, event: NextFetchEvent) {
   if (!req.nextUrl.pathname.startsWith("/api/") && !PAGE_METHODS.has(req.method)) {
     return new NextResponse(null, { status: 405, headers: { Allow: "GET, HEAD, POST, OPTIONS" } });
+  }
+  // Drop background speculative prefetches (e.g. Cloudflare Speed Brain / Chromium preloading)
+  // before running Clerk or Postgres so free-tier Worker CPU is reserved for real navigations.
+  if (isSpeculativePrefetch(req.method, req.headers)) {
+    return new NextResponse(null, { status: 406, headers: { "Cache-Control": "no-store", Vary: "Sec-Purpose, Purpose" } });
+  }
+  // Webhooks, crons, health checks, and static metadata never use Clerk auth or campaign cookies.
+  if (isUnauthenticatedSystemPath(req.nextUrl.pathname)) {
+    return NextResponse.next();
   }
   // Local development without a Clerk instance (see lib/session.ts). Never
   // true in a production build.

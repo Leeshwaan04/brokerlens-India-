@@ -8,6 +8,7 @@
 // Next inlines NODE_ENV at build time, so this branch is dead code in any
 // production bundle). It can therefore never authenticate a deployed
 // request, even if the variable is set by mistake in a hosting dashboard.
+import { cache } from "react";
 import { auth } from "@clerk/nextjs/server";
 
 type Env = Record<string, string | undefined>;
@@ -27,8 +28,8 @@ export function devAuthUserId(env: Env = process.env): string | null {
   return id === DEV_SIGNED_OUT ? null : id;
 }
 
-export async function getSessionUserId(): Promise<string | null> {
+export const getSessionUserId = cache(async (): Promise<string | null> => {
   if (isDevAuth()) return devAuthUserId();
   const { userId } = await auth();
   return userId;
-}
+});

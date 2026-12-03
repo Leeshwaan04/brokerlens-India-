@@ -1,6 +1,7 @@
 // Latest ingested official close per symbol, in one query rather than one
 // query per holding or pending order.
 
+import { cache } from "react";
 import { and, desc, inArray, lte } from "drizzle-orm";
 import { getDb } from "./db";
 import { dailyPrices } from "./schema";
@@ -47,7 +48,7 @@ export interface CloseWithChange {
 }
 
 /** The most recent ingested trading dates the practice market has reached, newest first. */
-export async function latestTradeDates(limit = 2): Promise<string[]> {
+export const latestTradeDates = cache(async (limit = 2): Promise<string[]> => {
   const asOf = await getMarketAsOf();
   if (!asOf) return [];
   const rows = await getDb()
@@ -57,7 +58,7 @@ export async function latestTradeDates(limit = 2): Promise<string[]> {
     .orderBy(desc(dailyPrices.tradeDate))
     .limit(limit);
   return rows.map((r) => r.tradeDate);
-}
+});
 
 /**
  * Close on the latest ingested date and the one before it, for the day's

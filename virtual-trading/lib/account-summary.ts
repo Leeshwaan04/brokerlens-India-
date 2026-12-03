@@ -4,7 +4,8 @@
 import type { OrderType, Product, Validity } from "./fills";
 import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "./db";
-import { brokerCatalog, orders, realizedPnlEvents, stockUniverse, type virtualAccounts } from "./schema";
+import { orders, realizedPnlEvents, stockUniverse, type virtualAccounts } from "./schema";
+import { getBrokerById, type BrokerRow } from "./brokers";
 import { getValuedHoldings, largestWeight, totalHoldingsValue, totalUnrealizedPnl, type ValuedHolding } from "./portfolio";
 import { getReservations } from "./order-engine";
 import { deliveryFeesFromRow, intradayFeesFromRow, type DeliveryFees } from "./trade-costs";
@@ -13,7 +14,6 @@ import { readinessMilestones, readinessProgress, type Milestone } from "./readin
 import type { ReplayFill } from "./cost-replay";
 
 type AccountRow = typeof virtualAccounts.$inferSelect;
-type BrokerRow = typeof brokerCatalog.$inferSelect;
 
 export interface PendingOrderView {
   id: string;
@@ -62,9 +62,9 @@ export interface AccountSummary {
 
 /** asOf values holdings at the close on or before that date (used for daily snapshots). */
 export async function getAccountSummary(account: AccountRow, asOf?: string): Promise<AccountSummary | null> {
-  const db = getDb();
-  const [broker] = await db.select().from(brokerCatalog).where(eq(brokerCatalog.id, account.brokerId)).limit(1);
+  const broker = await getBrokerById(account.brokerId);
   if (!broker) return null;
+  const db = getDb();
   const fees = deliveryFeesFromRow(broker);
 
   const [holdingsList, allOrders, closed, reservations] = await Promise.all([

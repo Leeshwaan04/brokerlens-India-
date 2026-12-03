@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { currentUser } from "@clerk/nextjs/server";
 import { eq } from "drizzle-orm";
 import { getDb } from "./db";
@@ -17,7 +18,7 @@ export interface CurrentAccount {
  * completed broker onboarding. Call from a Server Component, Server Action or
  * Route Handler; redirect to /sign-in or /onboarding/broker as appropriate.
  */
-export async function getCurrentAccount(): Promise<CurrentAccount | null> {
+export const getCurrentAccount = cache(async (): Promise<CurrentAccount | null> => {
   const userId = await getSessionUserId();
   if (!userId) return null;
 
@@ -26,7 +27,7 @@ export async function getCurrentAccount(): Promise<CurrentAccount | null> {
 
   if (account) after(() => touchLastActive(account.id));
   return { userId, account: account ?? null };
-}
+});
 
 /**
  * Makes sure this user has a users row before anything references it.
