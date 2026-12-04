@@ -1,7 +1,67 @@
 {
-  "generated_at": "2026-12-04T04:57:15.206062+00:00",
-  "total_articles": 22,
+  "generated_at": "2026-12-04T21:19:39.292996+00:00",
+  "total_articles": 28,
   "articles": [
+    {
+      "slug": "indian-stock-market-wrap-2026-12-04",
+      "title": "Indian Stock Market Today: Nifty 50 at 25,698.90, Key Gainers and Sectoral Action (04 December 2026)",
+      "description": "NSE market summary for 04 December 2026: Nifty 50 advanced by +50.40 points. Review top gainers, losers, turnover, and exchange breadth disclosures.",
+      "date": "2026-12-04",
+      "date_str": "04 December 2026",
+      "category": "Market News",
+      "category_badge": "badge-verified",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-encube-live-subscription-bidding-review",
+      "title": "Encube Ethicals Limited IPO Live Status: Subscribed 1.62x, Price Band Rs.625 to Rs.657",
+      "description": "Encube Ethicals Limited IPO is currently open for bidding. Price band is Rs.625 to Rs.657 with issue closing on 07 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-04",
+      "date_str": "04 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-integris-live-subscription-bidding-review",
+      "title": "Integris Medtech Limited IPO Live Status: Subscribed 0.05x, Price Band Rs.450 to Rs.473",
+      "description": "Integris Medtech Limited IPO is currently open for bidding. Price band is Rs.450 to Rs.473 with issue closing on 08 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-04",
+      "date_str": "04 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-tmcindia-live-subscription-bidding-review",
+      "title": "TMC Transformers (India) Limited IPO Live Status: Subscribed 0.08x, Price Band Rs.611 to Rs.642",
+      "description": "TMC Transformers (India) Limited IPO is currently open for bidding. Price band is Rs.611 to Rs.642 with issue closing on 08 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-04",
+      "date_str": "04 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-travelplus-live-subscription-bidding-review",
+      "title": "Travelstack Tech Limited IPO Live Status: Subscribed 0.01x, Price Band Rs.166 to Rs.175",
+      "description": "Travelstack Tech Limited IPO is currently open for bidding. Price band is Rs.166 to Rs.175 with issue closing on 08 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-04",
+      "date_str": "04 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-sbtapes-live-subscription-bidding-review",
+      "title": "Shree Balajee Tapes and Packaging Limited IPO Live Status: Subscribed 0.24x, Price Band Rs.114",
+      "description": "Shree Balajee Tapes and Packaging Limited IPO is currently open for bidding. Price band is Rs.114 with issue closing on 08 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-04",
+      "date_str": "04 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
     {
       "slug": "sme-ipo-market-roundup-nse-emerge-bse-sme-trading-rules",
       "title": "SME IPO Investment Guide: NSE Emerge and BSE SME Trading Rules, Lot Sizes and Market Maker Safeguards",
