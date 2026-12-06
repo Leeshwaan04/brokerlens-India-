@@ -235,11 +235,72 @@ export function InstallAppSection() {
               </p>
             </>
           )}
-          <p aria-live="polite" className="mt-2 text-xs">
+              <p aria-live="polite" className="mt-2 text-xs">
             {note}
           </p>
         </div>
       </div>
     </Card>
+  );
+}
+
+/** Public landing install block highlighting direct Android and iPhone home-screen install (no store needed). */
+export function InstallAppLandingStrip() {
+  const s = useInstallState();
+  const [note, setNote] = useState("");
+  const [iosGuide, setIosGuide] = useState(false);
+
+  if (s?.installed) return null;
+
+  return (
+    <div className="mt-8 rounded-2xl border border-line bg-sub p-5 sm:p-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3.5">
+          <AppIcon />
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-ink">Install Paper Trade on Android &amp; iOS</h2>
+            <p className="mt-1 text-sm text-muted">
+              Open full screen from your home screen in two taps. No app store download needed.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {s?.canPrompt ? (
+            <button
+              type="button"
+              className={buttonClass("primary", "sm")}
+              onClick={async () => {
+                setNote((await promptInstall()) ? "Installed to your home screen." : "You can install any time from Account or Chrome menu.");
+              }}
+            >
+              Install on {s.platform === "android" ? "Android" : "this device"}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={buttonClass("secondary", "sm")}
+              onClick={() => setIosGuide((v) => !v)}
+            >
+              {iosGuide ? "Hide install steps" : "Install steps"}
+            </button>
+          )}
+        </div>
+      </div>
+      {(iosGuide || !s?.canPrompt) && (
+        <div className="mt-4 grid gap-3 border-t border-line pt-4 text-xs text-muted sm:grid-cols-2">
+          <div>
+            <span className="font-semibold text-ink">Android (Chrome):</span> {INSTALL_STEPS.android}
+          </div>
+          <div>
+            <span className="font-semibold text-ink">iPhone &amp; iPad (Safari):</span> {INSTALL_STEPS.ios}
+          </div>
+        </div>
+      )}
+      {note && (
+        <p aria-live="polite" className="mt-2 text-xs text-accent-ink">
+          {note}
+        </p>
+      )}
+    </div>
   );
 }

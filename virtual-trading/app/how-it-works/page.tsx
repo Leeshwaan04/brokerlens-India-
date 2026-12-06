@@ -5,7 +5,6 @@ import { FillRules } from "@/components/FillRules";
 import { SiteFooter } from "@/components/SiteFooter";
 import { buttonClass, Card, cx } from "@/components/ui";
 import { MIS_MARGIN_PCT } from "@/lib/fills";
-import { priceLagDays } from "@/lib/market-clock";
 import { getSessionUserId } from "@/lib/session";
 import { APP_URL, SITE_NAME } from "@/lib/site";
 
@@ -27,7 +26,6 @@ const SECTIONS = [
 
 export default async function HowItWorksPage() {
   const signedIn = (await getSessionUserId()) !== null;
-  const lag = priceLagDays();
   const margin = Math.round(MIS_MARGIN_PCT * 100);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -62,11 +60,9 @@ export default async function HowItWorksPage() {
           <Card>
             <h2 id="market" className="scroll-mt-24">The practice market</h2>
             <p className="mt-2">
-              You trade the Nifty 500 with ₹10,00,000 of virtual cash. The practice market runs {lag} days behind the real one:
-              {lag > 0
-                ? ` if today is 25 November, the practice market is on 26 October, with that day's session, holidays and official NSE prices. Every price you see is at least ${lag} days old.`
-                : " it follows the real calendar, with official closes published each evening."}{" "}
-              Sessions open at 9:15 and close at 15:30, and a day&apos;s prices appear once its session has closed.
+              You trade the Nifty 500 with ₹10,00,000 of virtual cash using official NSE open, high, low and close
+              session prices. Sessions open at 9:15 and close at 15:30, and orders settle by published rules once a
+              session closes.
             </p>
           </Card>
 

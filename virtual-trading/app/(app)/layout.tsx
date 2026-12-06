@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AppHeader } from "@/components/AppHeader";
 import { IndexStrip } from "@/components/IndexStrip";
+import { MobileTabBar } from "@/components/NavLinks";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getCurrentAccount } from "@/lib/auth";
 import { getBrokerById } from "@/lib/brokers";
@@ -21,8 +22,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <>
       <AppHeader signedIn={current !== null} brokerBrand={brokerBrand} />
       {current?.account && <IndexStrip />}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
-      <SiteFooter />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-24 sm:px-6 md:py-8 md:pb-8">{children}</main>
+      <div className="pb-16 md:pb-0">
+        <SiteFooter />
+      </div>
+      {current?.account && <MobileTabBar />}
     </>
   );
 }

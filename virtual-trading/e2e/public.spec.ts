@@ -153,3 +153,14 @@ test("the health check answers signed out and is never cached", async ({ request
   // Nothing beyond the newest close date and the runway.
   expect(Object.keys(body).sort()).toEqual(["db", "latestClose", "ok", "priceRunwayDays", "prices"]);
 });
+
+test("public pages offer Android & iOS Home Screen install without lag jargon", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Install Paper Trade on Android & iOS" })).toBeVisible();
+  await expect(page.getByText(/Android \(Chrome\):/)).toBeVisible();
+  await expect(page.getByText(/iPhone & iPad \(Safari\):/)).toBeVisible();
+  expect(await page.locator("body").innerText()).not.toMatch(/30 days behind|at least 30 days old/i);
+
+  await page.goto("/how-it-works");
+  expect(await page.locator("body").innerText()).not.toMatch(/30 days behind|at least 30 days old/i);
+});

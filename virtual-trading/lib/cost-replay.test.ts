@@ -1,6 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { replayAtBroker, rankBrokersForFills, type ReplayBroker, type ReplayFill } from "./cost-replay";
-import { roundTripCharges } from "./trade-costs";
+import {
+  rankBrokersForFills,
+  rankBrokersForMixedFills,
+  replayAtBroker,
+  replayMisAtBroker,
+  type ReplayBroker,
+  type ReplayFill,
+  type ReplayMisFill,
+} from "./cost-replay";
+import { intradayRoundTrip, roundTripCharges } from "./trade-costs";
 
 // Real figures from pipeline/trade_cost_engine.py BROKER_RATES.
 const FIVE_PAISA = { deliveryFlat: 20, deliveryPct: 0, dpCharge: 14.75, capVerified: false };
@@ -60,5 +68,33 @@ describe("rankBrokersForFills", () => {
     const ranked = rankBrokersForFills(ROUND_TRIP, tied);
     expect(ranked.map((r) => r.brand)).toEqual(["Zerodha", "Alpha", "Beta"]);
     expect(ranked.map((r) => r.rank)).toEqual([1, 2, 2]);
+  });
+});
+
+describe("replayMisAtBroker and rankBrokersForMixedFills", () => {
+  const misFills: ReplayMisFill[] = [{ side: "BUY", entryPrice: 1000, exitPrice: 1000, qty: 100 }];
+  const ZERODHA_MIXED: ReplayBroker = {
+    id: "zerodha",
+    brand: "Zerodha",
+    fees: ZERODHA,
+    intraday: { intradayFlat: 20, intradayPct: 0.0003, capVerified: false },
+  };
+  const GROWW_MIXED: ReplayBroker = {
+    id: "groww",
+    brand: "Groww",
+    fees: { deliveryFlat: 20, deliveryPct: 0.001, dpCharge: 15.93, capVerified: false },
+    intraday: { intradayFlat: 20, intradayPct: 0.001, capVerified: false },
+  };
+
+  it("matches intradayRoundTrip for same-price MIS trades with zero DP charges", () => {
+    const r = replayMisAtBroker(misFills, ZERODHA_MIXED.intraday!);
+    expect(r.dpCharges).toBe(0);
+    expect(r.totalCharges).toBeCloseTo(intradayRoundTrip(1000, 100, ZERODHA_MIXED.intraday!), 2);
+  });
+
+  it("ranks brokers cleanly across combined CNC + MIS trades", () => {
+    const ranked = rankBrokersForMixedFills(ROUND_TRIP, misFills, [GROWW_MIXED, ZERODHA_MIXED]);
+    expect(ranked[0].id).toBe("zerodha");
+    expect(ranked[0].totalCharges).toBeLessThan(ranked[1].totalCharges);
   });
 });

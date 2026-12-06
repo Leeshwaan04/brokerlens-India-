@@ -11,7 +11,7 @@ export function PendingOrders({ orders, compact = false }: { orders: PendingOrde
       {orders.map((o) => (
         <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Pill tone={o.side === "BUY" ? "up" : "down"}>{o.side === "BUY" ? "Buy" : "Sell"}</Pill>
               <span className="font-medium text-ink">
                 <span className="num">{o.qty}</span> {o.symbol}

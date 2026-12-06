@@ -6,48 +6,82 @@ import { track } from "@/lib/events";
 import { getCurrentAccount } from "@/lib/auth";
 import { getAccountSummary } from "@/lib/account-summary";
 import { getAllBrokers, toReplayBroker } from "@/lib/brokers";
-import { rankBrokersForFills, replayAtBroker, type ReplayFill } from "@/lib/cost-replay";
+import {
+  rankBrokersForMixedFills,
+  replayMixedAtBroker,
+  type ReplayFill,
+  type ReplayMisFill,
+} from "@/lib/cost-replay";
+import { intradayFeesFromRow } from "@/lib/trade-costs";
 import { inr } from "@/lib/format";
 import { RankingTable } from "@/components/RankingTable";
-import { AffiliateDisclosure, buttonClass, Card, Notice, PageHeader, Stat } from "@/components/ui";
+import { AffiliateDisclosure, buttonClass, Card, cx, Notice, PageHeader, Stat } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Broker cost replay" };
 
 const SAMPLE_TURNOVER = 1_00_000;
+type Segment = "all" | "cnc" | "mis";
 
-export default async function CostsPage({ searchParams }: { searchParams: Promise<{ switched?: string }> }) {
+export default async function CostsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ switched?: string; segment?: string }>;
+}) {
   const current = await getCurrentAccount();
   if (!current) redirect("/sign-in");
   if (!current.account) redirect("/onboarding/broker");
   const [summary, allBrokers] = await Promise.all([getAccountSummary(current.account), getAllBrokers()]);
   if (!summary) redirect("/onboarding/broker");
 
-  const { switched } = await searchParams;
+  const { switched, segment: rawSegment } = await searchParams;
+  const segment: Segment = rawSegment === "cnc" || rawSegment === "mis" ? rawSegment : "all";
   const byId = new Map(allBrokers.map((b) => [b.id, b]));
   const switchedTo = switched ? byId.get(switched) : undefined;
 
-  // Rank only brokers whose full fee schedule is on file. If the practice
-  // broker is not one of them, it still appears (marked indicative) so the
-  // user can see where it sits, but it never takes a ranked "lowest" spot
-  // on an incomplete schedule.
+  // Rank only brokers whose full fee schedule is on file.
   const rankable = allBrokers.filter((b) => b.feeScheduleComplete);
-  const hasFills = summary.fills.length > 0;
-  const fills: ReplayFill[] = hasFills
-    ? summary.fills
-    : [
-        { side: "BUY", fillPrice: SAMPLE_TURNOVER, qty: 1 },
-        { side: "SELL", fillPrice: SAMPLE_TURNOVER, qty: 1 },
-      ];
+  const hasCnc = summary.fills.length > 0;
+  const hasMis = summary.misFills.length > 0;
+  const hasFills = segment === "cnc" ? hasCnc : segment === "mis" ? hasMis : hasCnc || hasMis;
 
-  const ranked = rankBrokersForFills(fills, rankable.map(toReplayBroker));
-  const yours = replayAtBroker(fills, summary.fees);
+  const cncFills: ReplayFill[] =
+    segment === "mis"
+      ? []
+      : hasFills
+        ? summary.fills
+        : [
+            { side: "BUY", fillPrice: SAMPLE_TURNOVER, qty: 1 },
+            { side: "SELL", fillPrice: SAMPLE_TURNOVER, qty: 1 },
+          ];
+  const misFills: ReplayMisFill[] =
+    segment === "cnc"
+      ? []
+      : hasFills
+        ? summary.misFills
+        : segment === "mis"
+          ? [{ side: "BUY", entryPrice: SAMPLE_TURNOVER, exitPrice: SAMPLE_TURNOVER, qty: 1 }]
+          : [];
+
+  const replayBrokers = rankable.map((b) => ({
+    ...toReplayBroker(b),
+    intraday: intradayFeesFromRow(b),
+  }));
+  const ranked = rankBrokersForMixedFills(cncFills, misFills, replayBrokers);
+  const yours = replayMixedAtBroker(cncFills, misFills, summary.fees, intradayFeesFromRow(summary.broker));
   const currentRanked = ranked.some((r) => r.id === summary.broker.id);
   const rows = currentRanked
     ? ranked
     : [...ranked, { id: summary.broker.id, brand: summary.broker.brand, rank: ranked.length + 1, ...yours }];
   const cheapest = ranked[0];
   const saving = Math.max(0, yours.totalCharges - cheapest.totalCharges);
-  const turnover = hasFills ? summary.turnoverTraded : SAMPLE_TURNOVER * 2;
+
+  const segTurnover =
+    segment === "cnc"
+      ? cncFills.reduce((s, f) => s + f.fillPrice * f.qty, 0)
+      : segment === "mis"
+        ? misFills.reduce((s, f) => s + (f.entryPrice + f.exitPrice) * f.qty, 0)
+        : summary.turnoverTraded;
+  const turnover = hasFills ? segTurnover : SAMPLE_TURNOVER * 2;
   const savingPerLakh = turnover > 0 ? (saving / turnover) * 1_00_000 : 0;
   const yourRank = rows.find((r) => r.id === summary.broker.id)?.rank ?? null;
   const accountId = summary.account.id;
@@ -55,8 +89,9 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
     track(
       "replay_viewed",
       {
-        fills: summary.fills.length,
+        fills: cncFills.length + misFills.length,
         sample: !hasFills,
+        segment,
         your_rank: yourRank,
         saving_bucket: saving < 1 ? "none" : saving < 100 ? "under_100" : saving < 1000 ? "100_1000" : "1000_plus",
       },
@@ -64,16 +99,42 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
     ),
   );
 
+  const segCounts: Record<Segment, string> = {
+    all: `All equity (${summary.fills.length + summary.misFills.length})`,
+    cnc: `Delivery CNC (${summary.fills.length})`,
+    mis: `Intraday MIS (${summary.misFills.length})`,
+  };
+
   return (
     <>
       <PageHeader
         title="Broker cost replay"
         subtitle={
           hasFills
-            ? `Your ${summary.fills.length} filled orders, re-priced under each broker's published delivery fees. Same prices, same quantities, only the fees change.`
-            : "Once your orders fill, this replays them at every broker. Until then, here is a ₹1 lakh buy and later sell."
+            ? `Your ${cncFills.length} delivery legs and ${misFills.length} intraday round-trips, re-priced under each broker's published fees.`
+            : segment === "mis"
+              ? "Once intraday MIS orders fill, this replays them at every broker. Showing a ₹1 lakh intraday round-trip sample."
+              : "Once your orders fill, this replays them at every broker. Until then, here is a ₹1 lakh buy and later sell."
         }
       />
+
+      <div role="tablist" aria-label="Replay segment" className="mb-5 flex flex-wrap gap-2">
+        {(["all", "cnc", "mis"] as const).map((s) => (
+          <Link
+            prefetch={false}
+            key={s}
+            href={s === "all" ? "/costs" : `/costs?segment=${s}`}
+            role="tab"
+            aria-selected={segment === s}
+            className={cx(
+              "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+              segment === s ? "border-accent bg-accent text-invert" : "border-line bg-raised text-muted hover:border-accent hover:text-ink",
+            )}
+          >
+            {segCounts[s]}
+          </Link>
+        ))}
+      </div>
 
       {switchedTo && (
         <div className="mb-6">
@@ -85,7 +146,7 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
       )}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Stat label={`At ${summary.broker.brand}`} value={inr(yours.totalCharges)} sub={hasFills ? "Your practice broker" : "₹1 lakh buy and sell"} />
+        <Stat label={`At ${summary.broker.brand}`} value={inr(yours.totalCharges)} sub={hasFills ? "Your practice broker" : segment === "mis" ? "₹1 lakh intraday sample" : "₹1 lakh buy and sell"} />
         <Stat label={`Lowest: ${cheapest.brand}`} value={inr(cheapest.totalCharges)} sub={`Cheapest of ${ranked.length} fully documented brokers`} tone="text-up" />
         <Stat
           label="You could save"
@@ -95,7 +156,7 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
         />
       </div>
 
-      {hasFills && Math.abs(summary.chargesPaid - yours.totalCharges) > 0.5 && (
+      {segment === "all" && hasFills && Math.abs(summary.chargesPaid - yours.totalCharges) > 0.5 && (
         <p className="mt-3 text-xs text-muted">
           You actually paid {inr(summary.chargesPaid)}, because some orders settled while you practised with a different broker.
           The replay above prices all of them at {summary.broker.brand}.
@@ -128,17 +189,15 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
       <Card className="mt-6">
         <h2 className="font-semibold text-ink">How this is calculated</h2>
         <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-sm text-muted">
-          <li>Each filled order is costed as an equity delivery order at its real fill price, one leg at a time.</li>
+          <li>Delivery (CNC) legs apply STT 0.1% on both sides, stamp duty 0.015% on buys, and DP charges on sells.</li>
+          <li>Intraday (MIS) trades apply STT 0.025% on sell legs, stamp duty 0.003% on buy legs, and zero DP charge.</li>
           <li>
-            Statutory charges are the same at every broker: STT 0.1% on both legs, NSE transaction charges 0.00297%, SEBI
-            fee ₹10 per crore, stamp duty 0.015% on buys, and GST 18% on brokerage and exchange and SEBI fees.
+            Exchange (0.00297%), SEBI (₹10/Cr), and GST (18% on brokerage, exchange, and SEBI) match statutory rates across every broker.
           </li>
-          <li>DP charges apply once per sell order. Annual demat AMC is shown under each broker but not added to the totals.</li>
           <li>
-            Only the {ranked.length} brokers whose full fee schedule BrokerLens holds are ranked. The order is by cost alone
-            and never by partner status.
+            Only the {ranked.length} brokers whose full fee schedule BrokerLens holds are ranked. Annual demat AMC is listed on cards/rows for clarity.
           </li>
-          <li>Fees can change. Confirm current charges on the broker&apos;s own site before opening an account.</li>
+          <li>Multi-segment F&amp;O and MCX brokerage calculators live on BrokerLens tools; simulator execution currently settles NSE Equity Delivery and Intraday MIS.</li>
         </ul>
         <div className="mt-4">
           <AffiliateDisclosure />

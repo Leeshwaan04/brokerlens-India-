@@ -11,7 +11,7 @@ import { getReservations } from "./order-engine";
 import { deliveryFeesFromRow, intradayFeesFromRow, type DeliveryFees } from "./trade-costs";
 import { computeConfidenceScore, MIN_TRADES_FOR_SCORE } from "./scoring";
 import { readinessMilestones, readinessProgress, type Milestone } from "./readiness";
-import type { ReplayFill } from "./cost-replay";
+import type { ReplayFill, ReplayMisFill } from "./cost-replay";
 
 type AccountRow = typeof virtualAccounts.$inferSelect;
 
@@ -55,6 +55,7 @@ export interface AccountSummary {
   ordersFilled: number;
   pending: PendingOrderView[];
   fills: ReplayFill[];
+  misFills: ReplayMisFill[];
   score: ReturnType<typeof computeConfidenceScore>;
   milestones: Milestone[];
   readiness: ReturnType<typeof readinessProgress>;
@@ -88,6 +89,7 @@ export async function getAccountSummary(account: AccountRow, asOf?: string): Pro
         beforeOpen: orders.beforeOpen,
         expiresOn: orders.expiresOn,
         fillPrice: orders.fillPrice,
+        exitPrice: orders.exitPrice,
         grossAmount: orders.grossAmount,
         totalCharges: orders.totalCharges,
       })
@@ -161,6 +163,14 @@ export async function getAccountSummary(account: AccountRow, asOf?: string): Pro
       })),
     // The cost replay compares delivery fee schedules, so it replays delivery fills only.
     fills: filled.filter((o) => o.product === "CNC").map((o) => ({ side: o.side, fillPrice: Number(o.fillPrice), qty: o.qty })),
+    misFills: filled
+      .filter((o) => o.product === "MIS" && o.fillPrice !== null && o.exitPrice !== null)
+      .map((o) => ({
+        side: o.side,
+        entryPrice: Number(o.fillPrice),
+        exitPrice: Number(o.exitPrice),
+        qty: o.qty,
+      })),
     score,
     milestones,
     readiness: readinessProgress(milestones),

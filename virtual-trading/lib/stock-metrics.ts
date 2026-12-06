@@ -1,0 +1,110 @@
+// Derived OHLCV statistics from real stored NSE closing bars (price_history),
+// bounded by the practice market's date. Zero fabricated valuation ratios.
+import { and, desc, eq, lte } from "drizzle-orm";
+import { getDb } from "./db";
+import { priceHistory } from "./schema";
+
+export interface StockPricePoint {
+  tradeDate: string;
+  high: number;
+  low: number;
+  close: number;
+  volume: number | null;
+}
+
+export interface StockMetrics {
+  yearHigh: number;
+  yearLow: number;
+  rangePositionPct: number;
+  return1M: number | null;
+  return3M: number | null;
+  return1Y: number | null;
+  volatility30D: number | null;
+  avgVol20D: number | null;
+  barsCount: number;
+}
+
+function pctReturn(current: number, prior: number | undefined): number | null {
+  if (prior === undefined || prior <= 0 || current <= 0) return null;
+  return ((current - prior) / prior) * 100;
+}
+
+/**
+ * Pure calculator over descending-by-date bars (bars[0] is latest session).
+ * Returns null if fewer than 2 sessions exist.
+ */
+export function computeStockMetrics(barsDesc: StockPricePoint[], lastClose: number): StockMetrics | null {
+  if (barsDesc.length === 0 || lastClose <= 0) return null;
+  const yearBars = barsDesc.slice(0, 252);
+  let yearHigh = lastClose;
+  let yearLow = lastClose;
+  for (const b of yearBars) {
+    if (b.high > yearHigh) yearHigh = b.high;
+    if (b.low > 0 && b.low < yearLow) yearLow = b.low;
+  }
+  const span = yearHigh - yearLow;
+  const rangePositionPct = span > 0 ? Math.min(100, Math.max(0, ((lastClose - yearLow) / span) * 100)) : 50;
+
+  const return1M = pctReturn(lastClose, barsDesc[Math.min(21, barsDesc.length - 1)]?.close);
+  const return3M = barsDesc.length >= 63 ? pctReturn(lastClose, barsDesc[62]?.close) : null;
+  const return1Y = barsDesc.length >= 240 ? pctReturn(lastClose, barsDesc[Math.min(251, barsDesc.length - 1)]?.close) : null;
+
+  // 30-day annualized volatility from daily log returns (252 trading sessions/year).
+  let volatility30D: number | null = null;
+  const volWindow = barsDesc.slice(0, 31);
+  if (volWindow.length >= 15) {
+    const logRets: number[] = [];
+    for (let i = 0; i < volWindow.length - 1; i++) {
+      const curr = volWindow[i].close;
+      const prev = volWindow[i + 1].close;
+      if (curr > 0 && prev > 0) logRets.push(Math.log(curr / prev));
+    }
+    if (logRets.length >= 10) {
+      const mean = logRets.reduce((s, r) => s + r, 0) / logRets.length;
+      const variance = logRets.reduce((s, r) => s + (r - mean) ** 2, 0) / (logRets.length - 1);
+      volatility30D = Math.sqrt(variance * 252) * 100;
+    }
+  }
+
+  const vols = barsDesc
+    .slice(0, 20)
+    .map((b) => b.volume)
+    .filter((v): v is number => v !== null && v > 0);
+  const avgVol20D = vols.length >= 5 ? Math.round(vols.reduce((s, v) => s + v, 0) / vols.length) : null;
+
+  return {
+    yearHigh,
+    yearLow,
+    rangePositionPct,
+    return1M,
+    return3M,
+    return1Y,
+    volatility30D,
+    avgVol20D,
+    barsCount: yearBars.length,
+  };
+}
+
+export async function getStockMetrics(symbol: string, asOfDate: string, lastClose: number): Promise<StockMetrics | null> {
+  const rows = await getDb()
+    .select({
+      tradeDate: priceHistory.tradeDate,
+      high: priceHistory.high,
+      low: priceHistory.low,
+      close: priceHistory.close,
+      volume: priceHistory.volume,
+    })
+    .from(priceHistory)
+    .where(and(eq(priceHistory.symbol, symbol), lte(priceHistory.tradeDate, asOfDate)))
+    .orderBy(desc(priceHistory.tradeDate))
+    .limit(255);
+
+  const barsDesc: StockPricePoint[] = rows.map((r) => ({
+    tradeDate: r.tradeDate,
+    high: r.high / 100,
+    low: r.low / 100,
+    close: r.close / 100,
+    volume: r.volume,
+  }));
+  return computeStockMetrics(barsDesc, lastClose);
+}

@@ -95,9 +95,9 @@ export default async function OrdersPage() {
       )}
 
       {history.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-line">
-          <table className="w-full min-w-[820px] text-sm">
-            <thead className="bg-sub text-left text-xs uppercase tracking-wide text-muted">
+        <div className="md:overflow-x-auto md:rounded-xl md:border md:border-line">
+          <table className="block w-full text-sm md:table md:min-w-[820px]">
+            <thead className="hidden bg-sub text-left text-xs uppercase tracking-wide text-muted md:table-header-group">
               <tr>
                 <th className="px-4 py-3 font-medium">Session</th>
                 <th className="px-4 py-3 font-medium">Stock</th>
@@ -109,44 +109,54 @@ export default async function OrdersPage() {
                 <th className="px-4 py-3 text-right font-medium">Cash in / out</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-line bg-raised">
+            <tbody className="flex flex-col gap-3 md:table-row-group md:divide-y md:divide-line md:bg-raised">
               {history.map(({ order: o, name }) => (
-                <tr key={o.id} className="align-top">
-                  <td className="num whitespace-nowrap px-4 py-3 text-ink">{shortDate(o.targetTradeDate)}</td>
-                  <td className="px-4 py-3">
-                    <div className="font-medium text-ink">{o.symbol}</div>
-                    <div className="max-w-[200px] truncate text-xs text-muted">{name}</div>
+                <tr
+                  key={o.id}
+                  className="grid grid-cols-6 gap-x-2 gap-y-2.5 rounded-xl border border-line bg-raised p-4 align-top md:table-row md:rounded-none md:border-0 md:p-0"
+                >
+                  <td className="num col-span-2 order-3 text-right text-xs text-muted md:table-cell md:whitespace-nowrap md:px-4 md:py-3 md:text-left md:text-sm md:text-ink">
+                    {shortDate(o.targetTradeDate)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="col-span-4 order-1 min-w-0 md:table-cell md:px-4 md:py-3">
+                    <div className="font-medium text-ink">{o.symbol}</div>
+                    <div className="truncate text-xs text-muted md:max-w-[200px]">{name}</div>
+                  </td>
+                  <td className="col-span-4 order-2 min-w-0 md:table-cell md:px-4 md:py-3">
                     <Pill tone={o.side === "BUY" ? "up" : "down"}>{o.side === "BUY" ? "Buy" : "Sell"}</Pill>
-                    <div className="num mt-1 whitespace-nowrap text-xs text-muted">
+                    <div className="num mt-1 text-xs text-muted md:whitespace-nowrap">
                       {o.product === "MIS" ? "Intraday, " : ""}
                       {orderTermsLabel(o)}
                       {o.validity === "GTT" ? ", GTT" : ""}
                       {o.orderType === "MARKET" && o.beforeOpen ? ", at open" : ""}
                     </div>
                   </td>
-                  <td className="num px-4 py-3 text-right text-ink">{o.qty}</td>
-                  <td className="px-4 py-3">
+                  <td className="num col-span-2 order-4 text-ink md:table-cell md:px-4 md:py-3 md:text-right">
+                    <span className="block text-[11px] text-muted md:hidden">Qty</span>
+                    {o.qty}
+                  </td>
+                  <td className="col-span-2 order-1 text-right md:table-cell md:px-4 md:py-3 md:text-left">
                     <Pill tone={STATUS_TONE[o.status]}>{o.status.charAt(0) + o.status.slice(1).toLowerCase()}</Pill>
                     {(o.status === "REJECTED" || o.status === "CANCELLED") && o.rejectionReason && (
-                      <div className="mt-1 max-w-[200px] text-xs text-down">{REJECTION_TEXT[o.rejectionReason] ?? o.rejectionReason.replaceAll("_", " ")}</div>
+                      <div className="mt-1 text-right text-xs text-down md:max-w-[200px] md:text-left">{REJECTION_TEXT[o.rejectionReason] ?? o.rejectionReason.replaceAll("_", " ")}</div>
                     )}
                   </td>
-                  <td className="num px-4 py-3 text-right text-ink">
+                  <td className="num col-span-2 order-4 text-ink md:table-cell md:px-4 md:py-3 md:text-right">
+                    <span className="block text-[11px] text-muted md:hidden">Fill price</span>
                     {money(o.fillPrice)}
                     {o.product === "MIS" && o.exitPrice && (
-                      <div className="whitespace-nowrap text-xs text-muted">
+                      <div className="text-xs text-muted md:whitespace-nowrap">
                         Exit {money(o.exitPrice)}
                         {o.exitReason ? `, ${EXIT_REASON_LABEL[o.exitReason].toLowerCase()}` : ""}
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="col-span-6 order-5 border-t border-line/60 pt-2 md:table-cell md:border-0 md:px-4 md:py-3 md:pt-3 md:text-right">
+                    <span className="mr-2 text-xs text-muted md:hidden">Charges</span>
                     {o.totalCharges ? (
                       <details className="text-left">
-                        <summary className="num cursor-pointer text-right text-ink">{money(o.totalCharges)}</summary>
-                        <dl className="mt-2 grid min-w-[180px] grid-cols-2 gap-x-3 gap-y-0.5 text-xs text-muted">
+                        <summary className="num inline cursor-pointer text-ink md:block md:text-right">{money(o.totalCharges)}</summary>
+                        <dl className="mt-2 grid w-full grid-cols-2 gap-x-3 gap-y-0.5 text-xs text-muted md:min-w-[180px]">
                           <dt>Brokerage</dt><dd className="num text-right">{money(o.brokerage)}</dd>
                           <dt>STT</dt><dd className="num text-right">{money(o.stt)}</dd>
                           <dt>Exchange</dt><dd className="num text-right">{money(o.exchangeCharges)}</dd>
@@ -161,12 +171,14 @@ export default async function OrdersPage() {
                     )}
                   </td>
                   {o.product === "MIS" ? (
-                    <td className={cx("num px-4 py-3 text-right", o.netAmount ? pnlTone(Number(o.netAmount)) : "text-muted")}>
+                    <td className={cx("num col-span-2 order-4 text-right md:table-cell md:px-4 md:py-3", o.netAmount ? pnlTone(Number(o.netAmount)) : "text-muted")}>
+                      <span className="block text-[11px] font-normal text-muted md:hidden">Net P&amp;L</span>
                       {o.netAmount ? signedInr(Number(o.netAmount)) : "-"}
-                      {o.netAmount && <div className="text-xs text-muted">P&amp;L after charges</div>}
+                      {o.netAmount && <div className="hidden text-xs text-muted md:block">P&amp;L after charges</div>}
                     </td>
                   ) : (
-                    <td className={cx("num px-4 py-3 text-right", o.netAmount ? (o.side === "BUY" ? "text-down" : "text-up") : "text-muted")}>
+                    <td className={cx("num col-span-2 order-4 text-right md:table-cell md:px-4 md:py-3", o.netAmount ? (o.side === "BUY" ? "text-down" : "text-up") : "text-muted")}>
+                      <span className="block text-[11px] font-normal text-muted md:hidden">Cash</span>
                       {o.netAmount ? `${o.side === "BUY" ? "-" : "+"}${money(o.netAmount)}` : "-"}
                     </td>
                   )}

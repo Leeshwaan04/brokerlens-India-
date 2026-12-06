@@ -73,7 +73,7 @@ test("the trade screen shows the quote, chart, market watch and order window", a
   // The interactive studio replaces the plain closes chart once it loads.
   await expect(page.locator('[data-testid="chart-studio"] .blc-canvas').or(page.getByText(/Closes, last \d+ sessions/))).toBeVisible();
   await expect(page.getByText("Order window").first()).toBeVisible();
-  await expect(page.getByText(/Practice market|Oct|Nov/).first()).toBeVisible();
+  await expect(page.getByText(/Session:|Practice market|Oct|Nov|Dec|Jan/).first()).toBeVisible();
 });
 
 test("the chart studio: types, indicators and timeframes work, and nothing after the practice date is drawn", async () => {
@@ -358,12 +358,17 @@ test("the admin page does not exist for a normal user", async () => {
   expect(res?.status()).toBe(404);
 });
 
-test("the trade screen fits a phone without sideways scrolling", async () => {
+test("all core screens fit a phone without sideways scrolling and show bottom mobile tabs", async () => {
   await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/dashboard", "/trade?symbol=RELIANCE", "/portfolio", "/orders", "/costs", "/plus", "/account"]) {
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `horizontal overflow on ${path}`).toBeLessThanOrEqual(0);
+    await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+  }
   await page.goto("/trade?symbol=RELIANCE");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
   await expect(page.getByText("Order window").first()).toBeVisible();
+  await expect(page.getByText("Price stats & history")).toBeVisible();
   await page.setViewportSize({ width: 1400, height: 900 });
 });
 

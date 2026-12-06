@@ -9,6 +9,7 @@ import { rankBrokersForFills } from "@/lib/cost-replay";
 import { latestTradeDates } from "@/lib/prices";
 import { inr, inrWhole, shortDate } from "@/lib/format";
 import { AppHeader } from "@/components/AppHeader";
+import { InstallAppLandingStrip } from "@/components/AppInstall";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RankingTable } from "@/components/RankingTable";
 import { buttonClass, cx } from "@/components/ui";
@@ -40,8 +41,8 @@ const FAQ = [
     a: "No. Orders never reach an exchange, no real money moves and no broker account is opened. Virtual profits cannot be withdrawn.",
   },
   {
-    q: "Where do the prices come from, and why are they not live?",
-    a: "Prices are NSE's official open, high, low and close for each session. The practice market runs 30 days behind the real one, so every price is at least 30 days old, and orders fill against those official prices by published rules.",
+    q: "Where do the prices come from?",
+    a: "Prices are NSE's official open, high, low and close for each session, and orders fill against those official prices by published rules once a session closes.",
   },
   {
     q: "What can I practise?",
@@ -193,6 +194,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </li>
             ))}
           </ol>
+          <InstallAppLandingStrip />
         </section>
 
         <section id="compare" className="scroll-mt-24 border-t border-line bg-raised">
@@ -227,7 +229,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             </div>
             <p className="mt-3 text-xs text-muted">
               Ranked across the {ranked.length} brokers whose full fee schedule BrokerLens holds, by cost alone.
-              {dates[0] ? ` Practice prices currently run to the ${shortDate(dates[0])} NSE close.` : ""}
+              {dates[0] ? ` Session closes currently run to ${shortDate(dates[0])}.` : ""}
             </p>
 
             <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-accent p-6 text-invert sm:flex-row sm:items-center">

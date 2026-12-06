@@ -21,6 +21,9 @@ import { PendingOrders } from "@/components/PendingOrders";
 import { PriceChart } from "@/components/PriceChart";
 import { ChartStudio } from "@/components/ChartStudio";
 import { TradeHotkeys } from "@/components/TradeHotkeys";
+import { MobileTradeDock } from "@/components/MobileTradeDock";
+import { StockMetricsCard } from "@/components/StockMetricsCard";
+import { getStockMetrics } from "@/lib/stock-metrics";
 import { buttonClass, Card, CardTitle, cx, PageHeader, Pill } from "@/components/ui";
 import { toggleWatchlistAction } from "../actions";
 
@@ -101,7 +104,7 @@ export default async function TradePage({
 
   // The selected stock's last session and its recent closes, never past the
   // practice market's date (stockClose is already bounded by it).
-  const [bar, history] =
+  const [bar, history, metrics] =
     stock && stockClose
       ? await Promise.all([
           db
@@ -117,8 +120,9 @@ export default async function TradePage({
             .orderBy(desc(dailyPrices.tradeDate))
             .limit(60)
             .then((r) => r.map((x) => ({ date: x.date, close: Number(x.close) })).reverse()),
+          getStockMetrics(stock.symbol, stockClose.tradeDate, stockClose.close),
         ])
-      : [undefined, []];
+      : [undefined, [], null];
 
   // Market watch: your watchlist first, then popular names you do not watch.
   const watchSymbols = new Set(watchRows.map((w) => w.symbol));
@@ -190,6 +194,11 @@ export default async function TradePage({
           </div>
         }
       />
+
+      {/* Mobile/tablet quick search at top when a symbol is open so traders don't scroll past the ticket to switch stocks. */}
+      <div className="mb-4 xl:hidden">
+        <StockSearch autoFocus={!stock} placeholder="Search Nifty 500 stocks..." />
+      </div>
 
       {/* Terminal layout. Phone: quote, order window, market watch. Large:
           quote and market watch beside a sticky order window. Extra large:
@@ -281,6 +290,10 @@ export default async function TradePage({
                 </div>
               )}
 
+              {stockClose && (
+                <StockMetricsCard metrics={metrics} lastClose={stockClose.close} isin={stock.isin} indices={stock.indexMembership} />
+              )}
+
               {holding && (
                 <div className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-4 text-sm">
                   <div>
@@ -324,7 +337,7 @@ export default async function TradePage({
           )}
         </section>
 
-        <div className="[grid-area:ticket]">
+        <div id="order-window" className="scroll-mt-24 [grid-area:ticket]">
           <div className="lg:sticky lg:top-24">
             {stock && stockClose ? (
               <Card>
@@ -363,6 +376,7 @@ export default async function TradePage({
           </div>
         </div>
       </div>
+      {stock && stockClose && <MobileTradeDock symbol={stock.symbol} lastClose={stockClose.close} freeShares={freeShares} />}
     </>
   );
 }
