@@ -54,7 +54,12 @@ export default async function AccountPage() {
             <dt className="text-muted">Starting cash</dt>
             <dd className="num text-ink">{inr(Number(current.account.startingBalance))}</dd>
             <dt className="text-muted">Portfolio started</dt>
-            <dd className="text-ink">{started}</dd>
+            <dd className="text-ink">
+              {started}{" "}
+              <Link prefetch={false} href="/performance" className="text-accent-ink hover:underline">
+                Performance
+              </Link>
+            </dd>
           </dl>
           <p className="mt-4 text-xs text-muted">
             What we store and why is in the{" "}

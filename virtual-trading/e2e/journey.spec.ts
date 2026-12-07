@@ -369,6 +369,14 @@ test("all core screens fit a phone without sideways scrolling and show bottom mo
   await page.goto("/trade?symbol=RELIANCE");
   await expect(page.getByText("Order window").first()).toBeVisible();
   await expect(page.getByText("Price stats & history")).toBeVisible();
+
+  // At tablet width (768px), MobileTabBar is hidden and MobileTradeDock must rest flush on the bottom edge.
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
+  const dockBox = await page.getByTestId("mobile-trade-dock").boundingBox();
+  expect(dockBox).not.toBeNull();
+  expect(Math.abs(dockBox!.y + dockBox!.height - 1024)).toBeLessThanOrEqual(2);
+
   await page.setViewportSize({ width: 1400, height: 900 });
 });
 

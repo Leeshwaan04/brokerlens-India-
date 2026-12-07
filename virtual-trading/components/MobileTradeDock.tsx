@@ -22,7 +22,10 @@ export function MobileTradeDock({
   }
 
   return (
-    <div className="tap-clean fixed inset-x-0 bottom-[calc(3.85rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-raised/95 px-3 py-2 backdrop-blur lg:hidden">
+    <div
+      data-testid="mobile-trade-dock"
+      className="tap-clean fixed inset-x-0 bottom-[calc(3.85rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-raised/95 px-3 py-2 backdrop-blur md:bottom-0 md:pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
+    >
       <div className="mx-auto flex max-w-lg items-center gap-2">
         <div className="min-w-0 flex-1">
           <div className="truncate text-xs font-semibold text-ink">{symbol}</div>

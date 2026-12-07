@@ -235,7 +235,7 @@ export function InstallAppSection() {
               </p>
             </>
           )}
-              <p aria-live="polite" className="mt-2 text-xs">
+          <p aria-live="polite" className="mt-2 text-xs">
             {note}
           </p>
         </div>
@@ -264,25 +264,30 @@ export function InstallAppLandingStrip() {
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {s?.canPrompt ? (
-            <button
-              type="button"
-              className={buttonClass("primary", "sm")}
-              onClick={async () => {
-                setNote((await promptInstall()) ? "Installed to your home screen." : "You can install any time from Account or Chrome menu.");
-              }}
-            >
-              Install on {s.platform === "android" ? "Android" : "this device"}
-            </button>
+            <>
+              <button
+                type="button"
+                className={buttonClass("primary", "sm")}
+                onClick={async () => {
+                  setNote((await promptInstall()) ? "Installed to your home screen." : "You can install any time from Account or Chrome menu.");
+                }}
+              >
+                Install on {s.platform === "android" ? "Android" : "this device"}
+              </button>
+              <button
+                type="button"
+                className={buttonClass("ghost", "sm")}
+                onClick={() => setIosGuide((v) => !v)}
+              >
+                {iosGuide ? "Hide steps" : "Manual steps"}
+              </button>
+            </>
           ) : (
-            <button
-              type="button"
-              className={buttonClass("secondary", "sm")}
-              onClick={() => setIosGuide((v) => !v)}
-            >
-              {iosGuide ? "Hide install steps" : "Install steps"}
-            </button>
+            <span className="rounded-full border border-line bg-raised px-3 py-1 text-xs font-medium text-muted">
+              No app store needed
+            </span>
           )}
         </div>
       </div>
