@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T15:02:37.760366+00:00",
+  "generated_at": "2026-12-08T23:54:34.577256+00:00",
   "total_articles": 32,
   "articles": [
     {
@@ -10,46 +10,6 @@
       "date_str": "08 December 2026",
       "category": "Market News",
       "category_badge": "badge-verified",
-      "read_time": "1 min read"
-    },
-    {
-      "slug": "ipo-integris-live-subscription-bidding-review",
-      "title": "Integris Medtech Limited IPO Live Status: Subscribed 1.43x, Price Band Rs 450 to Rs.473",
-      "description": "Integris Medtech Limited IPO is currently open for bidding. Price band is Rs 450 to Rs.473 with issue closing on 08 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-08",
-      "date_str": "08 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
-      "read_time": "1 min read"
-    },
-    {
-      "slug": "ipo-tmcindia-live-subscription-bidding-review",
-      "title": "TMC Transformers (India) Limited IPO Live Status: Subscribed 1.85x, Price Band Rs. 611 to Rs. 642",
-      "description": "TMC Transformers (India) Limited IPO is currently open for bidding. Price band is Rs. 611 to Rs. 642 with issue closing on 08 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-08",
-      "date_str": "08 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
-      "read_time": "1 min read"
-    },
-    {
-      "slug": "ipo-travelplus-live-subscription-bidding-review",
-      "title": "Travelstack Tech Limited IPO Live Status: Subscribed 0.60x, Price Band Rs. 166 to Rs. 175",
-      "description": "Travelstack Tech Limited IPO is currently open for bidding. Price band is Rs. 166 to Rs. 175 with issue closing on 08 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-08",
-      "date_str": "08 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
-      "read_time": "1 min read"
-    },
-    {
-      "slug": "ipo-sbtapes-live-subscription-bidding-review",
-      "title": "Shree Balajee Tapes and Packaging Limited IPO Live Status: Subscribed 2.54x, Price Band Rs.114",
-      "description": "Shree Balajee Tapes and Packaging Limited IPO is currently open for bidding. Price band is Rs.114 with issue closing on 08 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-08",
-      "date_str": "08 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
       "read_time": "1 min read"
     },
     {
@@ -96,6 +56,46 @@
       "slug": "ipo-milegears-live-subscription-bidding-review",
       "title": "Milestone Gears Limited IPO Live Status: Subscribed 0.01x, Price Band Rs.211 to Rs.222",
       "description": "Milestone Gears Limited IPO is currently open for bidding. Price band is Rs.211 to Rs.222 with issue closing on 10 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-08",
+      "date_str": "08 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-incrdfin-live-subscription-bidding-review",
+      "title": "InCred Holdings Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.123 to Rs.130",
+      "description": "InCred Holdings Limited IPO is currently open for bidding. Price band is Rs.123 to Rs.130 with issue closing on 11 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-08",
+      "date_str": "08 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-veritasfin-live-subscription-bidding-review",
+      "title": "Veritas Finance Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.333 to Rs.351",
+      "description": "Veritas Finance Limited IPO is currently open for bidding. Price band is Rs.333 to Rs.351 with issue closing on 11 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-08",
+      "date_str": "08 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-acol-live-subscription-bidding-review",
+      "title": "Aditya Creative Ornaments Limited IPO Live Status: Subscribed Bidding underway, Price Band Rs.101 to Rs.106",
+      "description": "Aditya Creative Ornaments Limited IPO is currently open for bidding. Price band is Rs.101 to Rs.106 with issue closing on 11 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-08",
+      "date_str": "08 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-aelncd4-live-subscription-bidding-review",
+      "title": "Adani Enterprises Limited IPO Live Status: Subscribed Bidding underway, Price Band Rs.1000",
+      "description": "Adani Enterprises Limited IPO is currently open for bidding. Price band is Rs.1000 with issue closing on 22 December 2026. Track live subscription numbers and broker application procedures.",
       "date": "2026-12-08",
       "date_str": "08 December 2026",
       "category": "IPO Bulletin",
