@@ -22,11 +22,13 @@ export function AppHeader({
         <Link prefetch={false} href={signedIn ? "/dashboard" : "/"} className="flex shrink-0 items-center gap-2 text-ink">
           <LensMark />
           <span className="text-sm font-semibold tracking-tight sm:text-base">BrokerLens</span>
-          <span className="hidden text-sm text-muted md:inline">Virtual Trading</span>
+          <span className="hidden text-sm text-muted xl:inline">Virtual Trading</span>
         </Link>
 
         {signedIn && showNav && (
-          <div className="hidden md:block md:flex-1">
+          // min-w-0: the links scroll within their space instead of pushing
+          // Account and the user menu off the screen.
+          <div className="hidden min-w-0 md:block md:flex-1">
             <NavLinks />
           </div>
         )}
@@ -34,14 +36,6 @@ export function AppHeader({
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           {signedIn ? (
             <>
-              <div className="hidden sm:flex">
-                <MarketClock />
-              </div>
-              {brokerBrand && (
-                <Link prefetch={false} href="/broker" className="hidden text-sm text-muted hover:text-ink lg:inline" title="Change practice broker">
-                  Practising with <span className="font-medium text-ink">{brokerBrand}</span>
-                </Link>
-              )}
               <ThemeToggle />
               <Link prefetch={false} href="/account" className="whitespace-nowrap text-xs font-medium text-muted hover:text-ink sm:text-sm">
                 Account
@@ -61,6 +55,20 @@ export function AppHeader({
           )}
         </div>
       </div>
+      {signedIn && (
+        // The practice date and broker get their own slim line at every width,
+        // so the header row keeps room for all six links.
+        <div className="border-t border-line">
+          <div data-testid="market-context" className="mx-auto flex max-w-6xl items-center justify-center gap-x-4 px-3 py-1 sm:justify-end sm:px-6">
+            <MarketClock bare />
+            {brokerBrand && (
+              <Link prefetch={false} href="/broker" className="hidden text-xs text-muted hover:text-ink sm:inline" title="Change practice broker">
+                Practising with <span className="font-medium text-ink">{brokerBrand}</span>
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

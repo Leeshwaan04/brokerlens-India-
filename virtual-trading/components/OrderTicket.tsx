@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState } from "react";
+import { useActionState, useEffect, useEffectEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import { placeOrderAction, type OrderActionState } from "@/app/(app)/actions";
 import {
@@ -193,20 +193,21 @@ export function OrderTicket(props: Props) {
     if (orderType === "SL_M") setPriceText((lastClose * (s === "SELL" ? 0.97 : 1.03)).toFixed(2));
   };
 
+  // The phone dock's Buy and Sell go through the ticket's own rules (the
+  // stop-loss trigger flips side, intraday picks a price), exactly as tapping
+  // the ticket's buttons would, always with the latest state.
+  const fromDock = useEffectEvent((requested: "BUY" | "SELL") => {
+    if (requested === "SELL" && freeShares === 0 && product === "CNC") chooseProduct("MIS");
+    chooseSide(requested);
+  });
   useEffect(() => {
     const onDockSide = (e: Event) => {
       const requested = (e as CustomEvent<{ side?: "BUY" | "SELL" }>).detail?.side;
-      if (requested !== "BUY" && requested !== "SELL") return;
-      if (requested === "SELL" && freeShares === 0 && product === "CNC") {
-        setProduct("MIS");
-        setValidity("DAY");
-        if (orderType === "MARKET" && !props.beforeOpen) setOrderType("LIMIT");
-      }
-      setSide(requested);
+      if (requested === "BUY" || requested === "SELL") fromDock(requested);
     };
     window.addEventListener("bl:trade-side", onDockSide);
     return () => window.removeEventListener("bl:trade-side", onDockSide);
-  }, [freeShares, product, orderType, props.beforeOpen]);
+  }, []);
 
   // Several brokers often tie (every free-delivery broker costs the same on a
   // buy), so report how many share the lowest charge instead of implying the

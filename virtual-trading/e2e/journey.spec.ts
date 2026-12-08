@@ -459,6 +459,37 @@ test("all core screens fit a phone without sideways scrolling and show bottom mo
   await page.setViewportSize({ width: 1400, height: 900 });
 });
 
+test("the header fits tablets and laptops, and phones still show the practice date", async () => {
+  test.setTimeout(180_000); // eight page loads at four widths; slow late in a full WebKit run
+  for (const width of [768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/dashboard", "/trade?symbol=RELIANCE"]) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `horizontal overflow on ${path} at ${width}px`).toBeLessThanOrEqual(0);
+      // Account must be fully on screen, not pushed off the right edge by the nav.
+      const account = await page.getByRole("banner").getByRole("link", { name: "Account" }).boundingBox();
+      expect(account, `Account link at ${width}px`).not.toBeNull();
+      expect(account!.x + account!.width).toBeLessThanOrEqual(width);
+      // And every one of the six links is fully showing, none scrolled out of the nav.
+      const nav = page.getByRole("navigation", { name: "Main" });
+      const box = (await nav.boundingBox())!;
+      for (const link of await nav.getByRole("link").all()) {
+        const l = (await link.boundingBox())!;
+        expect(l.x, `${await link.textContent()} at ${width}px`).toBeGreaterThanOrEqual(box.x - 1);
+        expect(l.x + l.width, `${await link.textContent()} at ${width}px`).toBeLessThanOrEqual(box.x + box.width + 1);
+      }
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/dashboard");
+  const phoneDate = page.getByTestId("market-context");
+  await expect(phoneDate).toBeVisible();
+  await expect(phoneDate).toContainText(/\d{1,2} [A-Z][a-z]{2} 20\d\d/);
+  await expect(page.getByRole("link", { name: "Your performance, score and Nifty 50 comparison" })).toBeVisible();
+  await page.setViewportSize({ width: 1400, height: 900 });
+});
+
 test("the app installs from the browser: Android button, iPhone steps, offline screen when installed", async ({ browser }) => {
   const ANDROID = "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
   const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
@@ -493,7 +524,7 @@ test("the app installs from the browser: Android button, iPhone steps, offline s
   expect((await sql(`select count(*)::int n from events where name = 'app_installed' and account_id = $1`, [await accountId()]))[0].n).toBe(1);
   await android.close();
 
-  // iPhone: Safari never offers an install, so the card explains the two taps, and "Not now" sticks.
+  // iPhone: Safari never offers an install, so the card explains the steps, and "Not now" sticks.
   const iphone = await browser.newContext({ ...phone, userAgent: IPHONE });
   const i = await iphone.newPage();
   i.on("pageerror", (e) => errors.push(e.message));

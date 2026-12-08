@@ -95,6 +95,12 @@ export default async function DashboardPage() {
           sub={s.turnoverTraded > 0 ? `${((s.chargesPaid / s.turnoverTraded) * 100).toFixed(2)}% of the value you traded` : "Brokerage, taxes and fees"}
         />
       </div>
+      {/* Phones have no Performance tab, so the dashboard links to it. */}
+      <p className="mt-3 text-sm">
+        <Link prefetch={false} href="/performance" className="font-medium text-accent-ink underline-offset-2 hover:underline">
+          Your performance, score and Nifty 50 comparison
+        </Link>
+      </p>
 
       {s.pending.length > 0 && (
         <Card className="mt-6">

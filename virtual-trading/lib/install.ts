@@ -18,5 +18,14 @@ export const INSTALL_STEPS: Record<InstallPlatform, string> = {
   desktop: "In Chrome or Edge, use the install icon at the right of the address bar.",
 };
 
+/** Event the page fires when an install offer arrives or is used up. */
+export const INSTALL_CHANGE_EVENT = "bl-install-change";
+
+/**
+ * Runs in <head> (app/layout.tsx), before React: Chrome can offer the install
+ * before the page is interactive, and an offer missed then never comes back.
+ */
+export const INSTALL_CAPTURE_SCRIPT = `window.addEventListener("beforeinstallprompt",function(e){window.__blInstallPrompt=e;try{window.dispatchEvent(new Event(${JSON.stringify("bl-install-change")}))}catch(_){}});`;
+
 /** How long "Not now" hides the dashboard card. */
 export const INSTALL_HIDE_DAYS = 30;

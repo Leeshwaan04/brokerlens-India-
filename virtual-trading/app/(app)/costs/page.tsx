@@ -75,12 +75,11 @@ export default async function CostsPage({
   const cheapest = ranked[0];
   const saving = Math.max(0, yours.totalCharges - cheapest.totalCharges);
 
-  const segTurnover =
-    segment === "cnc"
-      ? cncFills.reduce((s, f) => s + f.fillPrice * f.qty, 0)
-      : segment === "mis"
-        ? misFills.reduce((s, f) => s + (f.entryPrice + f.exitPrice) * f.qty, 0)
-        : summary.turnoverTraded;
+  // Traded value counts every leg (an intraday round trip is a buy and a
+  // sell), the same way in every tab, so "per Rs 1 lakh traded" agrees.
+  const cncTurnover = cncFills.reduce((s, f) => s + f.fillPrice * f.qty, 0);
+  const misTurnover = misFills.reduce((s, f) => s + (f.entryPrice + f.exitPrice) * f.qty, 0);
+  const segTurnover = segment === "cnc" ? cncTurnover : segment === "mis" ? misTurnover : cncTurnover + misTurnover;
   const turnover = hasFills ? segTurnover : SAMPLE_TURNOVER * 2;
   const savingPerLakh = turnover > 0 ? (saving / turnover) * 1_00_000 : 0;
   const yourRank = rows.find((r) => r.id === summary.broker.id)?.rank ?? null;
@@ -118,14 +117,13 @@ export default async function CostsPage({
         }
       />
 
-      <div role="tablist" aria-label="Replay segment" className="mb-5 flex flex-wrap gap-2">
+      <nav aria-label="Replay segment" className="mb-5 flex flex-wrap gap-2">
         {(["all", "cnc", "mis"] as const).map((s) => (
           <Link
             prefetch={false}
             key={s}
             href={s === "all" ? "/costs" : `/costs?segment=${s}`}
-            role="tab"
-            aria-selected={segment === s}
+            aria-current={segment === s ? "page" : undefined}
             className={cx(
               "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
               segment === s ? "border-accent bg-accent text-invert" : "border-line bg-raised text-muted hover:border-accent hover:text-ink",
@@ -134,7 +132,7 @@ export default async function CostsPage({
             {segCounts[s]}
           </Link>
         ))}
-      </div>
+      </nav>
 
       {switchedTo && (
         <div className="mb-6">
@@ -195,9 +193,11 @@ export default async function CostsPage({
             Exchange (0.00297%), SEBI (₹10/Cr), and GST (18% on brokerage, exchange, and SEBI) match statutory rates across every broker.
           </li>
           <li>
-            Only the {ranked.length} brokers whose full fee schedule BrokerLens holds are ranked. Annual demat AMC is listed on cards/rows for clarity.
+            Only the {ranked.length} brokers whose full fee schedule BrokerLens holds are ranked. Annual demat AMC is shown under each broker but
+            not added to the totals.
           </li>
-          <li>Multi-segment F&amp;O and MCX brokerage calculators live on BrokerLens tools; simulator execution currently settles NSE Equity Delivery and Intraday MIS.</li>
+          <li>The practice market settles NSE equity delivery (CNC) and intraday (MIS) only; F&amp;O and commodities are not covered here.</li>
+          <li>Fees can change. Confirm current charges on the broker&apos;s own site before opening an account.</li>
         </ul>
         <div className="mt-4">
           <AffiliateDisclosure />

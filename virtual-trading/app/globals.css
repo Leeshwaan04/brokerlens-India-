@@ -149,3 +149,81 @@ body {
 .tap-clean {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Tap feedback while a link waits for the server (components/NavLinks.tsx):
+   hidden for the first 100ms, so fast navigations show nothing. */
+.link-hint {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.link-hint-top {
+  top: 0;
+}
+.link-hint-bottom {
+  bottom: 0;
+}
+.link-hint.is-pending {
+  animation:
+    link-hint-show 0.15s ease 0.1s forwards,
+    link-hint-pulse 1s ease-in-out 0.25s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-hint.is-pending {
+    animation: link-hint-show 0s linear 0.1s forwards;
+  }
+}
+@keyframes link-hint-show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes link-hint-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* A row that scrolls sideways without showing a scrollbar (the desktop nav). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* viewport-fit=cover: keep content clear of a notch or camera in landscape. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Room under the footer for the fixed bottom bars, so Privacy and Terms can
+   always be scrolled into view: the tab bar below md, plus the trade dock
+   (on /trade) below lg. */
+.app-footer-pad {
+  padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .app-footer-pad {
+    padding-bottom: 0;
+  }
+  body:has([data-testid="mobile-trade-dock"]) .app-footer-pad {
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 767px) {
+  body:has([data-testid="mobile-trade-dock"]) .app-footer-pad {
+    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 1024px) {
+  body:has([data-testid="mobile-trade-dock"]) .app-footer-pad {
+    padding-bottom: 0;
+  }
+}

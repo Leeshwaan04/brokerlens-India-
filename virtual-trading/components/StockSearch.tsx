@@ -20,6 +20,16 @@ export function StockSearch({ autoFocus = false, placeholder }: { autoFocus?: bo
   const [active, setActive] = useState(-1);
   const [searched, setSearched] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  // The trade page has two search boxes, one hidden at each width. Only a
+  // visible one takes focus, and only if nothing else has it yet.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!autoFocus || !el || el.offsetParent === null) return;
+    const busy = document.activeElement;
+    if (busy && busy !== document.body && busy.matches("input, textarea, select")) return;
+    el.focus();
+  }, [autoFocus]);
 
   function onQueryChange(value: string) {
     setQuery(value);
@@ -93,7 +103,7 @@ export function StockSearch({ autoFocus = false, placeholder }: { autoFocus?: bo
         aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-        autoFocus={autoFocus}
+        ref={inputRef}
         autoComplete="off"
         data-hotkey-search
         value={query}

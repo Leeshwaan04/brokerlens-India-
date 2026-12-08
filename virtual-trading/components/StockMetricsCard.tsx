@@ -1,5 +1,5 @@
 import type { StockMetrics } from "@/lib/stock-metrics";
-import { inr, pnlTone, signedPct } from "@/lib/format";
+import { inr, pnlTone, shortDate, signedPct } from "@/lib/format";
 import { cx, Pill } from "./ui";
 
 export function StockMetricsCard({
@@ -36,7 +36,7 @@ export function StockMetricsCard({
           <div className="mt-3 rounded-xl border border-line bg-sub p-3">
             <div className="flex items-center justify-between text-xs text-muted">
               <span>52W Low {inr(metrics.yearLow)}</span>
-              <span className="font-medium text-ink">Current {inr(lastClose)}</span>
+              <span className="font-medium text-ink">Last close {inr(lastClose)}</span>
               <span>52W High {inr(metrics.yearHigh)}</span>
             </div>
             <div className="relative mt-2 h-2 rounded-full bg-line">
@@ -79,6 +79,13 @@ export function StockMetricsCard({
               </dd>
             </div>
           </dl>
+          {metrics.unadjusted && metrics.unadjusted.length > 0 && (
+            <p className="mt-2 text-xs text-muted">
+              Prices are adjusted for splits and bonus issues of 2:1 or more. A large one-day fall on{" "}
+              {metrics.unadjusted.slice(-3).map(shortDate).join(", ")} was not adjusted: it may be a smaller bonus issue or a real
+              market move, so the figures above may include it.
+            </p>
+          )}
         </>
       )}
     </div>

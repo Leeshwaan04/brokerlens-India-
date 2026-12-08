@@ -11,7 +11,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { trackAppEventAction } from "@/app/app-events-actions";
-import { INSTALL_HIDE_DAYS, INSTALL_STEPS, installPlatform, type InstallPlatform } from "@/lib/install";
+import { INSTALL_CHANGE_EVENT, INSTALL_HIDE_DAYS, INSTALL_STEPS, installPlatform, type InstallPlatform } from "@/lib/install";
 import { buttonClass, Card, CardTitle } from "./ui";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -25,7 +25,7 @@ declare global {
   }
 }
 
-const CHANGE = "bl-install-change";
+const CHANGE = INSTALL_CHANGE_EVENT;
 const HIDE_KEY = "vt_install_hidden_until";
 const OPENED_KEY = "vt_app_opened_on";
 
@@ -260,7 +260,7 @@ export function InstallAppLandingStrip() {
           <div className="min-w-0">
             <h2 className="text-base font-semibold text-ink">Install Paper Trade on Android &amp; iOS</h2>
             <p className="mt-1 text-sm text-muted">
-              Open full screen from your home screen in two taps. No app store download needed.
+              Open it full screen from your home screen. No app store download needed.
             </p>
           </div>
         </div>
@@ -301,11 +301,10 @@ export function InstallAppLandingStrip() {
           </div>
         </div>
       )}
-      {note && (
-        <p aria-live="polite" className="mt-2 text-xs text-accent-ink">
-          {note}
-        </p>
-      )}
+      {/* Always mounted, so screen readers announce the note when it appears. */}
+      <p aria-live="polite" className="mt-2 text-xs text-accent-ink">
+        {note}
+      </p>
     </div>
   );
 }

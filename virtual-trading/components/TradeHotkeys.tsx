@@ -21,7 +21,8 @@ export function TradeHotkeys({ symbols, current, side }: { symbols: string[]; cu
 
       const target = current ?? symbols[0];
       if (e.key === "/") {
-        const input = document.querySelector<HTMLInputElement>("[data-hotkey-search]");
+        // The first search box that is actually showing at this width.
+        const input = Array.from(document.querySelectorAll<HTMLInputElement>("[data-hotkey-search]")).find((el) => el.offsetParent !== null);
         if (input) {
           e.preventDefault();
           input.focus();

@@ -38,6 +38,7 @@ describe("computeStockMetrics", () => {
     }));
     const m = computeStockMetrics(short, 150);
     expect(m).not.toBeNull();
+    expect(m!.return1M).toBeNull(); // ten sessions are not a month
     expect(m!.return3M).toBeNull();
     expect(m!.return1Y).toBeNull();
     expect(m!.volatility30D).toBeNull();
