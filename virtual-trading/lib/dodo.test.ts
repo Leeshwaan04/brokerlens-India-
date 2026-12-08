@@ -8,6 +8,7 @@ const base = {
   DODO_PAYMENTS_API_KEY: "dodo_test_abc123",
   DODO_PRODUCT_PLUS_MONTH: "pdt_month01",
   DODO_PRODUCT_PLUS_YEAR: "pdt_year001",
+  DODO_PAYMENTS_WEBHOOK_KEY: "whsec_dGVzdA==",
 };
 
 describe("dodoConfig", () => {
@@ -41,6 +42,17 @@ describe("dodoConfig", () => {
     const legacy = { ...base, DODO_PAYMENTS_API_KEY: "legacykey123" };
     expect(dodoConfig({ ...legacy, DODO_MODE: "live", NODE_ENV: "production" })).toMatchObject({ mode: "live" });
     expect(dodoConfig({ ...legacy, NODE_ENV: "production" })).toBeNull();
+  });
+  it("keeps live payments off without the webhook key: buyers who never come back would be charged and not granted", () => {
+    const live = { ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz", NODE_ENV: "production" };
+    expect(dodoConfig(live)).not.toBeNull();
+    expect(dodoConfig({ ...live, DODO_PAYMENTS_WEBHOOK_KEY: undefined })).toBeNull();
+    expect(dodoConfig({ ...live, DODO_PAYMENTS_WEBHOOK_KEY: "  " })).toBeNull();
+  });
+  it("has a switch that pauses new checkouts only", () => {
+    expect(dodoConfig(base)!.checkoutOff).toBe(false);
+    expect(dodoConfig({ ...base, DODO_CHECKOUT_OFF: "true" })!.checkoutOff).toBe(true);
+    expect(dodoConfig({ ...base, DODO_CHECKOUT_OFF: "yes" })!.checkoutOff).toBe(false);
   });
   it("is open to everyone unless a user list is set (a live trial run can use one too)", () => {
     const open = dodoConfig({ ...base, DODO_PAYMENTS_API_KEY: "dodo_live_xyz" })!;

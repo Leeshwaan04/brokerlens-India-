@@ -20,6 +20,7 @@ export async function POST(request: Request) {
   const cfg = dodoConfig();
   if (!cfg) return NextResponse.json({ error: "Payments are not set up yet." }, { status: 503 });
   if (!dodoOpenTo(cfg, userId)) return NextResponse.json({ error: "Payments are not open yet." }, { status: 403 });
+  if (cfg.checkoutOff) return NextResponse.json({ error: "New payments are paused for a little while. Please try again later." }, { status: 503 });
 
   const body = await request.json().catch(() => null);
   const plan = body?.plan;

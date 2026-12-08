@@ -15,7 +15,7 @@
 //
 // Plain fetch and Web Crypto only, so this runs on Node and on Workers.
 
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { getDb } from "./db";
 import { track } from "./events";
 import { grantPlus, isPlanId, PLANS, safeEqual, type ConfirmResult, type PlanId } from "./billing";
@@ -31,6 +31,13 @@ export interface DodoConfig {
   webhookSecret: string | null;
   /** When set, only these user ids may start a checkout (a trial run before opening to everyone). */
   onlyUserIds: string[] | null;
+  /**
+   * DODO_CHECKOUT_OFF=true: no new checkouts, while confirming, the webhook
+   * and refunds keep working, so payments already made still grant. This is
+   * the rollback switch (LAUNCH.md 12a-dodo); removing the key would also
+   * strand payments in flight.
+   */
+  checkoutOff: boolean;
 }
 
 const PRODUCT_ID = /^[A-Za-z0-9_-]{4,64}$/;
@@ -58,13 +65,18 @@ export function dodoConfig(env: Env = process.env): DodoConfig | null {
   // cards. So there it counts as payments off unless it is opted in AND
   // limited to named users (the owner's own trial run).
   if (mode === "test" && env.NODE_ENV === "production" && (env.DODO_ALLOW_TEST_MODE !== "true" || only.length === 0)) return null;
+  // Live money needs the webhook: without it a buyer who never comes back to
+  // the site is charged and never granted, and refunds are never applied.
+  const webhookSecret = env.DODO_PAYMENTS_WEBHOOK_KEY?.trim() || null;
+  if (mode === "live" && !webhookSecret) return null;
   return {
     apiKey,
     mode,
     baseUrl: mode === "live" ? "https://live.dodopayments.com" : "https://test.dodopayments.com",
     products: { plus_month: month, plus_year: year },
-    webhookSecret: env.DODO_PAYMENTS_WEBHOOK_KEY?.trim() || null,
+    webhookSecret,
     onlyUserIds: only.length ? only : null,
+    checkoutOff: env.DODO_CHECKOUT_OFF?.trim() === "true",
   };
 }
 
@@ -122,6 +134,16 @@ export async function verifyDodoWebhook(
 
 const DODO_FETCH_TIMEOUT_MS = 8_000;
 
+/** A Dodo API call that answered with an error status (never carries the response body). */
+export class DodoApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
 async function dodo<T>(cfg: DodoConfig, path: string, init?: { method?: string; body?: unknown }): Promise<T> {
   const res = await fetch(`${cfg.baseUrl}${path}`, {
     method: init?.method ?? "GET",
@@ -131,8 +153,46 @@ async function dodo<T>(cfg: DodoConfig, path: string, init?: { method?: string; 
   });
   const json = (await res.json().catch(() => ({}))) as T & { message?: string; error?: string };
   // Never include the response body in the error: it can echo request details.
-  if (!res.ok) throw new Error(`Dodo ${init?.method ?? "GET"} ${path.replace(/[0-9a-z_-]{12,}/gi, ":id")} failed (${res.status})`);
+  if (!res.ok) throw new DodoApiError(`Dodo ${init?.method ?? "GET"} ${path.replace(/[0-9a-z_-]{12,}/gi, ":id")} failed (${res.status})`, res.status);
   return json;
+}
+
+interface DodoProduct {
+  is_recurring?: boolean;
+  price?: { type?: string; price?: number; currency?: string; tax_inclusive?: boolean; pay_what_you_want?: boolean } | null;
+}
+
+const PRODUCT_CHECK_MS = 10 * 60_000;
+const productChecks = new Map<string, { ok: boolean; at: number }>();
+
+/**
+ * Whether the Dodo product for a plan charges exactly what /plus shows: the
+ * plan price in INR, tax included, once, with no pay-what-you-want. Read from
+ * Dodo and kept for 10 minutes. A wrong product (swapped ids, a price edited
+ * in Dodo, tax added on top) stops checkouts and is flagged, instead of
+ * charging people something other than the price they saw.
+ */
+export async function dodoProductMatchesPlan(cfg: DodoConfig, plan: PlanId, now = Date.now()): Promise<boolean> {
+  const productId = cfg.products[plan];
+  const cached = productChecks.get(`${cfg.mode}:${productId}`);
+  if (cached && now - cached.at < PRODUCT_CHECK_MS) return cached.ok;
+  const product = await dodo<DodoProduct>(cfg, `/products/${encodeURIComponent(productId)}`);
+  const price = product.price ?? {};
+  const ok =
+    !product.is_recurring &&
+    price.type === "one_time_price" &&
+    price.price === PLANS[plan].amountPaise &&
+    price.currency === "INR" &&
+    price.tax_inclusive === true &&
+    !price.pay_what_you_want;
+  productChecks.set(`${cfg.mode}:${productId}`, { ok, at: now });
+  if (!ok) await recordPaymentIssue("product_does_not_match_plan", { mode: cfg.mode, plan });
+  return ok;
+}
+
+/** Test hook: forget cached product checks. */
+export function resetDodoProductChecksForTests(): void {
+  productChecks.clear();
 }
 
 /** Records a payment row and creates a hosted Dodo checkout for a plan. */
@@ -143,6 +203,7 @@ export async function createDodoCheckout(
   opts: { email: string; name: string; returnUrl: string },
 ): Promise<{ checkoutUrl: string; label: string }> {
   const p = PLANS[plan];
+  if (!(await dodoProductMatchesPlan(cfg, plan))) throw new Error("Dodo product does not match the plan");
   const db = getDb();
   const paymentRowId = crypto.randomUUID();
   const [row] = await db
@@ -190,6 +251,8 @@ interface DodoPayment {
   product_cart?: { product_id?: string; quantity?: number }[] | null;
   discounts?: unknown[] | null;
   discount_id?: string | null;
+  refunds?: { status?: string }[] | null;
+  disputes?: unknown[] | null;
 }
 
 /**
@@ -246,16 +309,26 @@ export async function confirmDodoPayment(
     return { ok: false, reason: "mismatch" };
   }
   if (payment.status !== "succeeded") return { ok: false, reason: "not_paid" };
-  // Dodo is the merchant of record and may add tax to the price, so the total
-  // can exceed our plan price but never fall below it. When Dodo lists what
-  // was bought, it must be exactly one of the product configured for this
-  // plan, with no discount applied.
+  // Money that has already gone back (a refund, or a chargeback opened) must
+  // never be granted, even if the grant comes late: the checkout is closed.
+  const moneyBack =
+    (payment.refunds ?? []).some((r) => r?.status !== "failed") || (payment.disputes?.length ?? 0) > 0;
+  if (moneyBack && row.status === "created") {
+    await getDb().update(payments).set({ status: "failed" }).where(and(eq(payments.id, row.id), eq(payments.status, "created")));
+    await issue("refunded_or_disputed_before_grant", row.plan);
+    return { ok: false, reason: "not_grantable" };
+  }
+  // The buyer must have paid at least the plan price in INR, for exactly one
+  // of the product configured for this plan, with no discount. Products are
+  // tax inclusive, so the total should equal the price; more than that is
+  // still granted (the buyer paid) but flagged, since they were charged more
+  // than /plus showed.
   const expected = isPlanId(row.plan) ? cfg.products[row.plan] : null;
   const cart = payment.product_cart;
   const cartOk = !cart || (cart.length === 1 && cart[0]?.product_id === expected && (cart[0]?.quantity ?? 1) === 1);
   const discounted = (payment.discounts?.length ?? 0) > 0 || !!payment.discount_id;
   if (
-    (payment.currency && payment.currency !== row.currency) ||
+    payment.currency !== row.currency ||
     typeof payment.total_amount !== "number" ||
     payment.total_amount < row.amountPaise ||
     !cartOk ||
@@ -269,6 +342,8 @@ export async function confirmDodoPayment(
       ? ({ ok: false, reason: "duplicate_payment" } as const)
       : await grantPlus(row.razorpayOrderId, paymentId);
   if (!result.ok && result.reason === "duplicate_payment") await issue("second_payment_on_paid_checkout", row.plan);
+  if (!result.ok && result.reason === "not_grantable") await issue("paid_on_closed_checkout", row.plan);
+  if (result.ok && !result.alreadyGranted && payment.total_amount > row.amountPaise) await issue("charged_more_than_plan_price", row.plan);
   return result;
 }
 
@@ -297,7 +372,10 @@ interface DodoDispute {
  */
 async function takeBackPass(ledgerId: string, providerPaymentId: string): Promise<"revoked" | "already" | "unknown_payment"> {
   return getDb().transaction(async (tx) => {
-    const [row] = await tx.select().from(payments).where(eq(payments.razorpayPaymentId, providerPaymentId)).limit(1);
+    const [row] = await tx.select().from(payments).where(eq(payments.razorpayPaymentId, providerPaymentId)).limit(1).for("update");
+    // A payment's days come off once: a refund and a lost chargeback on the
+    // same payment take nothing the second time.
+    if (row?.status === "refunded") return "already";
     if (!row?.userId || row.status !== "paid") return "unknown_payment";
     const [first] = await tx.insert(webhookEvents).values({ id: ledgerId, source: "dodo" }).onConflictDoNothing().returning();
     if (!first) return "already";
@@ -306,14 +384,34 @@ async function takeBackPass(ledgerId: string, providerPaymentId: string): Promis
       .update(users)
       .set({ plusUntil: sql`greatest(now(), ${users.plusUntil} - make_interval(days => ${days}))` })
       .where(eq(users.id, row.userId));
+    await tx.update(payments).set({ status: "refunded" }).where(eq(payments.id, row.id));
     return "revoked";
   });
+}
+
+/**
+ * Money went back on a payment that was never granted (the buyer never came
+ * back and the webhook missed it, say): close its checkout so a late confirm
+ * or a resent payment.succeeded can never grant Plus for it.
+ */
+async function closeUngrantedCheckout(cfg: DodoConfig, providerPaymentId: string): Promise<boolean> {
+  const payment = await dodo<DodoPayment>(cfg, `/payments/${encodeURIComponent(providerPaymentId)}`);
+  const ref = payment.metadata?.order_ref;
+  if (typeof ref !== "string" || !UUID.test(ref)) return false;
+  const closed = await getDb()
+    .update(payments)
+    .set({ status: "failed" })
+    .where(and(eq(payments.id, ref), eq(payments.status, "created")))
+    .returning({ id: payments.id });
+  return closed.length > 0;
 }
 
 /** refund.succeeded: read the refund back from Dodo, then take the pass's days off (full refunds only). */
 export async function handleDodoRefund(cfg: DodoConfig, refundId: string): Promise<string> {
   const refund = await dodo<DodoRefund>(cfg, `/refunds/${encodeURIComponent(refundId)}`);
-  if (refund.status !== "succeeded" || typeof refund.payment_id !== "string") return "ignored";
+  if (typeof refund.payment_id !== "string") return "ignored";
+  // The event says succeeded; if the API does not agree yet, let Dodo retry.
+  if (refund.status !== "succeeded") throw new Error("refund not settled yet; retry");
   if (refund.is_partial) {
     // A partial refund is a goodwill gesture the owner chose; Plus stays as it is.
     await recordPaymentIssue("partial_refund", { mode: cfg.mode, paymentId: refund.payment_id, via: "webhook" });
@@ -321,17 +419,27 @@ export async function handleDodoRefund(cfg: DodoConfig, refundId: string): Promi
   }
   const outcome = await takeBackPass(`dodo-refund:${refundId}`, refund.payment_id);
   if (outcome === "revoked") await track("payment_refunded", { provider: "dodo", mode: cfg.mode });
-  if (outcome === "unknown_payment") await recordPaymentIssue("refund_for_unknown_payment", { mode: cfg.mode, paymentId: refund.payment_id, via: "webhook" });
+  if (outcome === "unknown_payment") {
+    const closed = await closeUngrantedCheckout(cfg, refund.payment_id);
+    await recordPaymentIssue(closed ? "refunded_before_grant" : "refund_for_unknown_payment", { mode: cfg.mode, paymentId: refund.payment_id, via: "webhook" });
+  }
   return outcome;
 }
 
 /** dispute.*: a lost or accepted chargeback takes the pass's days off; an opened one is flagged for the owner. */
-export async function handleDodoDispute(cfg: DodoConfig, disputeId: string): Promise<string> {
+export async function handleDodoDispute(cfg: DodoConfig, disputeId: string, eventType?: string): Promise<string> {
   const d = await dodo<DodoDispute>(cfg, `/disputes/${encodeURIComponent(disputeId)}`);
   if (typeof d.payment_id !== "string") return "ignored";
+  // A "lost" or "accepted" event the API does not show yet: let Dodo retry.
+  const expected = eventType === "dispute.lost" ? "dispute_lost" : eventType === "dispute.accepted" ? "dispute_accepted" : null;
+  if (expected && d.dispute_status !== expected) throw new Error("dispute not settled yet; retry");
   if (d.dispute_status === "dispute_lost" || d.dispute_status === "dispute_accepted") {
     const outcome = await takeBackPass(`dodo-dispute:${disputeId}`, d.payment_id);
     if (outcome === "revoked") await track("payment_disputed", { provider: "dodo", mode: cfg.mode, status: d.dispute_status });
+    if (outcome === "unknown_payment") {
+      const closed = await closeUngrantedCheckout(cfg, d.payment_id);
+      await recordPaymentIssue(closed ? "refunded_or_disputed_before_grant" : "dispute_for_unknown_payment", { mode: cfg.mode, paymentId: d.payment_id, via: "webhook" });
+    }
     return outcome;
   }
   if (d.dispute_status === "dispute_opened") {

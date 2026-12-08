@@ -7,7 +7,7 @@
 //
 // URL pattern, parsing, and the walk-back-a-day-at-a-time behavior for a
 // not-yet-published day all mirror _bhavcopy_day() in
-// /Users/sumitbagewadi/Documents/Brokerlens-India/pipeline/sources/nse.py.
+// pipeline/sources/nse.py (at the repository root).
 
 import { unzipSync } from "fflate";
 

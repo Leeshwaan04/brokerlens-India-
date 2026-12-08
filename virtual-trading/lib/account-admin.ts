@@ -1,7 +1,8 @@
 // Starting over, and deleting everything a user has, in one transaction each.
 
-import { and, eq, inArray, ne } from "drizzle-orm";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { getDb } from "./db";
+import { trialClaimHash } from "./trial";
 import {
   chartLayouts,
   ctaClicks,
@@ -11,6 +12,7 @@ import {
   payments,
   performanceSnapshots,
   realizedPnlEvents,
+  trialClaims,
   users,
   virtualAccounts,
   watchlistItems,
@@ -42,6 +44,10 @@ export async function resetPortfolio(accountId: string): Promise<void> {
  * link to the account is removed, so nothing left identifies the person.
  */
 export async function deleteUserData(userId: string): Promise<boolean> {
+  // The address's trial claim, made before the transaction (it may record the
+  // key check on first use). Null without a usable address or key.
+  const [person] = await getDb().select({ email: users.email }).from(users).where(eq(users.id, userId)).limit(1);
+  const claim = person ? await trialClaimHash(person.email).catch(() => null) : null;
   return getDb().transaction(async (tx) => {
     const accounts = await tx.select({ id: virtualAccounts.id }).from(virtualAccounts).where(eq(virtualAccounts.userId, userId));
     const ids = accounts.map((a) => a.id);
@@ -60,6 +66,20 @@ export async function deleteUserData(userId: string): Promise<boolean> {
     await tx.delete(payments).where(and(eq(payments.userId, userId), ne(payments.status, "paid")));
     await tx.update(payments).set({ userId: null }).where(eq(payments.userId, userId));
     await tx.delete(chartLayouts).where(eq(chartLayouts.userId, userId));
+    // The trial claim stays, so the address cannot start a second free trial,
+    // but nothing links it to this account any more, and only its month is
+    // kept. An address with no claim yet (an account from before claims
+    // existed) gets one now, so deleting can never reopen the trial.
+    await tx
+      .update(trialClaims)
+      .set({ userId: null, claimedAt: sql`date_trunc('month', ${trialClaims.claimedAt})` })
+      .where(eq(trialClaims.userId, userId));
+    if (claim) {
+      await tx
+        .insert(trialClaims)
+        .values({ emailHash: claim, userId: null, claimedAt: sql`date_trunc('month', now())` })
+        .onConflictDoNothing({ target: trialClaims.emailHash });
+    }
     const deleted = await tx.delete(users).where(eq(users.id, userId)).returning({ id: users.id });
     return deleted.length > 0 || ids.length > 0;
   });

@@ -229,6 +229,37 @@ installable name). There is no app store listing.
   people sign in once more inside it. Check sign-in on a real iPhone after
   changes to Clerk settings.
 
+## 10e. One free Plus trial per email address (from December 2026)
+
+Every new account gets Plus free for 7 days, once per email address: deleting
+the account and signing up again with the same address, or a variant of it
+(any case, a `+tag`, Gmail dots), gives no second trial.
+
+- `trial_claims` (migration 0010) holds an HMAC-SHA256 of each normalised
+  address that has had a trial, never the address. `lib/trial.ts` claims it
+  on sign-up (Clerk webhook or onboarding, whichever comes first; both get the
+  same end date). Account deletion clears the claim's `user_id` and keeps the
+  row, as the privacy notice says.
+- The key is the worker secret `TRIAL_CLAIM_KEY`, with a copy in
+  `~/.config/brokerlens-paper/prod.env`. **Never change it**: every address
+  would look new and could claim again. If it is missing, no trial is given
+  (and an error is logged), so a lost key can never reopen repeat trials.
+- `scripts/backfill-trial-claims.mts` (run once after migration 0010, safe to
+  re-run, prints counts only) recorded claims for accounts that existed before.
+- Locally: put any 64-hex-character `TRIAL_CLAIM_KEY` in `.env.local`
+  (`openssl rand -hex 32`); the e2e run needs it.
+- A row `check:<code>` in trial_claims records a fingerprint of the key in
+  use. With a different key, no trial is given and `/api/health` shows
+  `"trials":"off"`. Fix by restoring the original key from prod.env, never by
+  deleting the check row (that would let every address claim again).
+- Deleting an account also records a claim for its address if it had none
+  (accounts from before claims existed), and keeps only the claim's month.
+
+Rollout order (once): apply migration 0010 and re-run the lockdown script;
+set the `TRIAL_CLAIM_KEY` secret (and copy it to prod.env); deploy; run the
+backfill straight away (it is safe to re-run). Code that uses the table must
+not reach `main` before the migration, since every push deploys.
+
 ## 10a. Monitoring (live since 26 Nov 2026)
 
 - `GET /api/health` (public, never cached): 200 with `ok`, `db`, the newest
@@ -335,10 +366,12 @@ unlinked from the person, as tax records must be kept.
 
 Dodo replaced Razorpay (12a above is kept for history). The code is ready for live mode: `DODO_MODE` is `"live"` in `wrangler.jsonc`, checkout hides the discount box and currency picker, a payment is granted only if Dodo reports the configured product once at the plan price in INR, and refunds or lost chargebacks take the pass's days back (once). Anything that needs a person (paid but not granted, a second charge on one checkout, a partial refund, an opened dispute) is listed under "Payment alerts" on `/admin` and logged as `payment_issue`.
 
-Until the owner finishes steps 1 to 4, payments stay off: the code refuses to run with no key, or with a key whose `dodo_live_` / `dodo_test_` prefix disagrees with `DODO_MODE`.
+Until the owner finishes steps 1 to 4, payments stay off: the code refuses to run with no key, with a key whose `dodo_live_` / `dodo_test_` prefix disagrees with `DODO_MODE`, or (live mode) with no `DODO_PAYMENTS_WEBHOOK_KEY`, since without the webhook a buyer who never returns to the site would be charged and never granted.
+
+Before every checkout the app reads the plan's product back from Dodo and starts no checkout unless it charges exactly Rs 99 or Rs 799, in INR, tax inclusive, once (checked at most every 10 minutes). A mismatch is listed under "Payment alerts" as `product_does_not_match_plan`. On confirmation the buyer must have paid at least the plan price in INR; more than that is granted but flagged (`charged_more_than_plan_price`). A payment whose money already went back (a refund or a chargeback) is never granted, and its checkout is closed for good. A refund and a lost chargeback on the same payment take its days off once (the payment row becomes `refunded`).
 
 1. **Live mode on Dodo (Owner).** Finish business verification so the account can take live payments. In **live mode**, create two one-time products: "BrokerLens Plus, 1 month" Rs 99 and "BrokerLens Plus, 12 months" Rs 799, currency INR, **tax inclusive** (so the buyer pays exactly the price shown on /plus). Test-mode products do not exist in live mode; copy the two live product ids.
-2. **Live webhook (Owner).** Live mode, Developer, Webhooks: endpoint `https://paper.brokerlens.in/api/webhooks/dodo`, events `payment.succeeded`, `payment.failed`, `refund.succeeded` and every `dispute.*` event. Copy its signing secret.
+2. **Live webhook (Owner).** Live mode, Developer, Webhooks: endpoint `https://paper.brokerlens.in/api/webhooks/dodo`, events `payment.succeeded`, `payment.failed`, `refund.succeeded` and every `dispute.*` event. Copy its signing secret: it must start with `whsec_` (a secret without that prefix is used as raw text and every delivery fails; failures are logged as "dodo webhook signature check failed"). Send a test event from Dodo and check the delivery log shows 200.
 3. **Worker secrets (Owner, in your own terminal; never paste keys into chat or files).** From `virtual-trading/`:
    ```
    npx wrangler secret put DODO_PAYMENTS_API_KEY       # the live key, starts dodo_live_
@@ -349,10 +382,10 @@ Until the owner finishes steps 1 to 4, payments stay off: the code refuses to ru
    ```
    Keep `DODO_ONLY_USER_IDS` (your own user id) for now: live checkout opens only to you.
 4. **Refund terms published (Owner decision, Agent ships the page).** The /plus page links to them beside the pay buttons.
-5. **Live smoke test (Owner, real money).** Buy the Rs 99 month pass on paper.brokerlens.in. Check: /plus shows the new end date, /admin "Plus payments" shows 1 live paid, Dodo emailed the invoice. Then refund it in Dodo's dashboard and check that /plus loses those 30 days and /admin lists "Refunded (Plus days removed)".
+5. **Live smoke test (Owner, real money).** Buy the Rs 99 month pass on paper.brokerlens.in, and **close the tab on Dodo's success page before it returns you to the site**, so that only the webhook can grant it. Check: /plus shows the new end date, /admin "Plus payments" shows 1 live paid, Dodo emailed the invoice. Then refund it in Dodo's dashboard and check that /plus loses those 30 days and /admin lists "Refunded (Plus days removed)".
 6. **Open to everyone (Owner says go; either runs it).** `npx wrangler secret delete DODO_ONLY_USER_IDS`. Watch `/admin` "Payment alerts" daily for the first weeks.
 
-Rollback: `npx wrangler secret delete DODO_PAYMENTS_API_KEY` turns payments off at once (existing Plus passes are untouched).
+Rollback: `echo true | npx wrangler secret put DODO_CHECKOUT_OFF` stops new checkouts at once, while payments already made (checkout pages still open, UPI still clearing) are still confirmed, granted and refunded through the webhook. `npx wrangler secret delete DODO_CHECKOUT_OFF` reopens. Deleting `DODO_PAYMENTS_API_KEY` turns everything off, including those in-flight payments, so keep it for emergencies. Existing Plus passes are untouched either way.
 
 ## 12b. Abuse limits at Cloudflare (Owner, in the dashboard)
 

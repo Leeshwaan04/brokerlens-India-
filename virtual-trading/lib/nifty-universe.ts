@@ -2,7 +2,7 @@
 // the Nifty 500 is the stock universe (it contains the other two), and each
 // stock records which of the three it belongs to.
 // Same archive host and INDEX_FILES pattern as
-// /Users/sumitbagewadi/Documents/Brokerlens-India/pipeline/sources/nse.py's
+// pipeline/sources/nse.py's
 // index_universe(), but fetched independently, not via pipeline/.
 
 const ARCH = "https://nsearchives.nseindia.com";

@@ -34,7 +34,7 @@ const STEPS = [
 const FAQ = [
   {
     q: "Is BrokerLens Virtual Trading free?",
-    a: "Yes. Practising is free: ₹10 lakh of virtual cash, every order type and both delivery and intraday. An optional Plus pass adds more chart indicators, chart layouts saved across your devices, and a downloadable statement of your practice trades, and every new account gets Plus free for its first 7 days.",
+    a: "Yes. Practising is free: ₹10 lakh of virtual cash, every order type and both delivery and intraday. An optional Plus pass adds more chart indicators, chart layouts saved across your devices, and a downloadable statement of your practice trades, and every new account gets Plus free for its first 7 days (one free trial per email address).",
   },
   {
     q: "Is any real money involved, or a real broker account?",

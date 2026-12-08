@@ -6,7 +6,7 @@ import { users, virtualAccounts } from "./schema";
 import { after } from "next/server";
 import { devAuthUserId, getSessionUserId } from "./session";
 import { touchLastActive } from "./events";
-import { trialPlusUntil } from "./billing";
+import { claimTrial } from "./trial";
 
 export interface CurrentAccount {
   userId: string;
@@ -44,13 +44,16 @@ export async function ensureUserRow(userId: string): Promise<void> {
   let email = "";
   let displayName: string | null = null;
   if (devAuthUserId()) {
-    email = "dev@localhost";
+    // One address per local test user, so each can have its own trial.
+    email = `${userId}@localhost`;
     displayName = "Local developer";
   } else {
     const u = await currentUser();
     email = u?.primaryEmailAddress?.emailAddress ?? u?.emailAddresses?.[0]?.emailAddress ?? "";
     displayName = [u?.firstName, u?.lastName].filter(Boolean).join(" ") || null;
   }
-  // A new account starts with the free Plus trial; an existing row (from the Clerk webhook) is left as it is.
-  await db.insert(users).values({ id: userId, email, displayName, plusUntil: trialPlusUntil() }).onConflictDoNothing({ target: users.id });
+  // The free Plus trial, unless this email address has had one before
+  // (lib/trial.ts); an existing row (from the Clerk webhook) is left as it is.
+  const plusUntil = await claimTrial(userId, email);
+  await db.insert(users).values({ id: userId, email, displayName, plusUntil }).onConflictDoNothing({ target: users.id });
 }

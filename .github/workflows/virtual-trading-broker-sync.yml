@@ -1,8 +1,8 @@
 name: Virtual Trading broker-rates sync
 
 # Monthly, explicit, reviewable sync of virtual-trading/seed/broker-rates.json
-# from pipeline.trade_cost_engine.BROKER_RATES (see
-# /Users/sumitbagewadi/.claude/plans/graceful-painting-neumann.md section 6).
+# from pipeline.trade_cost_engine.BROKER_RATES (the app's original build plan,
+# section 6).
 # Runs from the repo root so `import pipeline.trade_cost_engine` resolves,
 # then upserts broker_catalog in the virtual-trading app's own database.
 # Fee data changes infrequently, so monthly is enough; workflow_dispatch

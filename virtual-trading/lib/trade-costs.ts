@@ -1,8 +1,8 @@
 // Per-leg equity delivery charge math.
 //
 // Ported from (does not call, and must be kept in sync by hand with) the
-// statutory rate constants in /Users/sumitbagewadi/Documents/Brokerlens-India
-// /pipeline/trade_cost_engine.py. That file's calculate_trade_fees() computes
+// statutory rate constants in pipeline/trade_cost_engine.py (at the
+// repository root). That file's calculate_trade_fees() computes
 // a round trip (buy and sell at the SAME price, same day). Here, buy and sell
 // legs settle on different calendar days at different real closing prices, so
 // each leg is computed independently rather than reused as one round-trip

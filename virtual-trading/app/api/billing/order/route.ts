@@ -3,6 +3,7 @@ import { crossSiteRejection } from "@/lib/request-guard";
 import { and, count, eq, gte } from "drizzle-orm";
 import { ensureUserRow, getCurrentAccount } from "@/lib/auth";
 import { createPlusOrder, isPlanId, razorpayConfig } from "@/lib/billing";
+import { dodoConfig } from "@/lib/dodo";
 import { getDb } from "@/lib/db";
 import { track } from "@/lib/events";
 import { payments, users } from "@/lib/schema";
@@ -15,6 +16,9 @@ export async function POST(request: Request) {
   if (refused) return refused;
   const userId = await getSessionUserId();
   if (!userId) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  // Dodo is the payment provider whenever it is configured; these Razorpay
+  // routes are then retired, so they can never sell Plus around Dodo's checks.
+  if (dodoConfig()) return NextResponse.json({ error: "This payment route is retired." }, { status: 410 });
   const cfg = razorpayConfig();
   if (!cfg) return NextResponse.json({ error: "Payments are not set up yet." }, { status: 503 });
 

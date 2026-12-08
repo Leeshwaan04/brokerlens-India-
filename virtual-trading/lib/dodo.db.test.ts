@@ -24,12 +24,14 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     products: { plus_month: "pdt_month01", plus_year: "pdt_year001" },
     webhookSecret: null,
     onlyUserIds: null,
+    checkoutOff: false,
   };
   let client: pg.Client;
   let createDodoCheckout: typeof import("./dodo").createDodoCheckout;
   let confirmDodoPayment: typeof import("./dodo").confirmDodoPayment;
   let handleDodoRefund: typeof import("./dodo").handleDodoRefund;
   let handleDodoDispute: typeof import("./dodo").handleDodoDispute;
+  let resetDodoProductChecksForTests: typeof import("./dodo").resetDodoProductChecksForTests;
   const startedAt = new Date();
   const rows: string[] = [];
 
@@ -53,6 +55,10 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
       const hit = Object.entries(byPath).find(([path]) => url.includes(path));
       return hit ? new Response(JSON.stringify(hit[1]), { status: 200 }) : new Response("{}", { status: 404 });
     });
+  const product = (amountPaise: number) => ({
+    is_recurring: false,
+    price: { type: "one_time_price", price: amountPaise, currency: "INR", tax_inclusive: true, pay_what_you_want: false },
+  });
   const issues = async (reason: string) =>
     Number(
       (await client.query(`select count(*) from events where name = 'payment_issue' and props->>'reason' = $1 and created_at >= $2`, [reason, startedAt]))
@@ -65,12 +71,13 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     await client.query(`delete from payments where user_id = $1`, [USER]);
     await client.query(`delete from users where id = $1`, [USER]);
     await client.query(`insert into users (id, email) values ($1, 'dodo-unit@example.test')`, [USER]);
-    ({ createDodoCheckout, confirmDodoPayment, handleDodoRefund, handleDodoDispute } = await import("./dodo"));
+    ({ createDodoCheckout, confirmDodoPayment, handleDodoRefund, handleDodoDispute, resetDodoProductChecksForTests } = await import("./dodo"));
   });
   afterAll(async () => {
     vi.restoreAllMocks();
     await client.query(`delete from events where name in ('payment_issue','payment_refunded','payment_disputed') and created_at >= $1`, [startedAt]);
     await client.query(`delete from webhook_events where id like 'dodo-refund:rf_unit%' or id like 'dodo-dispute:dp_unit%'`);
+    resetDodoProductChecksForTests();
     await client.query(`delete from payments where user_id = $1`, [USER]);
     await client.query(`delete from users where id = $1`, [USER]);
     await client.end();
@@ -88,10 +95,12 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     expect((await plusUntil())!.getTime()).toBe(until.getTime()); // not extended twice
   });
 
-  it("accepts a total above the plan price (tax added by the merchant of record) but not below", async () => {
+  it("grants but flags a total above the plan price (the buyer paid more than /plus showed), and refuses one below", async () => {
     const id = await newRow();
+    const before = await issues("charged_more_than_plan_price");
     fake({ payment_id: "pay_tax_001", status: "succeeded", currency: "INR", total_amount: 11682, metadata: { order_ref: id } });
     expect(await confirmDodoPayment(cfg, "pay_tax_001", { userId: USER })).toMatchObject({ ok: true });
+    expect(await issues("charged_more_than_plan_price")).toBe(before + 1);
     const low = await newRow();
     fake({ payment_id: "pay_low_001", status: "succeeded", currency: "INR", total_amount: 5000, metadata: { order_ref: low } });
     expect(await confirmDodoPayment(cfg, "pay_low_001", { userId: USER })).toEqual({ ok: false, reason: "mismatch" });
@@ -180,7 +189,8 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     fakeApi({ "/refunds/rf_unit_002": { refund_id: "rf_unit_002", payment_id: "pay_rf_002", status: "succeeded", is_partial: true } });
     expect(await handleDodoRefund(cfg, "rf_unit_002")).toBe("partial");
     fakeApi({ "/refunds/rf_unit_003": { refund_id: "rf_unit_003", payment_id: "pay_rf_002", status: "pending", is_partial: false } });
-    expect(await handleDodoRefund(cfg, "rf_unit_003")).toBe("ignored");
+    // The event says succeeded but the API still says pending: retried, nothing changes yet.
+    await expect(handleDodoRefund(cfg, "rf_unit_003")).rejects.toThrow(/retry/);
     expect((await plusUntil())!.getTime()).toBe(until);
     expect(await issues("partial_refund")).toBe(before + 1);
   });
@@ -208,11 +218,15 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
   });
 
   it("creates a single payment row with AbortSignal and marks failed on upstream error", async () => {
+    resetDodoProductChecksForTests();
     const seenSignals: boolean[] = [];
-    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
+    let failCheckouts = false;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       seenSignals.push(init?.signal instanceof AbortSignal);
+      const url = String(input);
+      if (url.includes("/products/")) return new Response(JSON.stringify(product(url.includes("pdt_year001") ? 79900 : 9900)), { status: 200 });
+      if (failCheckouts) return new Response("upstream timeout", { status: 504 });
       const body = JSON.parse(String(init?.body ?? "{}")) as {
-        metadata?: { order_ref?: string };
         feature_flags?: { allow_discount_code?: boolean; allow_currency_selection?: boolean };
       };
       expect(body.feature_flags).toEqual({ allow_discount_code: false, allow_currency_selection: false });
@@ -227,7 +241,7 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
       returnUrl: "https://paper.brokerlens.in/plus",
     });
     expect(out.checkoutUrl).toBe("https://checkout.dodopayments.com/session/cs_ok_001");
-    expect(seenSignals).toEqual([true]);
+    expect(seenSignals).toEqual([true, true]); // the product check, then the checkout
 
     const { rows: okRows } = await client.query(
       `select id, razorpay_order_id, status from payments where user_id = $1 order by created_at desc limit 1`,
@@ -236,10 +250,7 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     expect(okRows[0].razorpay_order_id).toBe(`dodo:${okRows[0].id}`);
     expect(okRows[0].status).toBe("created");
 
-    fetchSpy.mockImplementationOnce(async (_input, init) => {
-      seenSignals.push(init?.signal instanceof AbortSignal);
-      return new Response("upstream timeout", { status: 504 });
-    });
+    failCheckouts = true;
     await expect(
       createDodoCheckout(cfg, USER, "plus_year", {
         email: "dodo-unit@example.test",
@@ -247,7 +258,7 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
         returnUrl: "https://paper.brokerlens.in/plus",
       }),
     ).rejects.toThrow(/failed \(504\)/);
-    expect(seenSignals).toEqual([true, true]);
+    expect(seenSignals).toEqual([true, true, true, true]);
 
     const { rows: failRows } = await client.query(
       `select id, razorpay_order_id, status from payments where user_id = $1 order by created_at desc limit 1`,
@@ -255,5 +266,95 @@ describe.skipIf(!local)("confirmDodoPayment (local database, faked Dodo API)", (
     );
     expect(failRows[0].razorpay_order_id).toBe(`dodo:${failRows[0].id}`);
     expect(failRows[0].status).toBe("failed");
+  });
+
+  it("starts no checkout, and records no row, when the Dodo product would charge something other than the plan price", async () => {
+    const before = await issues("product_does_not_match_plan");
+    const rowsBefore = Number((await client.query(`select count(*) from payments where user_id = $1`, [USER])).rows[0].count);
+    for (const wrong of [
+      { ...product(79900) }, // ids swapped: the month plan pointed at the Rs 799 product
+      { ...product(9900), price: { ...product(9900).price, tax_inclusive: false } }, // tax added on top
+      { ...product(9900), price: { ...product(9900).price, pay_what_you_want: true } },
+      { ...product(9900), price: { ...product(9900).price, currency: "USD" } },
+      { ...product(9900), is_recurring: true },
+    ]) {
+      resetDodoProductChecksForTests();
+      fakeApi({ "/products/pdt_month01": wrong });
+      await expect(
+        createDodoCheckout(cfg, USER, "plus_month", { email: "dodo-unit@example.test", name: "", returnUrl: "https://paper.brokerlens.in/plus" }),
+      ).rejects.toThrow(/does not match/);
+    }
+    expect(await issues("product_does_not_match_plan")).toBe(before + 5);
+    expect(Number((await client.query(`select count(*) from payments where user_id = $1`, [USER])).rows[0].count)).toBe(rowsBefore);
+    resetDodoProductChecksForTests();
+  });
+
+  it("requires the payment's currency to be INR", async () => {
+    const id = await newRow();
+    fake({ payment_id: "pay_cur_001", status: "succeeded", total_amount: 9900, metadata: { order_ref: id } });
+    expect(await confirmDodoPayment(cfg, "pay_cur_001", { userId: USER })).toEqual({ ok: false, reason: "mismatch" });
+  });
+
+  it("never grants a payment whose money already went back, and closes its checkout for good", async () => {
+    const before = await issues("refunded_or_disputed_before_grant");
+    const a = await newRow();
+    fake({ payment_id: "pay_back_001", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: a }, refunds: [{ status: "succeeded" }] });
+    expect(await confirmDodoPayment(cfg, "pay_back_001", { userId: USER })).toEqual({ ok: false, reason: "not_grantable" });
+    const b = await newRow();
+    fake({ payment_id: "pay_back_002", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: b }, disputes: [{ dispute_id: "dp_x" }] });
+    expect(await confirmDodoPayment(cfg, "pay_back_002", { userId: USER })).toEqual({ ok: false, reason: "not_grantable" });
+    expect(await issues("refunded_or_disputed_before_grant")).toBe(before + 2);
+    // Later, with no refund showing, the closed checkout still cannot grant.
+    const until = await plusUntil();
+    fake({ payment_id: "pay_back_001", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: a } });
+    expect(await confirmDodoPayment(cfg, "pay_back_001", { userId: USER })).toEqual({ ok: false, reason: "not_grantable" });
+    expect((await plusUntil())?.getTime()).toBe(until?.getTime());
+    // A failed refund is not money back.
+    const c = await newRow();
+    fake({ payment_id: "pay_back_003", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: c }, refunds: [{ status: "failed" }] });
+    expect(await confirmDodoPayment(cfg, "pay_back_003", { userId: USER })).toMatchObject({ ok: true });
+  });
+
+  it("closes the checkout when a refund arrives for a payment that was never granted", async () => {
+    const id = await newRow();
+    const before = await issues("refunded_before_grant");
+    fakeApi({
+      "/refunds/rf_unit_010": { refund_id: "rf_unit_010", payment_id: "pay_ng_001", status: "succeeded", is_partial: false },
+      "/payments/pay_ng_001": { payment_id: "pay_ng_001", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: id } },
+    });
+    expect(await handleDodoRefund(cfg, "rf_unit_010")).toBe("unknown_payment");
+    expect(await issues("refunded_before_grant")).toBe(before + 1);
+    expect((await client.query(`select status from payments where id = $1`, [id])).rows[0].status).toBe("failed");
+    // The resent payment.succeeded, or the buyer reopening the return page, grants nothing.
+    expect(await confirmDodoPayment(cfg, "pay_ng_001", { userId: USER })).toEqual({ ok: false, reason: "not_grantable" });
+  });
+
+  it("takes a pass's days back once, even after both a refund and a lost chargeback", async () => {
+    const id = await newRow();
+    fake({ payment_id: "pay_both_001", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: id } });
+    await confirmDodoPayment(cfg, "pay_both_001", { userId: USER });
+    const granted = (await plusUntil())!.getTime();
+    fakeApi({ "/refunds/rf_unit_020": { refund_id: "rf_unit_020", payment_id: "pay_both_001", status: "succeeded", is_partial: false } });
+    expect(await handleDodoRefund(cfg, "rf_unit_020")).toBe("revoked");
+    const afterRefund = (await plusUntil())!.getTime();
+    expect(granted - afterRefund).toBeGreaterThan(29 * 86_400_000);
+    expect((await client.query(`select status from payments where id = $1`, [id])).rows[0].status).toBe("refunded");
+    fakeApi({ "/disputes/dp_unit_020": { dispute_id: "dp_unit_020", payment_id: "pay_both_001", dispute_status: "dispute_lost" } });
+    expect(await handleDodoDispute(cfg, "dp_unit_020", "dispute.lost")).toBe("already");
+    expect((await plusUntil())!.getTime()).toBe(afterRefund);
+  });
+
+  it("retries a lost-chargeback event that the API does not show yet", async () => {
+    fakeApi({ "/disputes/dp_unit_030": { dispute_id: "dp_unit_030", payment_id: "pay_whatever", dispute_status: "dispute_challenged" } });
+    await expect(handleDodoDispute(cfg, "dp_unit_030", "dispute.lost")).rejects.toThrow(/retry/);
+  });
+
+  it("does not report a failed checkout as granted when a payment for it succeeds", async () => {
+    const id = await newRow();
+    await client.query(`update payments set status = 'failed' where id = $1`, [id]);
+    const before = await issues("paid_on_closed_checkout");
+    fake({ payment_id: "pay_closed_001", status: "succeeded", currency: "INR", total_amount: 9900, metadata: { order_ref: id } });
+    expect(await confirmDodoPayment(cfg, "pay_closed_001", { userId: USER })).toEqual({ ok: false, reason: "not_grantable" });
+    expect(await issues("paid_on_closed_checkout")).toBe(before + 1);
   });
 });

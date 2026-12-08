@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { confirmPlusPayment, razorpayConfig, verifyWebhookSignature } from "@/lib/billing";
+import { dodoConfig } from "@/lib/dodo";
 import { getDb } from "@/lib/db";
 import { track } from "@/lib/events";
 import { webhookEvents } from "@/lib/schema";
@@ -10,6 +11,9 @@ import { webhookEvents } from "@/lib/schema";
 // RAZORPAY_WEBHOOK_SECRET). It grants Plus if the browser never returned
 // from Checkout. The signature covers the exact raw body, so read it as text.
 export async function POST(request: Request) {
+  // Dodo is the payment provider whenever it is configured; these Razorpay
+  // routes are then retired, so they can never sell Plus around Dodo's checks.
+  if (dodoConfig()) return NextResponse.json({ error: "This payment route is retired." }, { status: 410 });
   const cfg = razorpayConfig();
   if (!cfg?.webhookSecret) return NextResponse.json({ error: "Webhook not configured" }, { status: 503 });
 

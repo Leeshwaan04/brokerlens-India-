@@ -72,7 +72,7 @@ export function AppRuntime() {
     if (standalone()) {
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => undefined);
       // At most once a day per device: how many people use the installed app.
-      const today = new Date().toISOString().slice(0, 10);
+      const today = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10); // India date, as the server counts
       if (readStore(OPENED_KEY) !== today) {
         writeStore(OPENED_KEY, today);
         void trackAppEventAction("app_opened", platformNow()).catch(() => undefined);

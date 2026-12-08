@@ -18,7 +18,7 @@ import {
   saveChartLayout,
   type ChartLayout,
 } from "@/lib/chart-layouts";
-import { track } from "@/lib/events";
+import { trackOncePerDay } from "@/lib/events";
 
 export type LayoutActionResult =
   | { ok: true; layouts: ChartLayout[]; id?: string; message: string }
@@ -50,7 +50,8 @@ export async function saveChartLayoutAction(rawName: unknown, rawPrefs: unknown)
     }
     const layouts = await listChartLayouts(current.userId);
     const accountId = current.account?.id ?? null;
-    after(() => track("chart_layout_saved", { replaced: saved.replaced, count: layouts.length }, accountId));
+    // Once a day per account: saving again and again must not flood the events table.
+    if (accountId) after(() => trackOncePerDay("chart_layout_saved", { replaced: saved.replaced, count: layouts.length }, accountId));
     return { ok: true, layouts, id: saved.id, message: saved.replaced ? `Updated "${name}".` : `Saved "${name}".` };
   } catch (err) {
     if (isBusyError(err)) return { ok: false, message: BUSY };

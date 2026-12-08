@@ -170,7 +170,7 @@ export async function createPlusOrder(cfg: RazorpayConfig, userId: string, plan:
 
 export type ConfirmResult =
   | { ok: true; plusUntil: Date; alreadyGranted: boolean }
-  | { ok: false; reason: "bad_signature" | "unknown_order" | "not_paid" | "mismatch" | "duplicate_payment" };
+  | { ok: false; reason: "bad_signature" | "unknown_order" | "not_paid" | "mismatch" | "duplicate_payment" | "not_grantable" };
 
 /**
  * Confirms a payment against Razorpay and grants Plus once. Used by the
@@ -230,6 +230,8 @@ export async function grantPlus(orderId: string, paymentId: string): Promise<Con
     if (!paid && row.razorpayPaymentId && row.razorpayPaymentId !== paymentId) {
       return { ok: false, reason: "duplicate_payment" } as const;
     }
+    // A checkout that failed, was closed or was refunded is never granted.
+    if (!paid && row.status !== "paid") return { ok: false, reason: "not_grantable" } as const;
     if (!paid) {
       const [u] = await tx.select({ plusUntil: users.plusUntil }).from(users).where(eq(users.id, row.userId)).limit(1);
       return { ok: true, plusUntil: u?.plusUntil ?? new Date(), alreadyGranted: true } as const;

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { E2E_USER, sql } from "./db";
+import { E2E_USER, e2eTrialHash, sql } from "./db";
 
 // One user's whole life in the app, in order: sign-up, onboarding, every
 // kind of order, settlement against real session prices, the pages that
@@ -17,7 +17,11 @@ test.beforeAll(async ({ browser }) => {
 });
 
 test.afterAll(async () => {
-  expect(pageErrors, `uncaught browser errors: ${pageErrors.join(" | ")}`).toEqual([]);
+  // Two messages come only from the development server and never from a
+  // production build: its live-reload script failing to load mid-navigation,
+  // and its error overlay fetching stack details (WebKit blocks that fetch).
+  const real = pageErrors.filter((e) => !/hmr-client|__nextjs_original-stack-frames/.test(e));
+  expect(real, `uncaught browser errors: ${real.join(" | ")}`).toEqual([]);
   await page.close();
 });
 
@@ -59,6 +63,8 @@ test("a new user is sent to onboarding and starts with ₹10 lakh", async () => 
   expect(Number(trial.days)).toBeGreaterThan(6.9);
   expect(Number(trial.days)).toBeLessThanOrEqual(7);
   await expect(page.getByText(/Your free Plus trial runs until/)).toBeVisible();
+  // The trial is claimed for the address, kept as a one-way code, never the address itself.
+  expect(await sql(`select user_id from trial_claims where email_hash = $1`, [e2eTrialHash()])).toEqual([{ user_id: E2E_USER }]);
   const [ev] = await sql<{ n: string }>(
     `select count(*) n from events where name = 'onboarding_completed' and account_id = $1`,
     [await accountId()],
@@ -238,6 +244,79 @@ test("Plus chart layouts are saved by name, open on another device, and lock whe
   expect(n).toBe(1);
 });
 
+test("saving layouts is enforced on the server, and what is stored is cleaned", async () => {
+  const OTHER = "user_e2e_layout_other";
+  await sql(`update users set plus_until = now() + interval '7 days' where id = $1`, [E2E_USER]);
+  await page.goto("/trade?symbol=RELIANCE");
+  const studio = page.locator('[data-testid="chart-studio"]');
+  await expect(studio.locator(".blc-canvas canvas").first()).toBeVisible({ timeout: 15_000 });
+  const bar = page.getByTestId("chart-layouts");
+  const picker = bar.getByLabel("Layout", { exact: true });
+  const save = async (name: string) => {
+    await bar.getByRole("button", { name: "Save layout" }).click();
+    await bar.getByLabel("Layout name").fill(name);
+    await bar.getByRole("button", { name: "Save", exact: true }).click();
+  };
+
+  // A name carrying markup and a text-direction override is stored and shown as plain text.
+  await save("<img src=x onerror=window.__xss=1>\u202Ex");
+  const shown = "<img src=x onerror=window.__xss=1>x";
+  await expect(bar.getByText(`Saved "${shown}".`)).toBeVisible();
+  expect(await sql(`select name from chart_layouts where user_id = $1 and name like '<img%'`, [E2E_USER])).toEqual([{ name: shown }]);
+  await expect(picker.locator("option:checked")).toHaveText(shown);
+  await expect(page.locator('img[src="x"]')).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
+
+  // Settings that are not a real chart set-up (sent by a tampered page) are cleaned before they are stored.
+  await page.evaluate(() => {
+    type Engine = { mountStudio: (...a: unknown[]) => Promise<Record<string, unknown>> };
+    const w = window as unknown as { BrokerLensCharting: Engine };
+    // The engine's exports are read-only, so the tampered page swaps the whole object.
+    const real = w.BrokerLensCharting;
+    w.BrokerLensCharting = { ...real, mountStudio: async (...args: unknown[]) => {
+      const handle = await real.mountStudio(...args);
+      return {
+        ...handle,
+        layout: () => ({
+          chartType: "<script>", logScale: "yes", timeframe: "5m", indicators: { rsi: 1, evil: true },
+          plus: { macd: { on: true, p: { fast: 1e9, signal: 9 } }, "../x": { on: true } }, extra: "x".repeat(200_000),
+        }),
+      };
+    } };
+  });
+  await picker.selectOption({ label: "Weekly" }); // opening a layout re-mounts the chart through the tampered code
+  await expect(bar.getByText('Opened "Weekly".')).toBeVisible();
+  await save("Cleaned");
+  await expect(bar.getByText('Saved "Cleaned".')).toBeVisible();
+  const [stored] = await sql<{ prefs: unknown }>(`select prefs from chart_layouts where user_id = $1 and name = 'Cleaned'`, [E2E_USER]);
+  expect(stored.prefs).toEqual({
+    chartType: "candles", logScale: false, magnet: false, timeframe: "D",
+    indicators: { sma: false, ema20: false, ema: false, bb: false, rsi: false, zones: false, vol: true },
+    plus: { macd: { on: true, p: { signal: 9 } } },
+  });
+
+  // The server decides who may save: Plus ending while the page is open is enforced.
+  await sql(`update users set plus_until = now() - interval '1 minute' where id = $1`, [E2E_USER]);
+  await save("After Plus ended");
+  await expect(bar.getByText("Saving layouts is part of Plus.")).toBeVisible();
+  expect(await sql(`select 1 from chart_layouts where user_id = $1 and name = 'After Plus ended'`, [E2E_USER])).toHaveLength(0);
+
+  // Deleting checks the owner on the server: a layout that is not yours is not deleted, even by its id.
+  try {
+    await sql(`insert into users (id, email) values ($1, 'layout-other@example.test') on conflict do nothing`, [OTHER]);
+    await picker.selectOption({ label: "Cleaned" });
+    await expect(bar.getByText('Opened "Cleaned".')).toBeVisible();
+    await sql(`update chart_layouts set user_id = $2 where user_id = $1 and name = 'Cleaned'`, [E2E_USER, OTHER]);
+    await bar.getByRole("button", { name: "Delete", exact: true }).click();
+    await bar.getByRole("button", { name: "Delete layout" }).click();
+    await expect(bar.getByText("That layout was not found.")).toBeVisible();
+    expect(await sql(`select 1 from chart_layouts where user_id = $1 and name = 'Cleaned'`, [OTHER])).toHaveLength(1);
+  } finally {
+    await sql(`delete from chart_layouts where user_id = $1`, [OTHER]);
+    await sql(`delete from users where id = $1`, [OTHER]);
+  }
+});
+
 test("the history API needs a session and refuses bad symbols", async ({ request }) => {
   const ok = await request.get("/api/history/RELIANCE");
   expect(ok.status()).toBe(200);
@@ -406,6 +485,12 @@ test("the app installs from the browser: Android button, iPhone steps, offline s
   await expect
     .poll(async () => (await sql(`select count(*)::int n from events where name = 'app_installed' and account_id = $1 and props->>'platform' = 'android'`, [await accountId()]))[0].n)
     .toBe(1);
+  // Repeating the signal does not add rows: the server counts once a day.
+  // Wait for the server's answer to the repeat, so the count below is after it.
+  const repeat = a.waitForResponse((r) => r.request().method() === "POST" && !!r.request().headers()["next-action"]);
+  await a.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
+  await repeat;
+  expect((await sql(`select count(*)::int n from events where name = 'app_installed' and account_id = $1`, [await accountId()]))[0].n).toBe(1);
   await android.close();
 
   // iPhone: Safari never offers an install, so the card explains the two taps, and "Not now" sticks.
@@ -439,8 +524,13 @@ test("the app installs from the browser: Android button, iPhone steps, offline s
   await expect
     .poll(async () => (await sql(`select count(*)::int n from events where name = 'app_opened' and account_id = $1`, [await accountId()]))[0].n)
     .toBe(1);
+  // Clearing this device's own note and opening again still counts once (the server caps it).
+  await app.evaluate(() => localStorage.clear());
+  const reopened = app.waitForResponse((r) => r.request().method() === "POST" && !!r.request().headers()["next-action"]);
   await app.reload(); // controlled by the worker from here
   await expect(app.getByRole("heading", { name: "Your portfolio" })).toBeVisible();
+  await reopened; // the open was reported again, and the server still counts it once
+  expect((await sql(`select count(*)::int n from events where name = 'app_opened' and account_id = $1`, [await accountId()]))[0].n).toBe(1);
   await installed.setOffline(true);
   await app.goto("/portfolio").catch(() => undefined);
   await expect(app.getByRole("heading", { name: "You are offline" })).toBeVisible();
@@ -451,8 +541,17 @@ test("the app installs from the browser: Android button, iPhone steps, offline s
   await expect(app).toHaveURL(/\/portfolio$/);
   await app.goto("/account");
   await expect(app.getByTestId("install-section")).toContainText("You are using the installed app.");
+  // After all those pages, the worker has stored the offline screen and its icon, and nothing private.
+  const stored = await app.evaluate(async () => {
+    const out: string[] = [];
+    for (const name of await caches.keys()) for (const req of await (await caches.open(name)).keys()) out.push(`${name} ${new URL(req.url).pathname}`);
+    return out.sort();
+  });
+  expect(stored).toEqual(["offline-v2 /icons/icon-192.png", "offline-v2 /offline.html"]);
   await installed.close();
-  expect(errors).toEqual([]);
+  // The dev server's live-reload client can fail to load a chunk while this
+  // test has the device offline (seen in WebKit); production has no such client.
+  expect(errors.filter((e) => !/hmr-client/.test(e))).toEqual([]);
 });
 
 test("starting over clears trades and restores the cash", async () => {
@@ -461,6 +560,9 @@ test("starting over clears trades and restores the cash", async () => {
   await form.locator('input[name="confirm"]').fill("RESET");
   await form.getByRole("button", { name: "Reset portfolio" }).click();
   await expect.poll(async () => (await sql(`select 1 from orders where account_id = $1`, [await accountId()])).length).toBe(0);
+  // Let the reset finish (it ends on the dashboard) before moving on: leaving
+  // mid-request aborts it, which WebKit reports as a page error.
+  await expect(page).toHaveURL(/\/dashboard/);
   const [acct] = await sql<{ cash: string }>(`select cash_balance cash from virtual_accounts where user_id = $1`, [E2E_USER]);
   expect(Number(acct.cash)).toBe(1_000_000);
 });
@@ -473,4 +575,23 @@ test("deleting the account removes the user and everything tied to them", async 
   await expect.poll(async () => (await sql(`select 1 from users where id = $1`, [E2E_USER])).length).toBe(0);
   expect(await sql(`select 1 from virtual_accounts where user_id = $1`, [E2E_USER])).toHaveLength(0);
   expect(await sql(`select 1 from chart_layouts where user_id = $1`, [E2E_USER])).toHaveLength(0);
+  // The trial claim stays, linked to no account.
+  expect(await sql(`select user_id from trial_claims where email_hash = $1`, [e2eTrialHash()])).toEqual([{ user_id: null }]);
+  // Local sign-in keeps the same person signed in, so the redirect home after
+  // deleting carries on to onboarding. Let it finish: starting the next step
+  // mid-redirect aborts a request, which WebKit reports as a page error.
+  await expect(page).toHaveURL(/\/onboarding\/broker/);
+});
+
+test("signing up again with the same address does not start another free trial", async () => {
+  // The deletion above ends on onboarding (local sign-in keeps the person signed in).
+  await expect(page).toHaveURL(/\/onboarding\/broker/);
+  await expect(page.getByRole("heading", { name: "Choose a broker to practise with" })).toBeVisible();
+  await page.locator('input[name="brokerId"][value="zerodha"]').check();
+  await page.getByRole("button", { name: /Start with ₹10,00,000/ }).click();
+  await expect(page).toHaveURL(/\/dashboard/);
+  await expect(page.getByText("₹10,00,000.00").first()).toBeVisible();
+  const [user] = await sql<{ plus_until: Date | null }>(`select plus_until from users where id = $1`, [E2E_USER]);
+  expect(user.plus_until).toBeNull();
+  await expect(page.getByText(/Your free Plus trial runs until/)).toHaveCount(0);
 });

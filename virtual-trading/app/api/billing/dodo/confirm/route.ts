@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { crossSiteRejection } from "@/lib/request-guard";
-import { confirmDodoPayment, dodoConfig } from "@/lib/dodo";
+import { and, eq, gte, inArray, like } from "drizzle-orm";
+import { confirmDodoPayment, dodoConfig, DodoApiError } from "@/lib/dodo";
+import { getDb } from "@/lib/db";
+import { payments } from "@/lib/schema";
 import { track } from "@/lib/events";
 import { getSessionUserId } from "@/lib/session";
 
@@ -22,6 +25,22 @@ export async function POST(request: Request) {
   if (typeof paymentId !== "string" || !ID.test(paymentId)) {
     return NextResponse.json({ error: "That payment response was incomplete." }, { status: 400 });
   }
+  // Only someone who started a Dodo checkout in the last two days has anything
+  // to confirm. Checked before asking Dodo, so this endpoint cannot be used to
+  // spend the live API key's rate limit or to fill the events table.
+  const [recent] = await getDb()
+    .select({ id: payments.id })
+    .from(payments)
+    .where(
+      and(
+        eq(payments.userId, userId),
+        like(payments.razorpayOrderId, "dodo:%"),
+        inArray(payments.status, ["created", "paid"]),
+        gte(payments.createdAt, new Date(Date.now() - 2 * 86_400_000)),
+      ),
+    )
+    .limit(1);
+  if (!recent) return NextResponse.json({ error: "We could not find a recent checkout of yours to confirm." }, { status: 400 });
   try {
     const result = await confirmDodoPayment(cfg, paymentId, { userId, via: "return" });
     if (!result.ok && result.reason === "duplicate_payment") {
@@ -45,6 +64,9 @@ export async function POST(request: Request) {
     if (!result.alreadyGranted) await track("payment_succeeded", { mode: cfg.mode, provider: "dodo" });
     return NextResponse.json({ ok: true, plusUntil: result.plusUntil.toISOString() });
   } catch (err) {
+    if (err instanceof DodoApiError && err.status === 404) {
+      return NextResponse.json({ error: "That payment was not found. If money left your account, write to letmeknow@brokerlens.in." }, { status: 400 });
+    }
     console.error("dodo confirm failed", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ error: "Could not reach the payment provider to confirm. Refresh in a minute; your payment is safe." }, { status: 502 });
   }

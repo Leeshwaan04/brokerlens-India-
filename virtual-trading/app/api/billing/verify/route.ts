@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { crossSiteRejection } from "@/lib/request-guard";
 import { confirmPlusPayment, razorpayConfig } from "@/lib/billing";
+import { dodoConfig } from "@/lib/dodo";
 import { track } from "@/lib/events";
 import { getSessionUserId } from "@/lib/session";
 
@@ -14,6 +15,9 @@ export async function POST(request: Request) {
   if (refused) return refused;
   const userId = await getSessionUserId();
   if (!userId) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  // Dodo is the payment provider whenever it is configured; these Razorpay
+  // routes are then retired, so they can never sell Plus around Dodo's checks.
+  if (dodoConfig()) return NextResponse.json({ error: "This payment route is retired." }, { status: 410 });
   const cfg = razorpayConfig();
   if (!cfg) return NextResponse.json({ error: "Payments are not set up yet." }, { status: 503 });
 

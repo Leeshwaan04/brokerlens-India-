@@ -3,8 +3,7 @@ name: Virtual Trading CI
 # Path-filtered to virtual-trading/ only, so a pipeline-only commit never
 # triggers this and a virtual-trading-only commit never triggers ci.yml (the
 # static-site QA+VAPT+deploy workflow). The two apps share a repo but have
-# fully separate deploy paths, per
-# /Users/sumitbagewadi/.claude/plans/graceful-painting-neumann.md.
+# fully separate deploy paths.
 #
 # Deployment: Cloudflare Workers (worker "brokerlens-paper") via
 # @opennextjs/cloudflare, see virtual-trading/LAUNCH.md. The deploy job is a
@@ -77,7 +76,10 @@ jobs:
       group: virtual-trading-deploy
       cancel-in-progress: false
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Whether the Cloudflare token exists, for the skip logic. The token
+      # itself is given only to the "Deploy worker" step: installing packages
+      # and building run third-party code, which must never see it.
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
       CLOUDFLARE_ACCOUNT_ID: 60b50388dc161e3a172c8a5fc35ba3a9
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
       # NEXT_PUBLIC_* values are inlined at build time, so the build needs the
@@ -89,24 +91,24 @@ jobs:
       NEXT_PUBLIC_CLERK_SIGN_UP_URL: /sign-up
     steps:
       - name: Skip until Cloudflare is configured
-        if: env.CLOUDFLARE_API_TOKEN == ''
+        if: env.HAS_CF_TOKEN != 'true'
         # Nothing is checked out on this path, so run from the workspace root
         # rather than the job default (virtual-trading/), which does not exist.
         working-directory: ${{ github.workspace }}
         run: echo "CLOUDFLARE_API_TOKEN not configured in GitHub secrets; deploy skipped."
 
       - uses: actions/checkout@v4
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.HAS_CF_TOKEN == 'true'
 
       - uses: actions/setup-node@v4
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.HAS_CF_TOKEN == 'true'
         with:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: virtual-trading/package-lock.json
 
       - name: Check build-time configuration
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.HAS_CF_TOKEN == 'true'
         run: |
           if [ -z "$NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY" ]; then
             echo "::error::Set the NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY repository variable (Clerk production publishable key) before deploying."
@@ -122,15 +124,15 @@ jobs:
           done
 
       - name: Install dependencies
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.HAS_CF_TOKEN == 'true'
         run: npm ci
 
       - name: Build worker (OpenNext)
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.HAS_CF_TOKEN == 'true'
         run: npm run cf:build
 
       - name: Check the build carries nothing local
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.HAS_CF_TOKEN == 'true'
         run: |
           if grep -rl -e user_local_dev -e rzp_test_ -e localhost:5432 .open-next; then
             echo "::error::The build contains local-only values (listed above)."
@@ -142,5 +144,7 @@ jobs:
       # no incremental cache configured it adds nothing to wrangler deploy.
       # OPEN_NEXT_DEPLOY stops wrangler handing the deploy back to OpenNext.
       - name: Deploy worker
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.HAS_CF_TOKEN == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: OPEN_NEXT_DEPLOY=true npx wrangler deploy

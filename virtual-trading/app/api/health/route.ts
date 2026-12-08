@@ -10,6 +10,7 @@ import { dailyPrices } from "@/lib/schema";
 import { istDate } from "@/lib/market-calendar";
 import { priceLagDays } from "@/lib/market-clock";
 import { priceRunwayDays, priceSupplyStatus } from "@/lib/health";
+import { trialsStatus } from "@/lib/trial";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +21,10 @@ export async function GET() {
     const [row] = await getDb().select({ latest: max(dailyPrices.tradeDate) }).from(dailyPrices);
     const latestClose = row?.latest ?? null;
     const runway = latestClose ? priceRunwayDays(latestClose, istDate(), priceLagDays()) : null;
+    // trials: "off" means new accounts are not getting the free trial (the
+    // TRIAL_CLAIM_KEY secret is missing or changed; see LAUNCH.md 10e).
     return NextResponse.json(
-      { ok: true, db: "ok", latestClose, priceRunwayDays: runway, prices: priceSupplyStatus(runway) },
+      { ok: true, db: "ok", latestClose, priceRunwayDays: runway, prices: priceSupplyStatus(runway), trials: await trialsStatus() },
       { headers: NO_STORE },
     );
   } catch (err) {

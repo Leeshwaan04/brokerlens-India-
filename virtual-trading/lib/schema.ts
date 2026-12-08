@@ -1,6 +1,6 @@
 // Drizzle schema for the Virtual Trading & Investing MVP.
-// See /Users/sumitbagewadi/.claude/plans/graceful-painting-neumann.md section 2
-// for the design rationale behind each table.
+// The design rationale behind each table was in the app's original build
+// plan (section 2); the comments on each table carry what still matters.
 
 import type { ExitReason, OrderType, Product, Validity } from "./fills";
 import {
@@ -398,7 +398,9 @@ export const priceSyncRuns = pgTable("price_sync_runs", {
 // One row per Razorpay order for a Plus pass. Kept after account deletion
 // with user_id cleared, because payment records must be retained for tax.
 // Card, UPI and bank details never reach BrokerLens: Razorpay handles them.
-export const PAYMENT_STATUSES = ["created", "paid", "failed"] as const;
+// refunded: the pass was paid, then refunded or lost to a chargeback, and its
+// days were taken back (lib/dodo.ts takeBackPass); it never counts as paid.
+export const PAYMENT_STATUSES = ["created", "paid", "failed", "refunded"] as const;
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 
 export const payments = pgTable(
@@ -419,7 +421,7 @@ export const payments = pgTable(
   (t) => [
     uniqueIndex("payments_order_idx").on(t.razorpayOrderId),
     uniqueIndex("payments_payment_idx").on(t.razorpayPaymentId),
-    check("payments_status_check", sql`${t.status} IN ('created', 'paid', 'failed')`),
+    check("payments_status_check", sql`${t.status} IN ('created', 'paid', 'failed', 'refunded')`),
     check("payments_amount_positive", sql`${t.amountPaise} > 0`),
   ],
 );
@@ -455,4 +457,23 @@ export const chartLayouts = pgTable(
     uniqueIndex("chart_layouts_user_name_idx").on(t.userId, t.nameKey),
     check("chart_layouts_name_length", sql`char_length(${t.name}) BETWEEN 1 AND 40`),
   ],
-);
+).enableRLS();
+
+// One row per email address that has had the free 7-day Plus trial, so
+// deleting an account and signing up again with the same address does not
+// start another one (lib/trial.ts). email_hash is an HMAC-SHA256 of the
+// normalised address under the TRIAL_CLAIM_KEY secret: the address itself is
+// never stored here, and the code cannot be read back as an address without
+// that key. user_id is the account that claimed it, cleared when that account
+// is deleted (lib/account-admin.ts); the row itself stays, as the privacy
+// notice says. No foreign key, because the row must outlive the account.
+export const trialClaims = pgTable(
+  "trial_claims",
+  {
+    emailHash: text("email_hash").primaryKey(),
+    userId: text("user_id"),
+    claimedAt: timestamp("claimed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  // Account deletion unlinks by user id.
+  (t) => [index("trial_claims_user_idx").on(t.userId).where(sql`${t.userId} is not null`)],
+).enableRLS();

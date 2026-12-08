@@ -2,7 +2,7 @@
 // may and may not be stored.
 
 import { cookies } from "next/headers";
-import { eq, and, or, isNull, lt } from "drizzle-orm";
+import { eq, and, gte, or, isNull, lt, sql } from "drizzle-orm";
 import { getDb } from "./db";
 import { events, virtualAccounts, type EventName } from "./schema";
 import { istDate } from "./market-calendar";
@@ -14,6 +14,35 @@ type Props = Record<string, string | number | boolean | null>;
 export async function track(name: EventName, props: Props = {}, accountId: string | null = null): Promise<void> {
   try {
     await getDb().insert(events).values({ name, props, accountId });
+  } catch (err) {
+    console.error("event tracking failed", name, err);
+  }
+}
+
+/** Midnight at the start of today in India, as an instant. */
+export function istDayStart(now: Date = new Date()): Date {
+  return new Date(`${istDate(now)}T00:00:00+05:30`);
+}
+
+/**
+ * Records an event at most once per account per day (India time), and per
+ * value of `sameProp` when given. For events a signed-in user can trigger by
+ * repeating a call, so the counts stay meaningful and the table cannot be
+ * flooded. A transaction lock on (event, account, value, day) makes calls at
+ * the same instant wait their turn, so even a burst records one row.
+ * Never throws.
+ */
+export async function trackOncePerDay(name: EventName, props: Props, accountId: string, sameProp?: string): Promise<void> {
+  try {
+    const value = sameProp ? String(props[sameProp] ?? "") : "";
+    const now = new Date();
+    await getDb().transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`${name}|${accountId}|${value}|${istDate(now)}`}, 0))`);
+      const conditions = [eq(events.name, name), eq(events.accountId, accountId), gte(events.createdAt, istDayStart(now))];
+      if (sameProp) conditions.push(sql`${events.props}->>${sameProp} = ${value}`);
+      const [seen] = await tx.select({ id: events.id }).from(events).where(and(...conditions)).limit(1);
+      if (!seen) await tx.insert(events).values({ name, props, accountId });
+    });
   } catch (err) {
     console.error("event tracking failed", name, err);
   }

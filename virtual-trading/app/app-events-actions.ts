@@ -1,11 +1,12 @@
 "use server";
 
 // Counts installs and opens of the installed app (components/AppInstall.tsx).
-// Signed-in practice accounts only, so an anonymous caller cannot add rows;
-// the platform is one of three words, never the user agent.
+// Signed-in practice accounts only, so an anonymous caller cannot add rows,
+// and at most one row per account, event, device type and day, however often
+// it is called. The platform is one of three words, never the user agent.
 
 import { getCurrentAccount } from "@/lib/auth";
-import { track } from "@/lib/events";
+import { trackOncePerDay } from "@/lib/events";
 
 const PLATFORMS = new Set(["ios", "android", "desktop"]);
 
@@ -13,5 +14,6 @@ export async function trackAppEventAction(kind: unknown, platform: unknown): Pro
   if (kind !== "app_installed" && kind !== "app_opened") return;
   const current = await getCurrentAccount();
   if (!current?.account) return;
-  await track(kind, { platform: typeof platform === "string" && PLATFORMS.has(platform) ? platform : "other" }, current.account.id);
+  const p = typeof platform === "string" && PLATFORMS.has(platform) ? platform : "other";
+  await trackOncePerDay(kind, { platform: p }, current.account.id, "platform");
 }

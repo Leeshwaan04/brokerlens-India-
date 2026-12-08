@@ -17,7 +17,7 @@ export default async function PrivacyPage() {
       <AppHeader signedIn={signedIn} />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
         <h1 className="text-3xl font-semibold tracking-tight text-ink">Privacy notice</h1>
-        <p className="mt-2 text-sm text-muted">BrokerLens Virtual Trading. Last updated November 2026.</p>
+        <p className="mt-2 text-sm text-muted">BrokerLens Virtual Trading. Last updated December 2026.</p>
 
         <div className="mt-8 flex flex-col gap-8 text-sm leading-relaxed text-ink [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_li]:ml-5 [&_li]:list-disc [&_p]:text-muted [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1.5 [&_ul]:text-muted">
           <section>
@@ -51,14 +51,21 @@ export default async function PrivacyPage() {
               </li>
               <li>
                 <span className="text-ink">How you use the app.</span> A short record of key steps, such as opening the
-                cost replay, switching broker, an order the app could not accept and why, and the date you last used the
-                app. These are tied to your practice account and hold no amounts beyond broad ranges.
+                cost replay, switching broker, an order the app could not accept and why, saving a chart layout, installing
+                the app on your phone or computer and opening it from there (with only the kind of device: iPhone or iPad,
+                Android, or computer), and the date you last used the app. These are tied to your practice account and hold
+                no amounts beyond broad ranges.
               </li>
               <li>
                 <span className="text-ink">Payments for Plus.</span> The plan, amount, date and the payment provider&apos;s order and
                 payment references. Your card, UPI or bank details are entered with our payment provider (Dodo Payments, or
                 Razorpay where that is in use) and never reach BrokerLens. Paid payment records are kept as tax law requires, even after an account is deleted, with the link
                 to you removed; checkouts that were never paid are deleted with the account.
+              </li>
+              <li>
+                <span className="text-ink">Your free trial.</span> When an account starts its free Plus trial, we keep a
+                one-way code made from its email address, so that the same address cannot start a second trial. The code
+                is made with a secret key and cannot be read back as your address.
               </li>
               <li>
                 <span className="text-ink">How you found us.</span> If you arrive from a link carrying campaign tags (such as
@@ -104,7 +111,8 @@ export default async function PrivacyPage() {
             <p>
               We keep your account and practice history while your account exists. You can start over or delete your
               account and all its practice data yourself from the Account page. When an account is deleted, its
-              account-opening clicks and usage records stay only as anonymous counts. To see what we hold about you or
+              account-opening clicks and usage records stay only as anonymous counts, and its free-trial code stays, no
+              longer linked to any account, so the address cannot start another trial. To see what we hold about you or
               correct it, email <span className="font-medium text-ink">{CONTACT}</span> from the address on your account
               and we will act on it.
             </p>

@@ -3,7 +3,7 @@ import { verifyWebhook } from "@clerk/nextjs/webhooks";
 import { getDb } from "@/lib/db";
 import { users } from "@/lib/schema";
 import { deleteUserData } from "@/lib/account-admin";
-import { trialPlusUntil } from "@/lib/billing";
+import { claimTrial } from "@/lib/trial";
 
 export async function POST(request: NextRequest) {
   let event;
@@ -22,11 +22,10 @@ export async function POST(request: NextRequest) {
       email_addresses?.find((e) => e.id === primary_email_address_id)?.email_address ?? email_addresses?.[0]?.email_address ?? "";
     const displayName = [first_name, last_name].filter(Boolean).join(" ") || null;
 
+    // The free trial, unless this email address has had one before (lib/trial.ts).
+    const plusUntil = await claimTrial(id, primaryEmail);
     const db = getDb();
-    await db
-      .insert(users)
-      .values({ id, email: primaryEmail, displayName, plusUntil: trialPlusUntil() })
-      .onConflictDoNothing({ target: users.id });
+    await db.insert(users).values({ id, email: primaryEmail, displayName, plusUntil }).onConflictDoNothing({ target: users.id });
   }
 
   if (event.type === "user.deleted" && event.data.id) {

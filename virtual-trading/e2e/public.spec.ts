@@ -51,7 +51,7 @@ test("robots.txt, the sitemap and the share image are served", async ({ request 
   expect(og.headers()["content-type"]).toBe("image/png");
 });
 
-test("the app can be installed: manifest, icons, iOS tags, offline page", async ({ page, request }) => {
+test("the app can be installed: manifest, icons, iOS tags, offline page", async ({ page, request, browserName }) => {
   const res = await request.get("/manifest.webmanifest");
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toContain("manifest+json");
@@ -76,11 +76,13 @@ test("the app can be installed: manifest, icons, iOS tags, offline page", async 
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
   await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "Paper Trade");
   await expect(page.getByText("Can I install it on my phone?")).toBeVisible();
-  // Chrome's own verdict on whether the page can be installed.
-  const cdp = await page.context().newCDPSession(page);
-  await expect
-    .poll(async () => ((await cdp.send("Page.getInstallabilityErrors")) as { installabilityErrors: { errorId: string }[] }).installabilityErrors.map((e) => e.errorId))
-    .toEqual([]);
+  // Chrome's own verdict on whether the page can be installed (Safari has no such check).
+  if (browserName === "chromium") {
+    const cdp = await page.context().newCDPSession(page);
+    await expect
+      .poll(async () => ((await cdp.send("Page.getInstallabilityErrors")) as { installabilityErrors: { errorId: string }[] }).installabilityErrors.map((e) => e.errorId))
+      .toEqual([]);
+  }
 });
 
 test("sign-in and sign-up are kept out of search results", async ({ page }) => {
@@ -150,8 +152,10 @@ test("the health check answers signed out and is never cached", async ({ request
   const body = await res.json();
   expect(body).toMatchObject({ ok: true, db: "ok" });
   expect(["ok", "low"]).toContain(body.prices);
-  // Nothing beyond the newest close date and the runway.
-  expect(Object.keys(body).sort()).toEqual(["db", "latestClose", "ok", "priceRunwayDays", "prices"]);
+  // Whether new accounts get the free trial (the trial key is set and unchanged).
+  expect(body.trials).toBe("ok");
+  // Nothing beyond the newest close date, the runway and those two states.
+  expect(Object.keys(body).sort()).toEqual(["db", "latestClose", "ok", "priceRunwayDays", "prices", "trials"]);
 });
 
 test("public pages offer Android & iOS Home Screen install without lag jargon", async ({ page }) => {

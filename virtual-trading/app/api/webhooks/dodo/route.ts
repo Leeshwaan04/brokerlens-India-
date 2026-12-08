@@ -26,7 +26,11 @@ export async function POST(request: Request) {
     { id: eventId, timestamp: request.headers.get("webhook-timestamp"), signature: request.headers.get("webhook-signature") },
     cfg.webhookSecret,
   );
-  if (!ok) return NextResponse.json({ error: "Bad signature" }, { status: 400 });
+  if (!ok) {
+    // Logged (never the secret or body) so a wrong DODO_PAYMENTS_WEBHOOK_KEY shows in the worker log.
+    console.error("dodo webhook signature check failed", { hasId: !!eventId, mode: cfg.mode });
+    return NextResponse.json({ error: "Bad signature" }, { status: 400 });
+  }
 
   const db = getDb();
   const dedupeId = eventId ? `dodo:${eventId}` : null;
@@ -46,13 +50,16 @@ export async function POST(request: Request) {
   try {
     if (type === "payment.succeeded" && typeof paymentId === "string" && ID.test(paymentId)) {
       const result = await confirmDodoPayment(cfg, paymentId, { via: "webhook" });
+      // The event says succeeded but the API does not agree yet: answer an
+      // error so Dodo sends it again, rather than acknowledging and forgetting.
+      if (!result.ok && result.reason === "not_paid") throw new Error("payment not settled yet; retry");
       if (result.ok && !result.alreadyGranted) await track("payment_succeeded", { mode: cfg.mode, provider: "dodo", via: "webhook" });
     } else if (type === "payment.failed") {
       await track("payment_failed", { reason: "declined", mode: cfg.mode, provider: "dodo" });
     } else if (type === "refund.succeeded" && typeof refundId === "string" && ID.test(refundId)) {
       await handleDodoRefund(cfg, refundId);
     } else if (type.startsWith("dispute.") && typeof disputeId === "string" && ID.test(disputeId)) {
-      await handleDodoDispute(cfg, disputeId);
+      await handleDodoDispute(cfg, disputeId, type);
     }
   } catch (err) {
     console.error("dodo webhook processing failed", err instanceof Error ? err.message : "unknown");
