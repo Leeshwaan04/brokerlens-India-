@@ -1,53 +1,23 @@
 {
-  "generated_at": "2026-12-09T17:32:55.135273+00:00",
-  "total_articles": 32,
+  "generated_at": "2026-12-10T03:49:52.563258+00:00",
+  "total_articles": 31,
   "articles": [
     {
-      "slug": "indian-stock-market-wrap-2026-12-09",
-      "title": "Indian Stock Market Today: Nifty 50 at 25,963.35, Key Gainers and Sectoral Action (09 December 2026)",
-      "description": "NSE market summary for 09 December 2026: Nifty 50 advanced by +28.00 points. Review top gainers, losers, turnover, and exchange breadth disclosures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
+      "slug": "indian-stock-market-wrap-2026-12-10",
+      "title": "Indian Stock Market Today: Nifty 50 at 25,891.15, Key Gainers and Sectoral Action (10 December 2026)",
+      "description": "NSE market summary for 10 December 2026: Nifty 50 declined by -72.20 points. Review top gainers, losers, turnover, and exchange breadth disclosures.",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
       "category": "Market News",
       "category_badge": "badge-verified",
-      "read_time": "1 min read"
-    },
-    {
-      "slug": "ipo-gujvictory-live-subscription-bidding-review",
-      "title": "Gujarat Victory Forgings Limited IPO Live Status: Subscribed 1.79x, Price Band Rs.142 to Rs.152",
-      "description": "Gujarat Victory Forgings Limited IPO is currently open for bidding. Price band is Rs.142 to Rs.152 with issue closing on 09 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
-      "read_time": "1 min read"
-    },
-    {
-      "slug": "ipo-sfabtech-live-subscription-bidding-review",
-      "title": "Shreyas Fabtech Limited IPO Live Status: Subscribed 7.22x, Price Band Rs.66 to Rs.70",
-      "description": "Shreyas Fabtech Limited IPO is currently open for bidding. Price band is Rs.66 to Rs.70 with issue closing on 09 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
-      "read_time": "1 min read"
-    },
-    {
-      "slug": "ipo-yogiraj-live-subscription-bidding-review",
-      "title": "Yogiraj Powertech Limited IPO Live Status: Subscribed 1.71x, Price Band Rs.81",
-      "description": "Yogiraj Powertech Limited IPO is currently open for bidding. Price band is Rs.81 with issue closing on 09 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
       "read_time": "1 min read"
     },
     {
       "slug": "ipo-mehtahitec-live-subscription-bidding-review",
       "title": "Mehta Hitech Industries Limited IPO Live Status: Subscribed 3.91x, Price Band Rs.225 to Rs.240",
       "description": "Mehta Hitech Industries Limited IPO is currently open for bidding. Price band is Rs.225 to Rs.240 with issue closing on 10 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
       "category": "IPO Bulletin",
       "category_badge": "badge-up",
       "read_time": "1 min read"
@@ -56,8 +26,8 @@
       "slug": "ipo-milegears-live-subscription-bidding-review",
       "title": "Milestone Gears Limited IPO Live Status: Subscribed 0.03x, Price Band Rs.211 to Rs.222",
       "description": "Milestone Gears Limited IPO is currently open for bidding. Price band is Rs.211 to Rs.222 with issue closing on 10 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
       "category": "IPO Bulletin",
       "category_badge": "badge-up",
       "read_time": "1 min read"
@@ -66,8 +36,8 @@
       "slug": "ipo-incrdfin-live-subscription-bidding-review",
       "title": "InCred Holdings Limited IPO Live Status: Subscribed 0.49x, Price Band Rs.123 to Rs.130",
       "description": "InCred Holdings Limited IPO is currently open for bidding. Price band is Rs.123 to Rs.130 with issue closing on 11 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
       "category": "IPO Bulletin",
       "category_badge": "badge-up",
       "read_time": "1 min read"
@@ -76,8 +46,8 @@
       "slug": "ipo-veritasfin-live-subscription-bidding-review",
       "title": "Veritas Finance Limited IPO Live Status: Subscribed 0.01x, Price Band Rs.333 to Rs.351",
       "description": "Veritas Finance Limited IPO is currently open for bidding. Price band is Rs.333 to Rs.351 with issue closing on 11 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
       "category": "IPO Bulletin",
       "category_badge": "badge-up",
       "read_time": "1 min read"
@@ -86,8 +56,28 @@
       "slug": "ipo-acol-live-subscription-bidding-review",
       "title": "Aditya Creative Ornaments Limited IPO Live Status: Subscribed 0.46x, Price Band Rs.101 to Rs.106",
       "description": "Aditya Creative Ornaments Limited IPO is currently open for bidding. Price band is Rs.101 to Rs.106 with issue closing on 11 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-fibe-live-subscription-bidding-review",
+      "title": "Social Worth Technologies Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.170 to Rs.179",
+      "description": "Social Worth Technologies Limited IPO is currently open for bidding. Price band is Rs.170 to Rs.179 with issue closing on 14 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-lalbaba-live-subscription-bidding-review",
+      "title": "Lalbaba Engineering Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.400 to Rs.422",
+      "description": "Lalbaba Engineering Limited IPO is currently open for bidding. Price band is Rs.400 to Rs.422 with issue closing on 14 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
       "category": "IPO Bulletin",
       "category_badge": "badge-up",
       "read_time": "1 min read"
@@ -96,8 +86,8 @@
       "slug": "ipo-aelncd4-live-subscription-bidding-review",
       "title": "Adani Enterprises Limited IPO Live Status: Subscribed 0.03x, Price Band Rs.1000",
       "description": "Adani Enterprises Limited IPO is currently open for bidding. Price band is Rs.1000 with issue closing on 22 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-09",
-      "date_str": "09 December 2026",
+      "date": "2026-12-10",
+      "date_str": "10 December 2026",
       "category": "IPO Bulletin",
       "category_badge": "badge-up",
       "read_time": "1 min read"
