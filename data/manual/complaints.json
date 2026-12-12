@@ -1,7 +1,7 @@
 {
   "provenance": "sebi_annexure_b",
   "source_note": "Parsed from each broker's own SEBI Annexure-B disclosure. Months accumulate across runs, since some brokers only ever show the latest month. Brokers absent from this file did not publish a parseable table; they are listed under `gaps`.",
-  "generated_at": "2026-11-26T21:48:56+00:00",
+  "generated_at": "2026-12-12T06:03:36+00:00",
   "months": [
     "2021-12",
     "2022-01",
@@ -61,7 +61,8 @@
     "2026-07",
     "2026-08",
     "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11"
   ],
   "coverage": {
     "parsed": 2,
@@ -94,6 +95,13 @@
         "resolved": 63,
         "pending": 25,
         "source_url": "https://www.hdfcsec.com/number-of-investor-complaints-for-stock-broking-oct-2026"
+      },
+      {
+        "month": "2026-11",
+        "received": 61,
+        "resolved": 56,
+        "pending": 29,
+        "source_url": "https://www.hdfcsec.com/number-of-investor-complaints-for-stock-broking-nov-2026"
       }
     ],
     "kotak-securities": [
@@ -552,6 +560,13 @@
         "received": 105,
         "resolved": 107,
         "pending": 25,
+        "source_url": "https://docs.google.com/spreadsheets/d/12_L4ku18tU12orNkyFJIY2Kkv03YNssT8GNK8tNdf_c/export?format=csv"
+      },
+      {
+        "month": "2026-11",
+        "received": 93,
+        "resolved": 94,
+        "pending": 24,
         "source_url": "https://docs.google.com/spreadsheets/d/12_L4ku18tU12orNkyFJIY2Kkv03YNssT8GNK8tNdf_c/export?format=csv"
       }
     ]
