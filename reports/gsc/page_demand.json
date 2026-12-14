@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-13",
+"updated": "2026-12-14",
 "paths": [
 "/",
 "/algo/",
@@ -613,6 +613,7 @@
 "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-ask-mutual-fund-ask-liquid-fund/",
 "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-edelweiss-mutual-fund-edelweiss-nifty-1d-rate-liquid-etf-growth/",
 "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-edelweiss-mutual-fund-edelweiss-overnight-fund/",
+"/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-hdfc-mutual-fund-hdfc-nifty-1d-rate-liquid-etf/",
 "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-jio-blackrock-mutual-fund-jioblackrock-overnight-fund/",
 "/compare/mutual-funds/groww-mutual-fund-groww-liquid-fund-vs-the-wealth-company-mutual-fund-the-wealth-company-liquid-fund/",
 "/compare/mutual-funds/groww-mutual-fund-groww-nifty-next-50-etf-vs-axis-mutual-fund-axis-nifty50-equal-weight-index-fund/",
@@ -1903,6 +1904,7 @@
 "/compare/stocks/jmfinancil-vs-cordelia/",
 "/compare/stocks/jmfinancil-vs-emmvee/",
 "/compare/stocks/jmfinancil-vs-m-mfin/",
+"/compare/stocks/jmfinancil-vs-sbfc/",
 "/compare/stocks/jppower-vs-bhel/",
 "/compare/stocks/jppower-vs-cupid/",
 "/compare/stocks/jppower-vs-esds/",
@@ -2859,6 +2861,7 @@
 "/etf/hdfcnif100/",
 "/etf/hdfcpvtban/",
 "/etf/hdfcvalue/",
+"/etf/healthcare/",
 "/etf/it/",
 "/etf/itbees/",
 "/etf/itietf/",
@@ -5379,6 +5382,7 @@
 "/sebi-registry/gurustox-limited/",
 "/sebi-registry/gyandeep-stocks-private-limited-872022/",
 "/sebi-registry/gyandeep-stocks-private-limited/",
+"/sebi-registry/hardik-fintrade-private-limited/",
 "/sebi-registry/hardik-fintrade-pvt-ltd-142011/",
 "/sebi-registry/hardik-fintrade-pvt-ltd/",
 "/sebi-registry/harihar-securities-private-limited-082017/",
