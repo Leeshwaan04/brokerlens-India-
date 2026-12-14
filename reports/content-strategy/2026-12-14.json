@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-14",
+  "manual_data_gaps": [
+    {
+      "dataset": "charges",
+      "status": "sample/placeholder",
+      "note": "SAMPLE pricing for a handful of demo brokers. Others stay null by design."
+    }
+  ],
+  "coverage": [],
+  "gsc_opportunities": {
+    "ready": true,
+    "days_tracked": 85,
+    "candidates": [
+      {
+        "query": "irb infra share price target 2030",
+        "page": "https://www.brokerlens.in/stock/irb/share-price-target-2030/",
+        "position": 9.3,
+        "impressions": 516,
+        "clicks": 3
+      },
+      {
+        "query": "pashupati cotspin share price target 2030",
+        "page": "https://www.brokerlens.in/stock/pashupati/",
+        "position": 4.9,
+        "impressions": 397,
+        "clicks": 6
+      },
+      {
+        "query": "nse share price target 2040",
+        "page": "https://www.brokerlens.in/stock/pktea/share-price-target-2040/",
+        "position": 8.0,
+        "impressions": 367,
+        "clicks": 5
+      },
+      {
+        "query": "pc jeweller share price target 2027",
+        "page": "https://www.brokerlens.in/stock/pcjeweller/share-price-target-2027/",
+        "position": 7.9,
+        "impressions": 226,
+        "clicks": 3
+      },
+      {
+        "query": "itc hotels share price target 2030",
+        "page": "https://www.brokerlens.in/stock/itchotels/share-price-target-2030/",
+        "position": 7.6,
+        "impressions": 220,
+        "clicks": 1
+      },
+      {
+        "query": "groww share price target 2030",
+        "page": "https://www.brokerlens.in/stock/growwpower/share-price-target-2030/",
+        "position": 7.6,
+        "impressions": 190,
+        "clicks": 2
+      },
+      {
+        "query": "cupid share price target 2050",
+        "page": "https://www.brokerlens.in/stock/cupid/",
+        "position": 6.5,
+        "impressions": 182,
+        "clicks": 1
+      },
+      {
+        "query": "sarveshwar foods share price target 2030",
+        "page": "https://www.brokerlens.in/stock/sarveshwar/share-price-target-2030/",
+        "position": 8.1,
+        "impressions": 170,
+        "clicks": 1
+      },
+      {
+        "query": "vaishali pharma share price target 2030",
+        "page": "https://www.brokerlens.in/stock/vaishali/share-price-target-2050/",
+        "position": 5.7,
+        "impressions": 164,
+        "clicks": 1
+      },
+      {
+        "query": "sigma advanced systems share price target 2030",
+        "page": "https://www.brokerlens.in/stock/sigmaadv/share-price-target-2040/",
+        "position": 7.9,
+        "impressions": 163,
+        "clicks": 2
+      },
+      {
+        "query": "delta corp share price target 2030",
+        "page": "https://www.brokerlens.in/stock/deltacorp/share-price-target-2050/",
+        "position": 8.3,
+        "impressions": 133,
+        "clicks": 1
+      },
+      {
+        "query": "nse share price target 2050",
+        "page": "https://www.brokerlens.in/stock/bharatse/share-price-target-2050/",
+        "position": 7.1,
+        "impressions": 122,
+        "clicks": 1
+      },
+      {
+        "query": "sterlite technologies share price target 2027",
+        "page": "https://www.brokerlens.in/stock/stltech/share-price-target-2027/",
+        "position": 4.7,
+        "impressions": 112,
+        "clicks": 4
+      },
+      {
+        "query": "vodafone idea share price target 2040",
+        "page": "https://www.brokerlens.in/stock/idea/share-price-target-2040/",
+        "position": 5.8,
+        "impressions": 102,
+        "clicks": 1
+      },
+      {
+        "query": "shukra pharma share price target 2030",
+        "page": "https://www.brokerlens.in/stock/shukraphar/",
+        "position": 9.1,
+        "impressions": 99,
+        "clicks": 1
+      },
+      {
+        "query": "pashupati cotspin share price target 2027",
+        "page": "https://www.brokerlens.in/stock/pashupati/",
+        "position": 6.1,
+        "impressions": 81,
+        "clicks": 2
+      },
+      {
+        "query": "bajaj hindusthan sugar share price target 2027",
+        "page": "https://www.brokerlens.in/stock/bajajhind/share-price-target-2027/",
+        "position": 4.6,
+        "impressions": 77,
+        "clicks": 3
+      },
+      {
+        "query": "nse share price target 2035",
+        "page": "https://www.brokerlens.in/stock/prestige/share-price-target-2035/",
+        "position": 7.7,
+        "impressions": 77,
+        "clicks": 1
+      },
+      {
+        "query": "apollo micro systems share price target 2026",
+        "page": "https://www.brokerlens.in/stock/apollo/share-price-target-2026/",
+        "position": 9.3,
+        "impressions": 76,
+        "clicks": 1
+      },
+      {
+        "query": "fcs software solutions share price target 2030",
+        "page": "https://www.brokerlens.in/stock/fcssoft/share-price-target-2030/",
+        "position": 5.6,
+        "impressions": 55,
+        "clicks": 1
+      }
+    ]
+  }
+}
