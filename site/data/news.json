@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:26:51.953609+00:00",
+  "generated_at": "2026-12-15T23:48:40.589806+00:00",
   "total_articles": 27,
   "articles": [
     {
@@ -13,28 +13,8 @@
       "read_time": "1 min read"
     },
     {
-      "slug": "ipo-atomberg-live-subscription-bidding-review",
-      "title": "Atomberg Technologies Limited IPO Live Status: Subscribed 74.85x, Price Band Rs.120 to Rs.127",
-      "description": "Atomberg Technologies Limited IPO is currently open for bidding. Price band is Rs.120 to Rs.127 with issue closing on 15 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-12",
-      "date_str": "12 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
-      "read_time": "1 min read"
-    },
-    {
-      "slug": "ipo-prismoyo-live-subscription-bidding-review",
-      "title": "Oravel Stays Limited IPO Live Status: Subscribed 1.19x, Price Band Rs 12 to Rs.13",
-      "description": "Oravel Stays Limited IPO is currently open for bidding. Price band is Rs 12 to Rs.13 with issue closing on 15 December 2026. Track live subscription numbers and broker application procedures.",
-      "date": "2026-12-12",
-      "date_str": "12 December 2026",
-      "category": "IPO Bulletin",
-      "category_badge": "badge-up",
-      "read_time": "1 min read"
-    },
-    {
       "slug": "ipo-add-live-subscription-bidding-review",
-      "title": "Alps Digital Devices Limited IPO Live Status: Subscribed 0.32x, Price Band Rs.112 to Rs.118",
+      "title": "Alps Digital Devices Limited IPO Live Status: Subscribed 1.33x, Price Band Rs.112 to Rs.118",
       "description": "Alps Digital Devices Limited IPO is currently open for bidding. Price band is Rs.112 to Rs.118 with issue closing on 17 December 2026. Track live subscription numbers and broker application procedures.",
       "date": "2026-12-15",
       "date_str": "15 December 2026",
@@ -44,8 +24,28 @@
     },
     {
       "slug": "ipo-dasra-live-subscription-bidding-review",
-      "title": "Dasra Healthcare Limited IPO Live Status: Subscribed 0.31x, Price Band Rs.184 to Rs.194",
+      "title": "Dasra Healthcare Limited IPO Live Status: Subscribed 0.33x, Price Band Rs.184 to Rs.194",
       "description": "Dasra Healthcare Limited IPO is currently open for bidding. Price band is Rs.184 to Rs.194 with issue closing on 17 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-15",
+      "date_str": "15 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-sillverton-live-subscription-bidding-review",
+      "title": "Sillverton Industries Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.68 to Rs.72",
+      "description": "Sillverton Industries Limited IPO is currently open for bidding. Price band is Rs.68 to Rs.72 with issue closing on 18 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-15",
+      "date_str": "15 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-svatantra-live-subscription-bidding-review",
+      "title": "Svatantra Microfin Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.104 to Rs.110",
+      "description": "Svatantra Microfin Limited IPO is currently open for bidding. Price band is Rs.104 to Rs.110 with issue closing on 18 December 2026. Track live subscription numbers and broker application procedures.",
       "date": "2026-12-15",
       "date_str": "15 December 2026",
       "category": "IPO Bulletin",
