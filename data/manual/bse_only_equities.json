@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "rule": "A BSE main-board company not listed on NSE joins when it is traded on at least 75% of the sessions on file, with an average daily traded value of at least Rs 10 lakh. Entries are never dropped for low trading; one leaves only when the company lists on NSE.",
   "scrips": {
     "500012": {
@@ -385,17 +385,6 @@
       "bse_url": "https://www.bseindia.com/stock-share-price/ag-ventures-ltd/agventures/506579/",
       "code": "506579",
       "slug": "agventures",
-      "added": "2026-11-08"
-    },
-    "506854": {
-      "symbol": "TANFACIND",
-      "name": "TANFAC Industries Ltd.",
-      "isin": "INE639B01023",
-      "group": "B",
-      "face_value": 5,
-      "bse_url": "https://www.bseindia.com/stock-share-price/tanfac-industries-ltd/tanfacind/506854/",
-      "code": "506854",
-      "slug": "tanfacind",
       "added": "2026-11-08"
     },
     "507155": {
