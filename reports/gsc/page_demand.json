@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14",
+"updated": "2026-12-15",
 "paths": [
 "/",
 "/algo/",
@@ -2161,6 +2161,7 @@
 "/compare/stocks/nbcc-vs-sci/",
 "/compare/stocks/nbcc-vs-trident/",
 "/compare/stocks/ncc-vs-adaniensol/",
+"/compare/stocks/ncc-vs-iifl/",
 "/compare/stocks/nestleind-vs-britannia/",
 "/compare/stocks/nestleind-vs-tataconsum/",
 "/compare/stocks/network18-vs-essentia/",
@@ -2703,6 +2704,7 @@
 "/compare/stocks/upl-vs-fortis/",
 "/compare/stocks/upl-vs-marico/",
 "/compare/stocks/upl-vs-techm/",
+"/compare/stocks/urbanco-vs-dlf/",
 "/compare/stocks/utkarshbnk-vs-m-m/",
 "/compare/stocks/utkarshbnk-vs-mobikwik/",
 "/compare/stocks/utkarshbnk-vs-pfs/",
