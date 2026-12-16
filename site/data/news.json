@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T15:02:07.093919+00:00",
-  "total_articles": 27,
+  "generated_at": "2026-12-16T21:19:09.497643+00:00",
+  "total_articles": 32,
   "articles": [
     {
       "slug": "indian-stock-market-wrap-2026-12-16",
@@ -46,6 +46,56 @@
       "slug": "ipo-svatantra-live-subscription-bidding-review",
       "title": "Svatantra Microfin Limited IPO Live Status: Subscribed 0.12x, Price Band Rs.104 to Rs.110",
       "description": "Svatantra Microfin Limited IPO is currently open for bidding. Price band is Rs.104 to Rs.110 with issue closing on 18 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-16",
+      "date_str": "16 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-applcontnr-live-subscription-bidding-review",
+      "title": "APPL Containers Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.774 to Rs.819",
+      "description": "APPL Containers Limited IPO is currently open for bidding. Price band is Rs.774 to Rs.819 with issue closing on 21 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-16",
+      "date_str": "16 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-carlindia-live-subscription-bidding-review",
+      "title": "Carlsberg India Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.404 to Rs.425",
+      "description": "Carlsberg India Limited IPO is currently open for bidding. Price band is Rs.404 to Rs.425 with issue closing on 21 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-16",
+      "date_str": "16 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-hotelpolo-live-subscription-bidding-review",
+      "title": "Hotel Polo Towers Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.255 to Rs.268",
+      "description": "Hotel Polo Towers Limited IPO is currently open for bidding. Price band is Rs.255 to Rs.268 with issue closing on 21 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-16",
+      "date_str": "16 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-ujinpharma-live-subscription-bidding-review",
+      "title": "Ujin Pharma Limited IPO Live Status: Subscribed 0.00x, Price Band Rs.145 to Rs.153",
+      "description": "Ujin Pharma Limited IPO is currently open for bidding. Price band is Rs.145 to Rs.153 with issue closing on 21 December 2026. Track live subscription numbers and broker application procedures.",
+      "date": "2026-12-16",
+      "date_str": "16 December 2026",
+      "category": "IPO Bulletin",
+      "category_badge": "badge-up",
+      "read_time": "1 min read"
+    },
+    {
+      "slug": "ipo-haritind-live-subscription-bidding-review",
+      "title": "Harit Industries Limited IPO Live Status: Subscribed Bidding underway, Price Band Rs.114 to Rs.120",
+      "description": "Harit Industries Limited IPO is currently open for bidding. Price band is Rs.114 to Rs.120 with issue closing on 21 December 2026. Track live subscription numbers and broker application procedures.",
       "date": "2026-12-16",
       "date_str": "16 December 2026",
       "category": "IPO Bulletin",
