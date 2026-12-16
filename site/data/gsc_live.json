@@ -4,23 +4,16 @@
   "source": "Google Search Console API",
   "property": "sc-domain:brokerlens.in",
   "auth_method": "OAuth2 Service Account (secrets/gsc-service-account.json)",
-  "report_date": "2026-12-14",
+  "report_date": "2026-12-15",
   "totals_28d": {
-    "clicks": 669,
-    "impressions": 81083,
-    "ctr_pct": 0.83,
+    "clicks": 667,
+    "impressions": 81103,
+    "ctr_pct": 0.82,
     "avg_position": 23.4,
-    "date_range_start": "2026-11-13",
-    "date_range_end": "2026-12-11"
+    "date_range_start": "2026-11-14",
+    "date_range_end": "2026-12-12"
   },
   "daily_history": [
-    {
-      "date": "2026-11-07",
-      "clicks_28d": 1112,
-      "impressions_28d": 97272,
-      "submitted": 4826,
-      "indexed": 0
-    },
     {
       "date": "2026-11-08",
       "clicks_28d": 1146,
@@ -223,6 +216,13 @@
       "impressions_28d": 81083,
       "submitted": 7597,
       "indexed": 0
+    },
+    {
+      "date": "2026-12-15",
+      "clicks_28d": 667,
+      "impressions_28d": 81103,
+      "submitted": 7602,
+      "indexed": 0
     }
   ],
   "top_queries": [
@@ -248,18 +248,18 @@
       "position": 1
     },
     {
-      "query": "pashupati cotspin share price target 2030",
-      "clicks": 6,
-      "impressions": 397,
-      "ctr": 1.51,
-      "position": 4.9
-    },
-    {
       "query": "nse share price target 2040",
       "clicks": 5,
       "impressions": 369,
       "ctr": 1.36,
       "position": 8.0
+    },
+    {
+      "query": "pashupati cotspin share price target 2030",
+      "clicks": 5,
+      "impressions": 364,
+      "ctr": 1.37,
+      "position": 4.8
     },
     {
       "query": "sterlite technologies share price target 2027",
@@ -362,9 +362,9 @@
     {
       "query": "mapmyindia share price target 2030",
       "clicks": 2,
-      "impressions": 20,
-      "ctr": 10.0,
-      "position": 5.2
+      "impressions": 19,
+      "ctr": 10.53,
+      "position": 5.4
     },
     {
       "query": "neogen chemicals share price target 2030",
@@ -1027,16 +1027,9 @@
     {
       "query": "nse stock list",
       "clicks": 1,
-      "impressions": 6,
-      "ctr": 16.67,
-      "position": 73.2
-    },
-    {
-      "query": "nse: skil",
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 100,
-      "position": 6
+      "impressions": 8,
+      "ctr": 12.5,
+      "position": 74.6
     },
     {
       "query": "ongc share price target 2035",
@@ -1935,13 +1928,6 @@
       "position": 77
     },
     {
-      "query": "aartech solonics share",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 98
-    },
-    {
       "query": "aartech solonics share price",
       "clicks": 0,
       "impressions": 11,
@@ -1975,6 +1961,20 @@
       "impressions": 1,
       "ctr": 0,
       "position": 98
+    },
+    {
+      "query": "aavas finance share price target 2030",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "query": "abakkus liquid fund",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 65.5
     }
   ],
   "sitemaps": [
@@ -1983,7 +1983,7 @@
       "lastDownloaded": "2026-12-14T13:51:53.322Z",
       "warnings": "0",
       "errors": "0",
-      "submitted": "7490",
+      "submitted": "7495",
       "indexed": "0"
     },
     {
