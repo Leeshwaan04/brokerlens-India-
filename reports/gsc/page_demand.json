@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-15",
+"updated": "2026-12-16",
 "paths": [
 "/",
 "/algo/",
@@ -8242,6 +8242,7 @@
 "/stocks/r/",
 "/stocks/t/",
 "/stocks/v/",
-"/stocks/z/"
+"/stocks/z/",
+"/terms-of-service/"
 ]
 }
