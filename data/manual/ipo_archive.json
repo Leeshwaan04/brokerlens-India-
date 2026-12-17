@@ -14343,16 +14343,6 @@
       "listing_date": "2026-12-11"
     },
     {
-      "symbol": "FIBE",
-      "company": "Social Worth Technologies Limited",
-      "price_band": "Rs.170 to Rs.179",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-10",
-      "bidding_end": "2026-12-14",
-      "listing_date": null
-    },
-    {
       "symbol": "GUJVICTORY",
       "company": "Gujarat Victory Forgings Limited",
       "price_band": "Rs.142 to Rs.152",
@@ -14361,16 +14351,6 @@
       "bidding_start": "2026-12-07",
       "bidding_end": "2026-12-09",
       "listing_date": "2026-12-14"
-    },
-    {
-      "symbol": "LALBABA",
-      "company": "Lalbaba Engineering Limited",
-      "price_band": "Rs.400 to Rs.422",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-10",
-      "bidding_end": "2026-12-14",
-      "listing_date": null
     },
     {
       "symbol": "SFABTECH",
@@ -14461,6 +14441,26 @@
       "bidding_start": "2026-12-09",
       "bidding_end": "2026-12-11",
       "listing_date": "2026-12-16"
+    },
+    {
+      "symbol": "FIBE",
+      "company": "Social Worth Technologies Limited",
+      "price_band": "Rs.170 to Rs.179",
+      "issue_price": 179,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-10",
+      "bidding_end": "2026-12-14",
+      "listing_date": "2026-12-17"
+    },
+    {
+      "symbol": "LALBABA",
+      "company": "Lalbaba Engineering Limited",
+      "price_band": "Rs.400 to Rs.422",
+      "issue_price": 422,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-10",
+      "bidding_end": "2026-12-14",
+      "listing_date": "2026-12-17"
     }
   ]
 }
