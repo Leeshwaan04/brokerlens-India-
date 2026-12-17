@@ -1164,3 +1164,24 @@ and fund-comparison pages; shipped nothing)
 - Demand sitemap verified: all current high-demand pages remain indexed in Wave 1.
 - Expected effect: increase search visibility and CTR across striking-distance terms without adding thin doorway pages.
 - Check impact by: 2026-12-30
+
+## 2026-12-17 (Automated SEO Autopilot)
+
+- Weekly 28-day snapshot comparison (2026-12-17 vs 2026-12-10):
+  - Clicks: 627 (-111 vs prior week)
+  - Impressions: 77164 (-9843 vs prior week)
+  - Submitted indexable URLs: 7618
+
+- Striking distance search queries identified (positions 4 to 20, high impressions):
+  - "irb infra share price target 2030": pos 9.3, 511 impressions, 3 clicks, 0.59% CTR
+  - "nse share price target 2040": pos 8.0, 363 impressions, 5 clicks, 1.38% CTR
+  - "pashupati cotspin share price target 2030": pos 4.8, 358 impressions, 5 clicks, 1.4% CTR
+  - "pc jeweller share price target 2027": pos 7.9, 218 impressions, 3 clicks, 1.38% CTR
+  - "itc hotels share price target 2030": pos 7.6, 215 impressions, 1 clicks, 0.47% CTR
+  - "groww share price target 2030": pos 7.6, 189 impressions, 2 clicks, 1.06% CTR
+  - "cupid share price target 2050": pos 6.5, 182 impressions, 1 clicks, 0.55% CTR
+  - "sigma advanced systems share price target 2030": pos 7.9, 161 impressions, 1 clicks, 0.62% CTR
+
+- Demand sitemap verified: all current high-demand pages remain indexed in Wave 1.
+- Expected effect: increase search visibility and CTR across striking-distance terms without adding thin doorway pages.
+- Check impact by: 2026-12-31
