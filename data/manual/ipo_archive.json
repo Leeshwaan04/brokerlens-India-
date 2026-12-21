@@ -5614,7 +5614,7 @@
     },
     {
       "symbol": "PKH",
-      "company": "PKH Ventures Limited",
+      "company": "PKH Ventures Limited - Issue Withdrawn",
       "price_band": "Rs.140 to Rs.148",
       "issue_price": null,
       "security_type": "EQ",
@@ -14373,16 +14373,6 @@
       "listing_date": "2026-12-14"
     },
     {
-      "symbol": "ATOMBERG",
-      "company": "Atomberg Technologies Limited",
-      "price_band": "Rs.120 to Rs.127",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-11",
-      "bidding_end": "2026-12-15",
-      "listing_date": null
-    },
-    {
       "symbol": "MEHTAHITEC",
       "company": "Mehta Hitech Industries Limited",
       "price_band": "Rs.225 to Rs.240",
@@ -14401,16 +14391,6 @@
       "bidding_start": "2026-12-08",
       "bidding_end": "2026-12-10",
       "listing_date": "2026-12-15"
-    },
-    {
-      "symbol": "PRISMOYO",
-      "company": "Oravel Stays Limited",
-      "price_band": "Rs 12 to Rs.13",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-11",
-      "bidding_end": "2026-12-15",
-      "listing_date": null
     },
     {
       "symbol": "ACOL",
@@ -14443,6 +14423,26 @@
       "listing_date": "2026-12-16"
     },
     {
+      "symbol": "ADD",
+      "company": "Alps Digital Devices Limited",
+      "price_band": "Rs.112 to Rs.118",
+      "issue_price": null,
+      "security_type": "SME",
+      "bidding_start": "2026-12-15",
+      "bidding_end": "2026-12-17",
+      "listing_date": null
+    },
+    {
+      "symbol": "DASRA",
+      "company": "Dasra Healthcare Limited",
+      "price_band": "Rs.184 to Rs.194",
+      "issue_price": null,
+      "security_type": "SME",
+      "bidding_start": "2026-12-15",
+      "bidding_end": "2026-12-17",
+      "listing_date": null
+    },
+    {
       "symbol": "FIBE",
       "company": "Social Worth Technologies Limited",
       "price_band": "Rs.170 to Rs.179",
@@ -14461,6 +14461,96 @@
       "bidding_start": "2026-12-10",
       "bidding_end": "2026-12-14",
       "listing_date": "2026-12-17"
+    },
+    {
+      "symbol": "ATOMBERG",
+      "company": "Atomberg Technologies Limited",
+      "price_band": "Rs.120 to Rs.127",
+      "issue_price": 127,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-11",
+      "bidding_end": "2026-12-15",
+      "listing_date": "2026-12-18"
+    },
+    {
+      "symbol": "PRISMOYO",
+      "company": "Oravel Stays Limited",
+      "price_band": "Rs 12 to Rs.13",
+      "issue_price": 13,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-11",
+      "bidding_end": "2026-12-15",
+      "listing_date": "2026-12-18"
+    },
+    {
+      "symbol": "SILLVERTON",
+      "company": "Sillverton Industries Limited",
+      "price_band": "Rs.68 to Rs.72",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-16",
+      "bidding_end": "2026-12-18",
+      "listing_date": null
+    },
+    {
+      "symbol": "SVATANTRA",
+      "company": "Svatantra Microfin Limited",
+      "price_band": "Rs.104 to Rs.110",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-16",
+      "bidding_end": "2026-12-18",
+      "listing_date": null
+    },
+    {
+      "symbol": "APPLCONTNR",
+      "company": "APPL Containers Limited",
+      "price_band": "Rs.774 to Rs.819",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": null
+    },
+    {
+      "symbol": "CARLINDIA",
+      "company": "Carlsberg India Limited",
+      "price_band": "Rs.404 to Rs.425",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": null
+    },
+    {
+      "symbol": "HARITIND",
+      "company": "Harit Industries Limited",
+      "price_band": "Rs.114 to Rs.120",
+      "issue_price": null,
+      "security_type": "SME",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": null
+    },
+    {
+      "symbol": "HOTELPOLO",
+      "company": "Hotel Polo Towers Limited",
+      "price_band": "Rs.255 to Rs.268",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": null
+    },
+    {
+      "symbol": "UJINPHARMA",
+      "company": "Ujin Pharma Limited",
+      "price_band": "Rs.145 to Rs.153",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": null
     }
   ]
 }

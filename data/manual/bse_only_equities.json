@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-21",
   "rule": "A BSE main-board company not listed on NSE joins when it is traded on at least 75% of the sessions on file, with an average daily traded value of at least Rs 10 lakh. Entries are never dropped for low trading; one leaves only when the company lists on NSE.",
   "scrips": {
     "500012": {
@@ -204,7 +204,7 @@
       "symbol": "DLTNCBL",
       "name": "Delton Cables Ltd.",
       "isin": "INE872E01016",
-      "group": "XT",
+      "group": "X",
       "face_value": 10,
       "bse_url": "https://www.bseindia.com/stock-share-price/delton-cables-ltd/dltncbl/504240/",
       "code": "504240",
@@ -862,7 +862,7 @@
       "symbol": "BCCFUBA",
       "name": "BCC Fuba India Ltd.",
       "isin": "INE788D01016",
-      "group": "XT",
+      "group": "X",
       "face_value": 10,
       "bse_url": "https://www.bseindia.com/stock-share-price/bcc-fuba-india-ltd/bccfuba/517246/",
       "code": "517246",
@@ -1269,7 +1269,7 @@
       "symbol": "SHHARICH",
       "name": "Shree Hari Chemicals Export Ltd.",
       "isin": "INE065E01017",
-      "group": "XT",
+      "group": "X",
       "face_value": 10,
       "bse_url": "https://www.bseindia.com/stock-share-price/shree-hari-chemicals-export-ltd/shharich/524336/",
       "code": "524336",
@@ -1500,7 +1500,7 @@
       "symbol": "CHOKSILA",
       "name": "Choksi Laboratories Ltd.",
       "isin": "INE493D01013",
-      "group": "XT",
+      "group": "X",
       "face_value": 10,
       "bse_url": "https://www.bseindia.com/stock-share-price/choksi-laboratories-ltd/choksila/526546/",
       "code": "526546",
@@ -1841,7 +1841,7 @@
       "symbol": "GARGFUR",
       "name": "Garg Furnace Ltd.",
       "isin": "INE194E01015",
-      "group": "XT",
+      "group": "X",
       "face_value": 10,
       "bse_url": "https://www.bseindia.com/stock-share-price/garg-furnace-ltd/gargfur/530615/",
       "code": "530615",
@@ -2034,6 +2034,17 @@
       "code": "531411",
       "slug": "tunitex",
       "added": "2026-11-08"
+    },
+    "531460": {
+      "symbol": "CONTICON",
+      "name": "Continental Controls Ltd.",
+      "isin": "INE545B01022",
+      "group": "XT",
+      "face_value": 10,
+      "bse_url": "https://www.bseindia.com/stock-share-price/continental-controls-ltd/conticon/531460/",
+      "code": "531460",
+      "slug": "conticon",
+      "added": "2026-12-21"
     },
     "531502": {
       "symbol": "ESARIND",
@@ -2485,6 +2496,17 @@
       "code": "534733",
       "slug": "aerpace",
       "added": "2026-11-08"
+    },
+    "535667": {
+      "symbol": "IFINSEC",
+      "name": "India Finsec Limited",
+      "isin": "INE474O01010",
+      "group": "X",
+      "face_value": 10,
+      "bse_url": "https://www.bseindia.com/stock-share-price/india-finsec-ltd/ifinsec/535667/",
+      "code": "535667",
+      "slug": "ifinsec",
+      "added": "2026-12-21"
     },
     "535916": {
       "symbol": "ALSL",
@@ -3370,7 +3392,7 @@
       "symbol": "ARL",
       "name": "Anand Rayons Limited",
       "isin": "INE02GA01012",
-      "group": "T",
+      "group": "B",
       "face_value": 10,
       "bse_url": "https://www.bseindia.com/stock-share-price/anand-rayons-ltd/arl/542721/",
       "code": "542721",
