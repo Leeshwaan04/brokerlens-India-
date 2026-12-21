@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20",
+"updated": "2026-12-21",
 "paths": [
 "/",
 "/algo/",
@@ -2661,6 +2661,7 @@
 "/compare/stocks/techm-vs-til/",
 "/compare/stocks/tejasnet-vs-indorama/",
 "/compare/stocks/tejasnet-vs-sjvn/",
+"/compare/stocks/tempsens-vs-syrma/",
 "/compare/stocks/texrail-vs-pfs/",
 "/compare/stocks/texrail-vs-sml100case/",
 "/compare/stocks/texrail-vs-v2retail/",
@@ -2822,6 +2823,7 @@
 "/etf/aoneliquid/",
 "/etf/aonenifty/",
 "/etf/aonesilver/",
+"/etf/autobees/",
 "/etf/bfsi/",
 "/etf/bnketfaxis/",
 "/etf/bslnifty/",
@@ -5058,6 +5060,7 @@
 "/sebi-registry/a-p-t-commodities-private-limited/",
 "/sebi-registry/a-p-t-research-private-limited/",
 "/sebi-registry/aaritya-broking-private-limited-802024/",
+"/sebi-registry/aaritya-broking-private-limited/",
 "/sebi-registry/abans-broking-services-pvt-ltd/",
 "/sebi-registry/abans-securities-private-limited-122015/",
 "/sebi-registry/abans-securities-private-limited-492010/",
