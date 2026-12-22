@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21",
+"updated": "2026-12-22",
 "paths": [
 "/",
 "/algo/",
@@ -2826,6 +2826,7 @@
 "/etf/autobees/",
 "/etf/bfsi/",
 "/etf/bnketfaxis/",
+"/etf/bse500ietf/",
 "/etf/bslnifty/",
 "/etf/chemical/",
 "/etf/cons/",
