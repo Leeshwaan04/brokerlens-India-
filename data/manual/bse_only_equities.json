@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "rule": "A BSE main-board company not listed on NSE joins when it is traded on at least 75% of the sessions on file, with an average daily traded value of at least Rs 10 lakh. Entries are never dropped for low trading; one leaves only when the company lists on NSE.",
   "scrips": {
     "500012": {
@@ -2281,7 +2281,7 @@
       "symbol": "IKOMA",
       "name": "Ikoma Technologies Ltd",
       "isin": "INE164D01010",
-      "group": "X",
+      "group": "XT",
       "face_value": 10,
       "bse_url": "https://www.bseindia.com/stock-share-price/ikoma-technologies-ltd/ikoma/531997/",
       "code": "531997",
@@ -2818,7 +2818,7 @@
     },
     "539143": {
       "symbol": "PANTH",
-      "name": "Panth Infinity Ltd",
+      "name": "Panth Infracon Ltd",
       "isin": "INE945O01019",
       "group": "XT",
       "face_value": 10,
@@ -2897,7 +2897,7 @@
       "symbol": "AAYUSH",
       "name": "Aayush Wellness Ltd",
       "isin": "INE430R01023",
-      "group": "X",
+      "group": "XT",
       "face_value": 1,
       "bse_url": "https://www.bseindia.com/stock-share-price/aayush-wellness-ltd/aayush/539528/",
       "code": "539528",
@@ -3172,7 +3172,7 @@
       "symbol": "GKL",
       "name": "Guru Krupa Gems and Jewellery Ltd",
       "isin": "INE986W01016",
-      "group": "X",
+      "group": "XT",
       "face_value": 10,
       "bse_url": "https://www.bseindia.com/stock-share-price/guru-krupa-gems-and-jewellery-ltd/gkl/540545/",
       "code": "540545",

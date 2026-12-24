@@ -14453,56 +14453,6 @@
       "listing_date": "2026-12-18"
     },
     {
-      "symbol": "APPLCONTNR",
-      "company": "APPL Containers Limited",
-      "price_band": "Rs.774 to Rs.819",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-17",
-      "bidding_end": "2026-12-21",
-      "listing_date": null
-    },
-    {
-      "symbol": "CARLINDIA",
-      "company": "Carlsberg India Limited",
-      "price_band": "Rs.404 to Rs.425",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-17",
-      "bidding_end": "2026-12-21",
-      "listing_date": null
-    },
-    {
-      "symbol": "HARITIND",
-      "company": "Harit Industries Limited",
-      "price_band": "Rs.114 to Rs.120",
-      "issue_price": null,
-      "security_type": "SME",
-      "bidding_start": "2026-12-17",
-      "bidding_end": "2026-12-21",
-      "listing_date": null
-    },
-    {
-      "symbol": "HOTELPOLO",
-      "company": "Hotel Polo Towers Limited",
-      "price_band": "Rs.255 to Rs.268",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-17",
-      "bidding_end": "2026-12-21",
-      "listing_date": null
-    },
-    {
-      "symbol": "UJINPHARMA",
-      "company": "Ujin Pharma Limited",
-      "price_band": "Rs.145 to Rs.153",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-17",
-      "bidding_end": "2026-12-21",
-      "listing_date": null
-    },
-    {
       "symbol": "ADD",
       "company": "Alps Digital Devices Limited",
       "price_band": "Rs.112 to Rs.118",
@@ -14581,6 +14531,86 @@
       "bidding_start": "2026-12-16",
       "bidding_end": "2026-12-18",
       "listing_date": "2026-12-23"
+    },
+    {
+      "symbol": "APPLCONTNR",
+      "company": "APPL Containers Limited",
+      "price_band": "Rs.774 to Rs.819",
+      "issue_price": 819,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": "2026-12-24"
+    },
+    {
+      "symbol": "CARLINDIA",
+      "company": "Carlsberg India Limited",
+      "price_band": "Rs.404 to Rs.425",
+      "issue_price": 425,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": "2026-12-24"
+    },
+    {
+      "symbol": "HARITIND",
+      "company": "Harit Industries Limited",
+      "price_band": "Rs.114 to Rs.120",
+      "issue_price": 120,
+      "security_type": "SME",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": "2026-12-24"
+    },
+    {
+      "symbol": "HOTELPOLO",
+      "company": "Hotel Polo Towers Limited",
+      "price_band": "Rs.255 to Rs.268",
+      "issue_price": 268,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": "2026-12-24"
+    },
+    {
+      "symbol": "KBUILD",
+      "company": "Krishna Buildspace Limited",
+      "price_band": "Rs.129 to Rs.136",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-22",
+      "bidding_end": "2026-12-24",
+      "listing_date": null
+    },
+    {
+      "symbol": "SDE",
+      "company": "Sagar Defence Engineering Limited",
+      "price_band": "Rs.93 to Rs.98",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-22",
+      "bidding_end": "2026-12-24",
+      "listing_date": null
+    },
+    {
+      "symbol": "SUPREET",
+      "company": "Supreet Chemicals Limited",
+      "price_band": "Rs.134 to Rs.142",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-22",
+      "bidding_end": "2026-12-24",
+      "listing_date": null
+    },
+    {
+      "symbol": "UJINPHARMA",
+      "company": "Ujin Pharma Limited",
+      "price_band": "Rs.145 to Rs.153",
+      "issue_price": 153,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-17",
+      "bidding_end": "2026-12-21",
+      "listing_date": "2026-12-24"
     }
   ]
 }
