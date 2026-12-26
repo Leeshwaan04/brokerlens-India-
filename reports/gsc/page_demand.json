@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-25",
+"updated": "2026-12-26",
 "paths": [
 "/",
 "/algo/",
@@ -2111,6 +2111,7 @@
 "/compare/stocks/motherson-vs-ambujacem/",
 "/compare/stocks/motherson-vs-apollotyre/",
 "/compare/stocks/motherson-vs-ardee/",
+"/compare/stocks/motherson-vs-bajfinance/",
 "/compare/stocks/motherson-vs-balkrisind/",
 "/compare/stocks/motherson-vs-bcg/",
 "/compare/stocks/motherson-vs-boschltd/",
@@ -6820,6 +6821,7 @@
 "/stock/gallantt/",
 "/stock/gandhitube/",
 "/stock/ganecos/",
+"/stock/ganeshcp/",
 "/stock/ganeshhou/",
 "/stock/gangaforge/",
 "/stock/garfibres/",
