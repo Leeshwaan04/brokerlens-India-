@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26",
+"updated": "2026-12-27",
 "paths": [
 "/",
 "/algo/",
@@ -2872,6 +2872,7 @@
 "/etf/hdfcpvtban/",
 "/etf/hdfcvalue/",
 "/etf/healthcare/",
+"/etf/hngsngbees/",
 "/etf/it/",
 "/etf/itbees/",
 "/etf/itietf/",
@@ -5556,6 +5557,7 @@
 "/sebi-registry/kredent-trading-llp-282020/",
 "/sebi-registry/kredent-trading-llp/",
 "/sebi-registry/kripa-securities-private-limited-372015/",
+"/sebi-registry/kripa-securities-private-limited/",
 "/sebi-registry/kristar-market-ventures-private-limited/",
 "/sebi-registry/ksn-credence-commodities-trading-private-limited-952022/",
 "/sebi-registry/ksn-credence-commodities-trading-private-limited/",
@@ -7551,6 +7553,7 @@
 "/stock/pageind/",
 "/stock/paisalo/",
 "/stock/pakka/",
+"/stock/palashsecu/",
 "/stock/panaceabio/",
 "/stock/panache/",
 "/stock/panamapet/",
