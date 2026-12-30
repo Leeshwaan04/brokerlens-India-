@@ -14443,26 +14443,6 @@
       "listing_date": "2026-12-22"
     },
     {
-      "symbol": "NDRINVIT",
-      "company": "NDR InvIT Trust",
-      "price_band": "Rs.144 to Rs.145",
-      "issue_price": null,
-      "security_type": "IV",
-      "bidding_start": "2026-12-18",
-      "bidding_end": "2026-12-22",
-      "listing_date": null
-    },
-    {
-      "symbol": "PFC2026",
-      "company": "Power Finance Corporation Limited",
-      "price_band": "Rs.1000",
-      "issue_price": null,
-      "security_type": "DEBT",
-      "bidding_start": "2026-01-16",
-      "bidding_end": "2026-01-30",
-      "listing_date": "2026-12-23"
-    },
-    {
       "symbol": "SILLVERTON",
       "company": "Sillverton Industries Limited",
       "price_band": "Rs.68 to Rs.72",
@@ -14523,36 +14503,6 @@
       "listing_date": "2026-12-24"
     },
     {
-      "symbol": "KBUILD",
-      "company": "Krishna Buildspace Limited",
-      "price_band": "Rs.129 to Rs.136",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-22",
-      "bidding_end": "2026-12-24",
-      "listing_date": null
-    },
-    {
-      "symbol": "SDE",
-      "company": "Sagar Defence Engineering Limited",
-      "price_band": "Rs.93 to Rs.98",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-22",
-      "bidding_end": "2026-12-24",
-      "listing_date": null
-    },
-    {
-      "symbol": "SUPREET",
-      "company": "Supreet Chemicals Limited",
-      "price_band": "Rs.134 to Rs.142",
-      "issue_price": null,
-      "security_type": "EQ",
-      "bidding_start": "2026-12-22",
-      "bidding_end": "2026-12-24",
-      "listing_date": null
-    },
-    {
       "symbol": "UJINPHARMA",
       "company": "Ujin Pharma Limited",
       "price_band": "Rs.145 to Rs.153",
@@ -14611,6 +14561,96 @@
       "bidding_start": "2024-09-06",
       "bidding_end": "2024-09-19",
       "listing_date": "2026-12-29"
+    },
+    {
+      "symbol": "CONCEPTIA",
+      "company": "Conceptia Technologies Limited",
+      "price_band": "Rs.77 to Rs.81",
+      "issue_price": null,
+      "security_type": "SME",
+      "bidding_start": "2026-12-28",
+      "bidding_end": "2026-12-30",
+      "listing_date": null
+    },
+    {
+      "symbol": "KBUILD",
+      "company": "Krishna Buildspace Limited",
+      "price_band": "Rs.129 to Rs.136",
+      "issue_price": 136,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-22",
+      "bidding_end": "2026-12-24",
+      "listing_date": "2026-12-30"
+    },
+    {
+      "symbol": "NDRINVIT",
+      "company": "NDR InvIT Trust",
+      "price_band": "Rs.144 to Rs.145",
+      "issue_price": 146,
+      "security_type": "IV",
+      "bidding_start": "2026-12-18",
+      "bidding_end": "2026-12-22",
+      "listing_date": "2026-12-30"
+    },
+    {
+      "symbol": "OSWALCABLE",
+      "company": "Oswal Cables Limited",
+      "price_band": "Rs.100 to Rs.106",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-28",
+      "bidding_end": "2026-12-30",
+      "listing_date": null
+    },
+    {
+      "symbol": "PFC2026",
+      "company": "Power Finance Corporation Limited",
+      "price_band": "Rs.1000",
+      "issue_price": null,
+      "security_type": "DEBT",
+      "bidding_start": "2026-01-16",
+      "bidding_end": "2026-01-30",
+      "listing_date": "2026-12-30"
+    },
+    {
+      "symbol": "SDE",
+      "company": "Sagar Defence Engineering Limited",
+      "price_band": "Rs.93 to Rs.98",
+      "issue_price": 98,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-22",
+      "bidding_end": "2026-12-24",
+      "listing_date": "2026-12-30"
+    },
+    {
+      "symbol": "SFIL",
+      "company": "Shriram Food Industry Limited",
+      "price_band": "Rs.52 to Rs.57",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-28",
+      "bidding_end": "2026-12-30",
+      "listing_date": null
+    },
+    {
+      "symbol": "SUPREET",
+      "company": "Supreet Chemicals Limited",
+      "price_band": "Rs.134 to Rs.142",
+      "issue_price": 142,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-22",
+      "bidding_end": "2026-12-24",
+      "listing_date": "2026-12-30"
+    },
+    {
+      "symbol": "TRANSLINE",
+      "company": "Transline Technologies Limited",
+      "price_band": "Rs.252 to Rs.265",
+      "issue_price": null,
+      "security_type": "EQ",
+      "bidding_start": "2026-12-28",
+      "bidding_end": "2026-12-30",
+      "listing_date": null
     }
   ]
 }
