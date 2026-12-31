@@ -4,23 +4,16 @@
   "source": "Google Search Console API",
   "property": "sc-domain:brokerlens.in",
   "auth_method": "OAuth2 Service Account (secrets/gsc-service-account.json)",
-  "report_date": "2026-12-30",
+  "report_date": "2026-12-31",
   "totals_28d": {
-    "clicks": 254,
-    "impressions": 35219,
-    "ctr_pct": 0.72,
-    "avg_position": 24.3,
-    "date_range_start": "2026-11-29",
-    "date_range_end": "2026-12-27"
+    "clicks": 219,
+    "impressions": 31766,
+    "ctr_pct": 0.69,
+    "avg_position": 24.9,
+    "date_range_start": "2026-11-30",
+    "date_range_end": "2026-12-28"
   },
   "daily_history": [
-    {
-      "date": "2026-11-30",
-      "clicks_28d": 808,
-      "impressions_28d": 81849,
-      "submitted": 6230,
-      "indexed": 0
-    },
     {
       "date": "2026-12-01",
       "clicks_28d": 754,
@@ -223,22 +216,22 @@
       "impressions_28d": 35219,
       "submitted": 7708,
       "indexed": 0
+    },
+    {
+      "date": "2026-12-31",
+      "clicks_28d": 219,
+      "impressions_28d": 31766,
+      "submitted": 7708,
+      "indexed": 0
     }
   ],
   "top_queries": [
     {
-      "query": "cupid share price target 2050",
-      "clicks": 4,
-      "impressions": 204,
-      "ctr": 1.96,
-      "position": 5.9
-    },
-    {
       "query": "pashupati cotspin share price target 2030",
       "clicks": 4,
-      "impressions": 167,
-      "ctr": 2.4,
-      "position": 4.9
+      "impressions": 148,
+      "ctr": 2.7,
+      "position": 4.8
     },
     {
       "query": "horizon industrial park share price target 2030",
@@ -255,13 +248,6 @@
       "position": 1
     },
     {
-      "query": "groww share price target 2030",
-      "clicks": 2,
-      "impressions": 54,
-      "ctr": 3.7,
-      "position": 7.2
-    },
-    {
       "query": "groww share price target 2040 motilal oswal",
       "clicks": 2,
       "impressions": 7,
@@ -269,32 +255,18 @@
       "position": 7.4
     },
     {
-      "query": "jio platforms share price target 2050",
-      "clicks": 2,
-      "impressions": 15,
-      "ctr": 13.33,
-      "position": 4.1
-    },
-    {
       "query": "jpl share price target 2030",
       "clicks": 2,
-      "impressions": 25,
-      "ctr": 8.0,
+      "impressions": 24,
+      "ctr": 8.33,
       "position": 9.3
     },
     {
       "query": "pc jeweller share price target 2026",
       "clicks": 2,
-      "impressions": 13,
-      "ctr": 15.38,
-      "position": 13.1
-    },
-    {
-      "query": "tcc concept share price target 2030",
-      "clicks": 2,
-      "impressions": 18,
-      "ctr": 11.11,
-      "position": 7.3
+      "impressions": 8,
+      "ctr": 25.0,
+      "position": 14.5
     },
     {
       "query": "adani power share price target 2050",
@@ -327,9 +299,9 @@
     {
       "query": "axis bf",
       "clicks": 1,
-      "impressions": 9,
-      "ctr": 11.11,
-      "position": 8.2
+      "impressions": 8,
+      "ctr": 12.5,
+      "position": 8.1
     },
     {
       "query": "bse share price target 2050 motilal oswal",
@@ -348,9 +320,16 @@
     {
       "query": "comfort intech share price target 2030",
       "clicks": 1,
-      "impressions": 35,
-      "ctr": 2.86,
-      "position": 9.8
+      "impressions": 34,
+      "ctr": 2.94,
+      "position": 9.9
+    },
+    {
+      "query": "cupid share price target 2050",
+      "clicks": 1,
+      "impressions": 182,
+      "ctr": 0.55,
+      "position": 6.2
     },
     {
       "query": "eris lifesciences share price target 2030",
@@ -369,23 +348,16 @@
     {
       "query": "ghcl textiles share price target 2030",
       "clicks": 1,
-      "impressions": 5,
-      "ctr": 20.0,
-      "position": 9.2
+      "impressions": 3,
+      "ctr": 33.33,
+      "position": 8.7
     },
     {
-      "query": "groww power etf share price target 2030",
+      "query": "groww share price target 2030",
       "clicks": 1,
-      "impressions": 9,
-      "ctr": 11.11,
-      "position": 5.1
-    },
-    {
-      "query": "groww share price 2030",
-      "clicks": 1,
-      "impressions": 6,
-      "ctr": 16.67,
-      "position": 4.8
+      "impressions": 31,
+      "ctr": 3.23,
+      "position": 7.3
     },
     {
       "query": "groww share price target 2035",
@@ -397,9 +369,9 @@
     {
       "query": "hexagon nutrition share price target 2030",
       "clicks": 1,
-      "impressions": 17,
-      "ctr": 5.88,
-      "position": 7.2
+      "impressions": 16,
+      "ctr": 6.25,
+      "position": 7.4
     },
     {
       "query": "indo thai share price target 2027",
@@ -418,23 +390,16 @@
     {
       "query": "irb infra share price target 2030",
       "clicks": 1,
-      "impressions": 270,
-      "ctr": 0.37,
-      "position": 9.1
-    },
-    {
-      "query": "irb share price target 2030",
-      "clicks": 1,
-      "impressions": 20,
-      "ctr": 5.0,
-      "position": 9
+      "impressions": 235,
+      "ctr": 0.43,
+      "position": 9.2
     },
     {
       "query": "itc hotels share price target 2030 motilal oswal",
       "clicks": 1,
-      "impressions": 16,
-      "ctr": 6.25,
-      "position": 6.3
+      "impressions": 12,
+      "ctr": 8.33,
+      "position": 6.2
     },
     {
       "query": "jagran prakashan share price target 2030",
@@ -444,11 +409,11 @@
       "position": 9
     },
     {
-      "query": "jaykay enterprises share price target 2030",
+      "query": "jio platforms share price target 2050",
       "clicks": 1,
-      "impressions": 30,
-      "ctr": 3.33,
-      "position": 4.9
+      "impressions": 13,
+      "ctr": 7.69,
+      "position": 4.3
     },
     {
       "query": "jsw cement share price target 2027",
@@ -460,50 +425,43 @@
     {
       "query": "leap india share price target 2027",
       "clicks": 1,
-      "impressions": 17,
-      "ctr": 5.88,
+      "impressions": 16,
+      "ctr": 6.25,
       "position": 5
     },
     {
       "query": "mon100 share price target 2030",
       "clicks": 1,
-      "impressions": 21,
-      "ctr": 4.76,
+      "impressions": 20,
+      "ctr": 5.0,
       "position": 7.3
     },
     {
       "query": "newgen software share price target 2026",
       "clicks": 1,
-      "impressions": 19,
-      "ctr": 5.26,
-      "position": 7.1
-    },
-    {
-      "query": "nibe share price target 2030",
-      "clicks": 1,
-      "impressions": 12,
-      "ctr": 8.33,
-      "position": 8.5
+      "impressions": 17,
+      "ctr": 5.88,
+      "position": 7.2
     },
     {
       "query": "nse share price target 2035",
       "clicks": 1,
-      "impressions": 48,
-      "ctr": 2.08,
+      "impressions": 39,
+      "ctr": 2.56,
       "position": 6.4
     },
     {
       "query": "nse share price target 2040",
       "clicks": 1,
-      "impressions": 152,
-      "ctr": 0.66,
+      "impressions": 130,
+      "ctr": 0.77,
       "position": 7.7
     },
     {
       "query": "nse share price target 2050",
       "clicks": 1,
-      "impressions": 119,
-      "ctr": 0.84,
+      "impressions": 101,
+      "ctr": 0.99,
       "position": 7.1
     },
     {
@@ -514,25 +472,11 @@
       "position": 84.3
     },
     {
-      "query": "ongc share price target 2035",
-      "clicks": 1,
-      "impressions": 5,
-      "ctr": 20.0,
-      "position": 3
-    },
-    {
-      "query": "pashupati cotspin share price target 2026",
-      "clicks": 1,
-      "impressions": 48,
-      "ctr": 2.08,
-      "position": 8.1
-    },
-    {
       "query": "pashupati cotspin share price target 2027",
       "clicks": 1,
-      "impressions": 48,
-      "ctr": 2.08,
-      "position": 6.6
+      "impressions": 45,
+      "ctr": 2.22,
+      "position": 6.5
     },
     {
       "query": "raymond realty share price target 2027",
@@ -540,13 +484,6 @@
       "impressions": 8,
       "ctr": 12.5,
       "position": 4
-    },
-    {
-      "query": "raymond share price target 2027",
-      "clicks": 1,
-      "impressions": 8,
-      "ctr": 12.5,
-      "position": 8.8
     },
     {
       "query": "saraswat bank share price",
@@ -565,8 +502,8 @@
     {
       "query": "shalimar paints share price target 2026",
       "clicks": 1,
-      "impressions": 33,
-      "ctr": 3.03,
+      "impressions": 29,
+      "ctr": 3.45,
       "position": 3.5
     },
     {
@@ -579,15 +516,15 @@
     {
       "query": "shukra pharma share price target 2030",
       "clicks": 1,
-      "impressions": 96,
-      "ctr": 1.04,
+      "impressions": 81,
+      "ctr": 1.23,
       "position": 9.2
     },
     {
       "query": "sigma advanced systems share price target 2030",
       "clicks": 1,
-      "impressions": 95,
-      "ctr": 1.05,
+      "impressions": 89,
+      "ctr": 1.12,
       "position": 8.3
     },
     {
@@ -640,18 +577,18 @@
       "position": 14.4
     },
     {
+      "query": "tcc concept share price target 2030",
+      "clicks": 1,
+      "impressions": 16,
+      "ctr": 6.25,
+      "position": 7.2
+    },
+    {
       "query": "vaishali pharma share price target 2030",
       "clicks": 1,
       "impressions": 136,
       "ctr": 0.74,
       "position": 5.6
-    },
-    {
-      "query": "waterways leisure tourism share price target 2030",
-      "clicks": 1,
-      "impressions": 10,
-      "ctr": 10.0,
-      "position": 4.3
     },
     {
       "query": "zee media share price target 2030",
@@ -717,13 +654,6 @@
       "position": 61
     },
     {
-      "query": "*subsidary of rbl bank* site:reddit.com",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "1 nippon gold bees equal to",
       "clicks": 0,
       "impressions": 1,
@@ -733,9 +663,9 @@
     {
       "query": "12036000",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 7.6
+      "position": 7.8
     },
     {
       "query": "12036000 dp id",
@@ -757,20 +687,6 @@
       "impressions": 5,
       "ctr": 0,
       "position": 9.6
-    },
-    {
-      "query": "12082500",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "12088700 dp id",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9.5
     },
     {
       "query": "2027",
@@ -908,7 +824,7 @@
     {
       "query": "63 moons share price target 2030",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 7,
       "ctr": 0,
       "position": 7.4
     },
@@ -1144,13 +1060,6 @@
       "position": 13
     },
     {
-      "query": "ace vector share price target 2030",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "acemoney securities private limited",
       "clicks": 0,
       "impressions": 2,
@@ -1158,16 +1067,9 @@
       "position": 11.5
     },
     {
-      "query": "achintya securities limited",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 20
-    },
-    {
       "query": "aciin share price target 2030",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 9,
       "ctr": 0,
       "position": 4.3
     },
@@ -1244,9 +1146,9 @@
     {
       "query": "adani port share price target 2026",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 4,
       "ctr": 0,
-      "position": 6.9
+      "position": 6.2
     },
     {
       "query": "adani port target price 2026",
@@ -1564,13 +1466,6 @@
       "position": 6
     },
     {
-      "query": "advait energy share price target 2030",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
       "query": "advanced enzyme share price target 2030",
       "clicks": 0,
       "impressions": 7,
@@ -1608,9 +1503,9 @@
     {
       "query": "aesthetik engineers ipo listing date",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 26.2
+      "position": 28
     },
     {
       "query": "aesthetik engineers limited ipo",
@@ -1676,13 +1571,6 @@
       "position": 10.3
     },
     {
-      "query": "afn langrana kya hai",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 18
-    },
-    {
       "query": "agol share price target 2027",
       "clicks": 0,
       "impressions": 1,
@@ -1706,9 +1594,9 @@
     {
       "query": "ahcl share price target 2030",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 8,
       "ctr": 0,
-      "position": 7.6
+      "position": 7.4
     },
     {
       "query": "ahcl target price",
@@ -1727,9 +1615,9 @@
     {
       "query": "ai50981",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 3.5
+      "position": 2
     },
     {
       "query": "aikyam capital private limited",
@@ -1741,7 +1629,7 @@
     {
       "query": "aimtron electronics ipo listing date",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
       "position": 16
     },
@@ -1797,14 +1685,14 @@
     {
       "query": "akshar spintex share price",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 7,
       "ctr": 0,
-      "position": 86.2
+      "position": 86.4
     },
     {
       "query": "akums drugs share price target 2030",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 13,
       "ctr": 0,
       "position": 8.9
     },
@@ -1814,13 +1702,6 @@
       "impressions": 7,
       "ctr": 0,
       "position": 9.4
-    },
-    {
-      "query": "algo analytics",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 61
     },
     {
       "query": "algo trading apis",
@@ -1837,32 +1718,25 @@
       "position": 59
     },
     {
-      "query": "algo trading platforms solutions",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 79
-    },
-    {
       "query": "algoquant fintech share price target 2030",
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 10,
       "ctr": 0,
-      "position": 7.5
+      "position": 7.4
     },
     {
       "query": "algorithmic trading api",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 7,
       "ctr": 0,
-      "position": 86
+      "position": 82.1
     },
     {
       "query": "alice blue",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 2,
       "ctr": 0,
-      "position": 25.2
+      "position": 26
     },
     {
       "query": "alice blue brokerage",
@@ -1942,13 +1816,6 @@
       "position": 82
     },
     {
-      "query": "all metal stocks in india",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 76
-    },
-    {
       "query": "all stocks",
       "clicks": 0,
       "impressions": 1,
@@ -1965,9 +1832,9 @@
     {
       "query": "allcargo logistics share price target 2026",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 5.3
+      "position": 5.5
     },
     {
       "query": "allcargo share price target 2026",
@@ -1975,6 +1842,139 @@
       "impressions": 2,
       "ctr": 0,
       "position": 6.5
+    },
+    {
+      "query": "allied blenders share price target",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "query": "alok industries share price target",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "alpha geo stock price",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 92
+    },
+    {
+      "query": "alufluoride share price target 2030",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "alufluoride share price today",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 61
+    },
+    {
+      "query": "aluwind architectural limited ipo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 40.5
+    },
+    {
+      "query": "amagi media labs ipo listing date",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 94
+    },
+    {
+      "query": "amal share price nse",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 64
+    },
+    {
+      "query": "ambalal sarabhai share price",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 72.5
+    },
+    {
+      "query": "ambey laboratories ipo listing date",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 19
+    },
+    {
+      "query": "amir chand jagdish kumar share price target 2030",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "query": "anand rathi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "query": "anand rathi advisors limited",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 72
+    },
+    {
+      "query": "anand rathi branches in india",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.7
+    },
+    {
+      "query": "anand rathi brokerage charges",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 63.2
+    },
+    {
+      "query": "anand rathi customer care number",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "query": "anand rathi delhi office address",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 18
+    },
+    {
+      "query": "anand rathi financial services limited",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 75
+    },
+    {
+      "query": "anand rathi goregaon",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
     }
   ],
   "sitemaps": [
@@ -2027,7 +2027,7 @@
     "https://www.brokerlens.in/broker/zerodha/": {
       "coverageState": "Submitted and indexed",
       "verdict": "PASS",
-      "lastCrawlTime": "2026-12-28T19:45:48Z",
+      "lastCrawlTime": "2026-12-31T06:03:06Z",
       "pageFetchState": "SUCCESSFUL",
       "robotsTxtState": "ALLOWED"
     },
@@ -2053,7 +2053,7 @@
       "robotsTxtState": "ALLOWED"
     },
     "https://www.brokerlens.in/brokers-by/type/": {
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "verdict": "NEUTRAL",
       "lastCrawlTime": null,
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",

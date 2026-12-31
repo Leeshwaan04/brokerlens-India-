@@ -14651,6 +14651,16 @@
       "bidding_start": "2026-12-28",
       "bidding_end": "2026-12-30",
       "listing_date": null
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "company": "Cholamandalam Investment and Finance Company Limited",
+      "price_band": "Rs.1000",
+      "issue_price": null,
+      "security_type": "DEBT",
+      "bidding_start": "2023-04-25",
+      "bidding_end": "2023-04-27",
+      "listing_date": "2026-12-31"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "rule": "A BSE main-board company not listed on NSE joins when it is traded on at least 75% of the sessions on file, with an average daily traded value of at least Rs 10 lakh. Entries are never dropped for low trading; one leaves only when the company lists on NSE.",
   "scrips": {
     "500012": {
@@ -1672,17 +1672,6 @@
       "slug": "lastmile",
       "added": "2026-11-08"
     },
-    "530045": {
-      "symbol": "TITANSEC",
-      "name": "Titan Securities Ltd.",
-      "isin": "INE090D01017",
-      "group": "X",
-      "face_value": 10,
-      "bse_url": "https://www.bseindia.com/stock-share-price/titan-securities-ltd/titansec/530045/",
-      "code": "530045",
-      "slug": "titansec",
-      "added": "2026-11-08"
-    },
     "530077": {
       "symbol": "PURETROP",
       "name": "Puretrop Fruits Ltd",
@@ -2320,6 +2309,17 @@
       "code": "532090",
       "slug": "atvoent",
       "added": "2026-11-08"
+    },
+    "532164": {
+      "symbol": "MINOLTAF",
+      "name": "Minolta Finance Ltd.",
+      "isin": "INE514C01026",
+      "group": "X",
+      "face_value": 1,
+      "bse_url": "https://www.bseindia.com/stock-share-price/minolta-finance-ltd/minoltaf/532164/",
+      "code": "532164",
+      "slug": "minoltaf",
+      "added": "2026-12-31"
     },
     "532275": {
       "symbol": "LANDMARC",

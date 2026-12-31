@@ -1,248 +1,236 @@
 {
   "provenance": "nse_holiday_master",
   "source_note": "NSE trading holiday calendar, equity (CM) and equity derivatives (FO) segments.",
-  "fetched_at": "2026-12-30T19:48:36+00:00",
+  "fetched_at": "2026-12-31T20:04:25+00:00",
   "segments": {
     "CM": [
       {
-        "date": "2026-01-15",
-        "weekday": "Thursday",
-        "name": "Municipal Corporation Election - Maharashtra",
-        "muhurat": false
-      },
-      {
-        "date": "2026-01-26",
-        "weekday": "Monday",
+        "date": "2027-01-26",
+        "weekday": "Tuesday",
         "name": "Republic Day",
         "muhurat": false
       },
       {
-        "date": "2026-02-15",
-        "weekday": "Sunday",
+        "date": "2027-03-06",
+        "weekday": "Saturday",
         "name": "Mahashivratri",
         "muhurat": false
       },
       {
-        "date": "2026-03-03",
-        "weekday": "Tuesday",
-        "name": "Holi",
-        "muhurat": false
-      },
-      {
-        "date": "2026-03-21",
-        "weekday": "Saturday",
+        "date": "2027-03-10",
+        "weekday": "Wednesday",
         "name": "Id-Ul-Fitr (Ramadan Eid)",
         "muhurat": false
       },
       {
-        "date": "2026-03-26",
-        "weekday": "Thursday",
-        "name": "Shri Ram Navami",
+        "date": "2027-03-22",
+        "weekday": "Monday",
+        "name": "Holi",
         "muhurat": false
       },
       {
-        "date": "2026-03-31",
-        "weekday": "Tuesday",
-        "name": "Shri Mahavir Jayanti",
-        "muhurat": false
-      },
-      {
-        "date": "2026-04-03",
+        "date": "2027-03-26",
         "weekday": "Friday",
         "name": "Good Friday",
         "muhurat": false
       },
       {
-        "date": "2026-04-14",
-        "weekday": "Tuesday",
+        "date": "2027-04-14",
+        "weekday": "Wednesday",
         "name": "Dr. Baba Saheb Ambedkar Jayanti",
         "muhurat": false
       },
       {
-        "date": "2026-05-01",
-        "weekday": "Friday",
+        "date": "2027-04-15",
+        "weekday": "Thursday",
+        "name": "Shri Ram Navami",
+        "muhurat": false
+      },
+      {
+        "date": "2027-04-19",
+        "weekday": "Monday",
+        "name": "Shri Mahavir Jayanti",
+        "muhurat": false
+      },
+      {
+        "date": "2027-05-01",
+        "weekday": "Saturday",
         "name": "Maharashtra Day",
         "muhurat": false
       },
       {
-        "date": "2026-05-28",
-        "weekday": "Thursday",
+        "date": "2027-05-17",
+        "weekday": "Monday",
         "name": "Bakri Id",
         "muhurat": false
       },
       {
-        "date": "2026-06-26",
-        "weekday": "Friday",
+        "date": "2027-06-16",
+        "weekday": "Wednesday",
         "name": "Muharram",
         "muhurat": false
       },
       {
-        "date": "2026-08-15",
-        "weekday": "Saturday",
+        "date": "2027-08-15",
+        "weekday": "Sunday",
         "name": "Independence Day",
         "muhurat": false
       },
       {
-        "date": "2026-09-14",
-        "weekday": "Monday",
+        "date": "2027-09-04",
+        "weekday": "Saturday",
         "name": "Ganesh Chaturthi",
         "muhurat": false
       },
       {
-        "date": "2026-10-02",
-        "weekday": "Friday",
+        "date": "2027-10-02",
+        "weekday": "Saturday",
         "name": "Mahatma Gandhi Jayanti",
         "muhurat": false
       },
       {
-        "date": "2026-10-20",
-        "weekday": "Tuesday",
+        "date": "2027-10-09",
+        "weekday": "Saturday",
         "name": "Dussehra",
         "muhurat": false
       },
       {
-        "date": "2026-11-08",
-        "weekday": "Sunday",
+        "date": "2027-10-29",
+        "weekday": "Friday",
         "name": "Diwali Laxmi Pujan",
         "muhurat": true
       },
       {
-        "date": "2026-11-10",
-        "weekday": "Tuesday",
+        "date": "2027-10-30",
+        "weekday": "Saturday",
         "name": "Diwali-Balipratipada",
         "muhurat": false
       },
       {
-        "date": "2026-11-24",
-        "weekday": "Tuesday",
+        "date": "2027-11-14",
+        "weekday": "Sunday",
         "name": "Prakash Gurpurb Sri Guru Nanak Dev",
         "muhurat": false
       },
       {
-        "date": "2026-12-25",
-        "weekday": "Friday",
+        "date": "2027-12-25",
+        "weekday": "Saturday",
         "name": "Christmas",
         "muhurat": false
       }
     ],
     "FO": [
       {
-        "date": "2026-01-15",
-        "weekday": "Thursday",
-        "name": "Municipal Corporation Election - Maharashtra",
-        "muhurat": false
-      },
-      {
-        "date": "2026-01-26",
-        "weekday": "Monday",
+        "date": "2027-01-26",
+        "weekday": "Tuesday",
         "name": "Republic Day",
         "muhurat": false
       },
       {
-        "date": "2026-02-15",
-        "weekday": "Sunday",
+        "date": "2027-03-06",
+        "weekday": "Saturday",
         "name": "Mahashivratri",
         "muhurat": false
       },
       {
-        "date": "2026-03-03",
-        "weekday": "Tuesday",
-        "name": "Holi",
-        "muhurat": false
-      },
-      {
-        "date": "2026-03-21",
-        "weekday": "Saturday",
+        "date": "2027-03-10",
+        "weekday": "Wednesday",
         "name": "Id-Ul-Fitr (Ramadan Eid)",
         "muhurat": false
       },
       {
-        "date": "2026-03-26",
-        "weekday": "Thursday",
-        "name": "Shri Ram Navami",
+        "date": "2027-03-22",
+        "weekday": "Monday",
+        "name": "Holi",
         "muhurat": false
       },
       {
-        "date": "2026-03-31",
-        "weekday": "Tuesday",
-        "name": "Shri Mahavir Jayanti",
-        "muhurat": false
-      },
-      {
-        "date": "2026-04-03",
+        "date": "2027-03-26",
         "weekday": "Friday",
         "name": "Good Friday",
         "muhurat": false
       },
       {
-        "date": "2026-04-14",
-        "weekday": "Tuesday",
+        "date": "2027-04-14",
+        "weekday": "Wednesday",
         "name": "Dr. Baba Saheb Ambedkar Jayanti",
         "muhurat": false
       },
       {
-        "date": "2026-05-01",
-        "weekday": "Friday",
+        "date": "2027-04-15",
+        "weekday": "Thursday",
+        "name": "Shri Ram Navami",
+        "muhurat": false
+      },
+      {
+        "date": "2027-04-19",
+        "weekday": "Monday",
+        "name": "Shri Mahavir Jayanti",
+        "muhurat": false
+      },
+      {
+        "date": "2027-05-01",
+        "weekday": "Saturday",
         "name": "Maharashtra Day",
         "muhurat": false
       },
       {
-        "date": "2026-05-28",
-        "weekday": "Thursday",
+        "date": "2027-05-17",
+        "weekday": "Monday",
         "name": "Bakri Id",
         "muhurat": false
       },
       {
-        "date": "2026-06-26",
-        "weekday": "Friday",
+        "date": "2027-06-16",
+        "weekday": "Wednesday",
         "name": "Muharram",
         "muhurat": false
       },
       {
-        "date": "2026-08-15",
-        "weekday": "Saturday",
+        "date": "2027-08-15",
+        "weekday": "Sunday",
         "name": "Independence Day",
         "muhurat": false
       },
       {
-        "date": "2026-09-14",
-        "weekday": "Monday",
+        "date": "2027-09-04",
+        "weekday": "Saturday",
         "name": "Ganesh Chaturthi",
         "muhurat": false
       },
       {
-        "date": "2026-10-02",
-        "weekday": "Friday",
+        "date": "2027-10-02",
+        "weekday": "Saturday",
         "name": "Mahatma Gandhi Jayanti",
         "muhurat": false
       },
       {
-        "date": "2026-10-20",
-        "weekday": "Tuesday",
+        "date": "2027-10-09",
+        "weekday": "Saturday",
         "name": "Dussehra",
         "muhurat": false
       },
       {
-        "date": "2026-11-08",
-        "weekday": "Sunday",
+        "date": "2027-10-29",
+        "weekday": "Friday",
         "name": "Diwali Laxmi Pujan",
         "muhurat": true
       },
       {
-        "date": "2026-11-10",
-        "weekday": "Tuesday",
+        "date": "2027-10-30",
+        "weekday": "Saturday",
         "name": "Diwali-Balipratipada",
         "muhurat": false
       },
       {
-        "date": "2026-11-24",
-        "weekday": "Tuesday",
+        "date": "2027-11-14",
+        "weekday": "Sunday",
         "name": "Prakash Gurpurb Sri Guru Nanak Dev",
         "muhurat": false
       },
       {
-        "date": "2026-12-25",
-        "weekday": "Friday",
+        "date": "2027-12-25",
+        "weekday": "Saturday",
         "name": "Christmas",
         "muhurat": false
       }
