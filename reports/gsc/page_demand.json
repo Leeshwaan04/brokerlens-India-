@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "paths": [
 "/",
 "/algo/",
@@ -273,6 +273,7 @@
 "/compare/angel-one-vs-upstox/",
 "/compare/groww-vs-anand-rathi/",
 "/compare/groww-vs-angel-one/",
+"/compare/hdfc-securities-vs-paytm-money/",
 "/compare/mutual-funds/360-one-mutual-fund-360-one-liquid-fund-vs-groww-mutual-fund-groww-dynamic-term-fund/",
 "/compare/mutual-funds/360-one-mutual-fund-360-one-liquid-fund-vs-icici-prudential-mutual-fund-icici-prudential-multi-asset-allocation-fund/",
 "/compare/mutual-funds/360-one-mutual-fund-360-one-liquid-fund-vs-kotak-mahindra-mutual-fund-kotak-nifty-1d-rate-liquid-etf/",
@@ -2909,6 +2910,7 @@
 "/etf/nifty1/",
 "/etf/niftybees/",
 "/etf/niftybeta/",
+"/etf/niftybetf/",
 "/etf/niftycase/",
 "/etf/niftyetf/",
 "/etf/niftyqlity/",
@@ -6321,6 +6323,7 @@
 "/stock/amrutanjan/",
 "/stock/anandrathi/",
 "/stock/anantraj/",
+"/stock/andhrapap/",
 "/stock/andhrsugar/",
 "/stock/andrewyu/",
 "/stock/angelone/",
