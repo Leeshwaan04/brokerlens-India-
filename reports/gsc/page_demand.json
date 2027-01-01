@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31",
+"updated": "2027-01-01",
 "paths": [
 "/",
 "/algo/",
@@ -2852,6 +2852,7 @@
 "/etf/gold360/",
 "/etf/goldaxis/",
 "/etf/goldbees/",
+"/etf/goldcase/",
 "/etf/goldetf/",
 "/etf/goldietf/",
 "/etf/growwcapm/",
